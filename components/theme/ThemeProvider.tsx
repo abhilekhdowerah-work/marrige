@@ -20,6 +20,8 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY) as ThemeId | null;
+    // Intentional hydration restore: read the saved preference after SSR to avoid a client/server markup mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored && stored in themes) setThemeId(stored);
   }, []);
 
