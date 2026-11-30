@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -8,9 +8,9 @@ type Photo = { id:string; image:string; caption:string; shape:string };
 export function LightboxGallery({ photos }: { photos:Photo[] }) {
   const t=useTranslations("Gallery");
   const [active,setActive]=useState<number|null>(null);
-  const close=()=>setActive(null);
-  const move=(step:number)=>setActive((current)=>current===null?null:(current+step+photos.length)%photos.length);
-  useEffect(()=>{ if(active===null)return; const key=(e:KeyboardEvent)=>{if(e.key==="Escape")close();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)};window.addEventListener("keydown",key);document.body.style.overflow="hidden";return()=>{window.removeEventListener("keydown",key);document.body.style.overflow=""}},[active]);
+  const close=useCallback(()=>setActive(null),[]);
+  const move=useCallback((step:number)=>setActive((current)=>current===null?null:(current+step+photos.length)%photos.length),[photos.length]);
+  useEffect(()=>{ if(active===null)return; const key=(e:KeyboardEvent)=>{if(e.key==="Escape")close();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1)};window.addEventListener("keydown",key);document.body.style.overflow="hidden";return()=>{window.removeEventListener("keydown",key);document.body.style.overflow=""}},[active,close,move]);
   return <>
     <div className="masonry-gallery">{photos.map((photo,index)=><button className={`masonry-item ${photo.shape}`} key={photo.id} onClick={()=>setActive(index)} aria-label={t("openImage")}><Image src={photo.image} alt={photo.caption} width={900} height={1100} /><span>{photo.caption}</span></button>)}</div>
     {active!==null&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={t("title")} onClick={close}>
