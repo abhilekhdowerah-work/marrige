@@ -21,12 +21,12 @@ export function LanguageSwitcher() {
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    window.localStorage.setItem("marrige:selected-language", locale);
+    try { window.localStorage.setItem("marrige:selected-language", locale); } catch { /* next-intl locale cookie remains the source of truth. */ }
   }, [locale]);
 
   function changeLanguage(nextLocale: Locale) {
     if (nextLocale === locale) return;
-    window.localStorage.setItem("marrige:selected-language", nextLocale);
+    try { window.localStorage.setItem("marrige:selected-language", nextLocale); } catch { /* next-intl locale cookie remains the source of truth. */ }
     startTransition(() => router.replace(pathname, { locale: nextLocale }));
   }
 
