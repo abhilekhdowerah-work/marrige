@@ -1,92 +1,157 @@
 # Wedding Website
 
-A multilingual wedding website built with Next.js App Router, next-intl, TypeScript, Tailwind CSS and a configurable five-theme engine.
+A premium, responsive wedding experience built with Next.js App Router, TypeScript, next-intl, Tailwind CSS, Zod and a configurable five-theme system.
 
-## Local development
+## Included experience
+
+- Welcome page with localized countdown, invitation preview and theme/language controls
+- Five themes: Assamese Traditional, Ghibli-inspired, BTS-inspired, Western/frontier-inspired and cinematic hope-inspired
+- Four locales: English (`en`), Assamese (`as`), Sanskrit (`sa`) and Hindi (`hi`)
+- Our Story timeline, printable invitation, event schedule, gallery/lightbox, family introductions and venue directions
+- Zod-validated RSVP and guestbook forms
+- Seven browser mini-games with local best scores, completion badges and attempts
+- Responsive navigation, reduced-motion styles, keyboard-operated gallery controls and language/theme preferences
+- Local original SVG demo artwork
+
+## Requirements and local setup
+
+- Node.js 22 LTS (matches CI)
+- npm 10+ (use the committed `package-lock.json`)
 
 ```bash
-npm install
+git clone https://github.com/abhilekhdowerah-work/marrige.git
+cd marrige
+npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000/en`. Supported locales are `en`, `as`, `hi` and `sa`.
+Open [http://localhost:3000/en](http://localhost:3000/en). Locale-prefixed routes are used for all pages. The app can run locally without Supabase; in development, submissions use temporary in-memory storage and are clearly labelled as temporary.
 
-## Website sections
+## Environment variables
 
-- Welcome page with live countdown and invitation call to action
-- Theme gallery with five selectable themes
-- Our Story timeline
-- Printable wedding invitation
-- Engagement, Haldi, Mehendi, Wedding and Reception schedule
-- Masonry gallery with keyboard-accessible lightbox
-- Bride's and groom's family introductions
-- Zod-validated RSVP form
-- Venue details and Google Maps directions link
-- Guestbook with sample wishes and guest submissions
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Production | Canonical public URL, e.g. `https://your-domain.com` |
+| `SUPABASE_URL` | Production submissions | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Production submissions | Server-only Supabase service role key; never expose it with a `NEXT_PUBLIC_` prefix |
 
-Every page uses the active theme and locale. The language selector preserves the current route; theme and language preferences are remembered by the existing providers.
+Keep `.env.local` out of Git. Never put a service-role key in client components, browser storage, public variables or screenshots.
 
-## Configure real wedding details
+## Durable RSVP and guestbook setup (required before launch)
 
-Edit `config/wedding.ts` to change:
-- Couple names
-- Wedding date, time, venue, address and map query
-- Event schedule
-- Story and gallery image paths
-- Family members and portrait paths
-- RSVP deadline and attendee limit
-- Contact email and phone number
+The API supports Supabase PostgREST without exposing database credentials to the browser.
 
-Keep interface copy in `i18n/messages/{en,as,hi,sa}.json`. Add the same message keys to all four files. Replace the sample SVG artwork under `public/images/dummy/` with approved photographs when available.
+1. Create a Supabase project.
+2. Open its SQL Editor and run `supabase/migrations/202612010001_wedding_submissions.sql`.
+3. In Vercel Project → Settings → Environment Variables, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for Production (and Preview if desired).
+4. Set `NEXT_PUBLIC_SITE_URL` to the canonical deployed URL.
+5. Redeploy, then submit one test RSVP and one guestbook wish. Confirm they remain after a redeploy/restart.
+6. Verify that guestbook GET returns only guestbook name/message/date fields and never RSVP records.
 
-## RSVP and Guestbook storage warning
+When Supabase is not configured, production POST and GET requests return HTTP 503 rather than pretending to save responses. Local development falls back to temporary process memory. RSVP data is not publicly exposed by GET.
 
-The current `/api/wedding-submissions` endpoint validates input with Zod and stores submissions in a process-level in-memory array. It is **temporary development storage only**:
-- Data may disappear when the server restarts or a deployment/serverless instance changes.
-- It is not a durable database and should not be used for collecting real guest responses.
-- No claim of permanent storage is made by the UI.
+**Before accepting real guest information:** configure provider-level rate limiting/WAF and bot protection (e.g. Turnstile), define access controls and a retention/deletion policy, obtain consent, and test backup/restore. The current API has origin validation and server-side Zod validation but does not implement distributed rate limiting or CAPTCHA. The service-role API adapter is designed for a small wedding RSVP workload, not high-volume public form traffic.
 
-Before launch, replace the in-memory adapter with a durable database or managed form service, add rate limiting, spam protection, privacy/retention policy, and secure access to RSVP records. The guestbook API currently exposes guestbook wishes publicly by design; review consent and moderation requirements before production.
+## Configure wedding details and photographs
+
+Edit `config/wedding.ts` only:
+- Couple names and family display names
+- Date, local time, venue, postal address and map search query
+- Engagement, Haldi, Mehendi, ceremony and reception schedule
+- Story milestones, family biographies and image paths
+- Gallery captions/image paths
+- RSVP deadline, attendee cap and contact information
+
+Interface copy belongs in `i18n/messages/{en,as,hi,sa}.json`. Keep personal names, dates, contact details and other wedding-specific facts in `config/wedding.ts`, not duplicated in translation catalogs.
+
+Replace the SVG placeholders in `public/images/dummy/` with approved optimized photographs. Keep the same file paths to avoid editing components, or update the relevant path in `config/wedding.ts`. Use WebP/AVIF where possible, provide portrait crops for family cards, and get permission from everyone whose photo is published. Use descriptive alt text/captions in the locale files. Do not upload private guest photos without consent.
+
+## Add a theme
+
+1. Add a typed entry to `themes/registry.ts` and update `ThemeId`.
+2. Add matching CSS variables and presentation rules in `app/globals.css`.
+3. Add translated `name`, `tagline` and `description` keys under `Themes` in all four message catalogs.
+4. Add any original, licensed decoration assets under `public/images/themes/`.
+5. Run `npm run validate:locales`, `npm run lint`, `npm run typecheck` and `npm run build`.
+
+Theme and locale are independent; avoid hard-coding a locale-specific font in a theme. Existing script-specific font stacks are applied from the document language.
+
+## Add a language
+
+1. Add its locale identifier to `i18n/routing.ts`.
+2. Create `i18n/messages/<locale>.json` with the complete message-key structure from `en.json`.
+3. Add its display label in `Language` and the language switcher mapping in `components/navigation/LanguageSwitcher.tsx`.
+4. Add suitable script fonts and fallbacks in `app/globals.css`.
+5. Update locale validation and test every route, form, game and theme in the new locale.
+
+The request config merges missing translated keys from English at runtime. The validation script still requires complete, matching catalogs so fallback does not hide incomplete translations.
+
+## Add a mini-game
+
+1. Add the game ID to `GAME_IDS` in `games/engine/progress.ts`.
+2. Implement its game state and UI in a dedicated component under `components/games/` (or split the existing `GameArena` into per-game modules).
+3. Add the route metadata/title/help text and localized game strings in all four `GamePlay` catalogs.
+4. Add difficulty/time/icon metadata in `components/games/GameDashboard.tsx`.
+5. Add the game to `scripts/validate-games.mjs` and update the completion/progress UI if needed.
+6. Test keyboard/touch interaction, replay, pause, locale/theme switching and progress persistence.
+
+## Routes and repository map
+
+- `app/[locale]/page.tsx` — welcome/countdown
+- `app/[locale]/[section]/page.tsx` — story, invitation, events, gallery, family, RSVP, location, guestbook and puzzle preview
+- `app/[locale]/themes/page.tsx` — theme selection
+- `app/[locale]/games/page.tsx` and `games/[game]/page.tsx` — game dashboard and individual games
+- `app/api/wedding-submissions/route.ts` — validated RSVP/guestbook API
+- `components/layout`, `components/navigation`, `components/theme`, `components/wedding`, `components/games` — reusable UI
+- `config/wedding.ts`, `config/site.ts` — wedding content and site metadata
+- `i18n/` — locale routing and translation catalogs
+- `themes/registry.ts` — theme definitions
+- `games/engine/progress.ts` — local game progress
+- `supabase/migrations/` — durable submission schema
+- `public/images/dummy/` — replaceable demo art
+- `scripts/` — catalog, game and integration validation
 
 ## Quality checks
 
 ```bash
 npm run validate:locales
+npm run validate:games
+npm run validate:production
 npm run lint
 npm run typecheck
 npm run build
+# or run all checks in sequence
+npm run check
 ```
 
-GitHub Actions runs these checks for pull requests and feature branches.
+GitHub Actions runs `npm ci`, catalog/game/integration validation, ESLint, TypeScript and a production build for pull requests and feature branches.
 
-## Theme architecture
+These automated checks do not replace hands-on QA. Before launch, test the 20 theme/locale combinations, mobile widths, current Safari/Chrome/Firefox, screen readers, keyboard-only navigation, form success/error states, and every game on physical touch devices.
 
-Theme IDs: `assamese`, `ghibli`, `bts`, `rdr2`, `shawshank`.
+## Deploy to Vercel
 
-The theme registry in `themes/registry.ts` owns palette, typography, component variants and animation preferences. Theme-specific styling is applied through CSS variables and `data-theme`; locale-specific font stacks are layered on top so all five themes work with Assamese and Devanagari scripts.
+1. Push the reviewed `main` branch to GitHub and import this repository in Vercel.
+2. Select Next.js; use Node.js 22.x.
+3. Build command: `npm run build`; install command: `npm ci`; output directory: leave the Next.js default.
+4. Add the three environment variables above. Apply the Supabase migration before enabling production RSVP.
+5. Deploy a Preview first. Check `/en`, `/as`, `/hi`, `/sa`, `/sitemap.xml`, `/robots.txt`, theme persistence, language routing, RSVP and guestbook.
+6. Add the custom domain in Vercel, update `NEXT_PUBLIC_SITE_URL`, and redeploy.
+7. Run the post-deployment checklist below before sharing the URL with guests.
 
-## Before publishing
+## Placeholder content to replace before publication
 
-1. Replace all sample couple/family/event/contact details.
-2. Replace SVG placeholders with authorized wedding photographs.
-3. Confirm venue, map pin and schedule.
-4. Connect a durable database for RSVP and guestbook.
-5. Test all 20 theme/locale combinations on real mobile devices and target browsers.
-6. Confirm privacy, consent and guestbook moderation requirements.
+- Bride: **Ananya Deka** (sample)
+- Groom: **Arjun Saikia** (sample)
+- Wedding date: **18 April 2027, 10:30 AM** (sample)
+- Venue: **The Garden Pavilion, Beltola, Guwahati** (sample address)
+- Event dates, times, descriptions and residences (sample)
+- Family names, relationships, biographies and portraits (sample)
+- Contact: **hello@example.com**, **+91 90000 00000** (sample)
+- Story timeline, gallery captions and all SVG couple/family/event images (illustrations only)
+- Trivia questions and sample guestbook wishes
+- Canonical production domain and Supabase credentials
 
+## Production readiness notes
 
-## Wedding mini-game arcade
-
-Open `/{locale}/games` (for example `/en/games`) to play seven lightweight browser games:
-
-1. Love Story Puzzle — 3×3 and 4×4 picture tile arrangement, desktop drag/drop and tap-to-swap controls.
-2. Find the Differences — paired original wedding illustrations and five tap targets.
-3. Memory Match — 6, 8 or 10 symbol pairs.
-4. Wedding Word Hunt — localized wedding vocabulary in English, Assamese, Hindi and Sanskrit, with Unicode-aware letter grouping.
-5. Couple Trivia — sample multiple-choice questions.
-6. Unlock the Love Letter — six riddle stages with localized clues and answers.
-7. Sliding Puzzle — solvable 3×3 and 4×4 sliding tile boards.
-
-Game progress is stored in browser localStorage without registration: attempts, completed games, best scores and the first-win badge. Clearing browser storage clears this demo progress. Game logic is React and CSS only; no external game engine or copyrighted game artwork is used. The paired difference art and puzzle backdrop are local original SVG illustrations.
-
-Run `npm run validate:games` to check the game catalog and required copy in all four locale files. The UI adapts through the existing theme CSS variables and respects reduced-motion preferences.
+The repository is deployment-prepared but cannot be considered fully launch-ready until the couple replaces placeholder information, configures Supabase, applies the SQL migration, sets the production environment variables, adds spam/rate protection and completes manual device/accessibility QA. No Vercel deployment or real-device testing is performed by this repository change.
