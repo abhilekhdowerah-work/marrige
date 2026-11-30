@@ -12,5 +12,5 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;g
 export default async function GamePage({params}:{params:Promise<{locale:string;game:string}>}){
  const {game}=await params;if(!GAME_IDS.includes(game as GameId))notFound();
  const t=await getTranslations("Games");
- return <main className="content-page games-page"><section className="content-panel game-panel"><p className="eyebrow">{t("title")}</p><GameArena key={game} game={game as GameId}/></section></main>;
+ return <main id="main-content" className="content-page games-page"><section className="content-panel game-panel"><p className="eyebrow">{t("title")}</p><GameArena key={game} game={game as GameId}/></section></main>;
 }
