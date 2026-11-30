@@ -29,6 +29,6 @@ export function SubmissionForm({mode,maxAttendees=6}:{mode:Mode;maxAttendees?:nu
   <button className="button-primary" type="submit" disabled={status==="sending"}>{status==="sending"?"…":t("submit")}</button>
   {status==="success"&&<p className="form-status success" role="status">{t("success")}</p>}
   {status==="error"&&<p className="form-status error" role="alert">{error||t("error")}</p>}
-  <p className="storage-note form-full">{persistent===false?t("storageTemporary"):t("storageNote")}</p>
+  <p className="storage-note form-full">{persistent===null?t("storagePending"):persistent?t("storageNote"):t("storageTemporary")}</p>
  </form>;
 }
