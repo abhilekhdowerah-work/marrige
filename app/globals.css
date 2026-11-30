@@ -171,3 +171,7 @@ html[lang="sa"] .home-hero h1,html[lang="sa"] .theme-page-intro h1,html[lang="sa
   .site-brand { order:1; }
   .site-nav { order:3; }
 }
+
+/* Keep theme font choices, but replace the script-specific stacks per locale. */
+html[lang="as"] .site-frame { --font-display:"Noto Serif Bengali","Noto Serif",serif; --font-body:"Noto Sans Bengali","Noto Sans",sans-serif; }
+html[lang="hi"] .site-frame,html[lang="sa"] .site-frame { --font-display:"Noto Serif Devanagari","Noto Serif",serif; --font-body:"Noto Sans Devanagari","Noto Sans",sans-serif; }
