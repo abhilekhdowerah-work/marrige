@@ -13,9 +13,9 @@ export function SubmissionForm({mode,maxAttendees=6}:{mode:Mode;maxAttendees?:nu
   try{
    const response=await fetch("/api/wedding-submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:mode,...data})});
    const result=await response.json();
-   if(!response.ok)throw new Error(result.error||t("error"));
-   setStatus("success");event.currentTarget.reset();
-  }catch(e){setStatus("error");setError(e instanceof Error?e.message:t("error"));}
+   if(!response.ok)throw new Error(t("error"));
+   setStatus("success");event.currentTarget.reset();if(mode==="guestbook")window.dispatchEvent(new Event("wedding-guestbook-updated"));
+  }catch(e){setStatus("error");setError(t("error"));}
  }
  return <form className="wedding-form" onSubmit={submit}>
   <label>{t("name")}<input name="name" required minLength={2} maxLength={80} autoComplete="name"/></label>
