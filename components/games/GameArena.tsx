@@ -18,7 +18,7 @@ function buildWordSearch(words:string[]){const size=10,board=Array.from({length:
 function makeSolvable(size:number){const values=Array.from({length:size*size},(_,i)=>(i+1)%(size*size));let empty=values.length-1,previous=-1;for(let n=0;n<150;n++){const col=empty%size;const neighbours=[empty-size,empty+size,col>0?empty-1:-1,col<size-1?empty+1:-1].filter(x=>x>=0&&x<values.length&&x!==previous);const next=neighbours[Math.floor(Math.random()*neighbours.length)];[values[empty],values[next]]=[values[next],values[empty]];previous=empty;empty=next}return values}
 
 export function GameArena({game}:{game:GameId}){
- const t=useTranslations("Games"),g=useTranslations("GamePlay"),locale=useLocale();
+ const t=useTranslations("Games"),g=useTranslations("GamePlay");
  const [started,setStarted]=useState(false),[paused,setPaused]=useState(false),[done,setDone]=useState(false),[score,setScore]=useState(0),[moves,setMoves]=useState(0);
  const [size,setSize]=useState(3),[tiles,setTiles]=useState<number[]>(()=>makeSolvable(3)),[selected,setSelected]=useState<number|null>(null),[dragged,setDragged]=useState<number|null>(null);
  const [differences,setDifferences]=useState<number[]>([]);
