@@ -10,7 +10,8 @@ A premium, responsive wedding experience built with Next.js App Router, TypeScri
 - Our Story timeline, printable invitation, event schedule, gallery/lightbox, family introductions and venue directions
 - Zod-validated RSVP and guestbook forms
 - Seven browser mini-games with local best scores, completion badges and attempts
-- Responsive navigation, reduced-motion styles, keyboard-operated gallery controls and language/theme preferences
+- Responsive navigation, skip-to-content and visible keyboard focus, reduced-motion styles, keyboard-operated lightbox and language/theme preferences
+- Localized page metadata, canonical URLs, generated 1200×630 PNG Open Graph/Twitter cards, sitemap, robots.txt and SVG favicon
 - Local original SVG demo artwork
 
 ## Requirements and local setup
