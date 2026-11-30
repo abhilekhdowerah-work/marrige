@@ -357,6 +357,8 @@
     "wordSanskrit": "SANSKRIT",
     "winBadge": "Puzzle Pro",
     "badgeDescription": "You completed a wedding mini game!",
-    "touchHint": "On a phone? Tap one tile, then another to swap."
+    "touchHint": "On a phone? Tap one tile, then another to swap.",
+    "puzzleTile": "Puzzle tile {number}",
+    "differenceSpot": "Difference {number}"
   }
 }
