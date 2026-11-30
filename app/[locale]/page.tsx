@@ -1,2 +1,24 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-export default function HomePage() { const t = useTranslations("HomePage"); return <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-20"><div aria-hidden="true" className="pointer-events-none absolute inset-0"><div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-200/30 blur-3xl"/><div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-rose-200/25 blur-3xl"/></div><section className="relative mx-auto max-w-3xl text-center"><p className="mb-6 text-xs font-semibold tracking-[0.35em] text-amber-800 uppercase">{t("eyebrow")}</p><h1 className="font-serif text-5xl leading-tight tracking-tight text-slate-900 sm:text-7xl">{t("title")}</h1><p className="mx-auto mt-8 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">{t("description")}</p><div className="mt-10 flex flex-wrap justify-center gap-3"><span className="rounded-full border border-slate-200 bg-white/80 px-5 py-2 text-sm text-slate-700">{t("story")}</span><span className="rounded-full border border-slate-200 bg-white/80 px-5 py-2 text-sm text-slate-700">{t("events")}</span></div><p className="mt-16 text-xs tracking-[0.2em] text-slate-400 uppercase">{t("comingSoon")}</p></section></main>; }
+import { Link } from "@/i18n/navigation";
+
+export default function HomePage() {
+  const t = useTranslations("HomePage");
+  return (
+    <main className="home-page">
+      <motion.section className="home-hero" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+        <div className="home-ornament" aria-hidden="true"><span>✦</span><span>❧</span><span>✦</span></div>
+        <p className="eyebrow">{t("eyebrow")}</p>
+        <h1>{t("title")}</h1>
+        <p className="home-description">{t("description")}</p>
+        <div className="home-actions">
+          <Link className="button-primary" href="/themes">Explore the themes</Link>
+          <span className="home-date">A day to remember · A lifetime together</span>
+        </div>
+        <div className="home-seal" aria-hidden="true"><span>WITH LOVE</span><span className="home-heart">♡</span></div>
+      </motion.section>
+    </main>
+  );
+}
