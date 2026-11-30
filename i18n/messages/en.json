@@ -158,7 +158,8 @@
     "invalidPhone": "Enter a valid phone number.",
     "storageNote": "Demo mode: responses are held temporarily in server memory and are cleared when the server restarts.",
     "attending": "Attending",
-    "notAttending": "Not attending"
+    "notAttending": "Not attending",
+    "deadline": "Kindly respond by"
   },
   "Gallery": {
     "title": "Our Gallery",
