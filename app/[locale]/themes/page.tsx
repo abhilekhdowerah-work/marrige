@@ -6,7 +6,7 @@ import { ThemeGallery } from "@/components/theme/ThemeGallery";
 export default function ThemesPage() {
   const t = useTranslations("ThemePage");
   return (
-    <main className="theme-page">
+    <main id="main-content" className="theme-page">
       <section className="theme-page-intro">
         <p className="eyebrow"><span /> {t("eyebrow")}</p>
         <h1>{t("title")}</h1>
