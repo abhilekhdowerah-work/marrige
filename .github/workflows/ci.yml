@@ -17,11 +17,13 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Validate translation catalogs
         run: npm run validate:locales
       - name: Validate mini games
         run: npm run validate:games
+      - name: Validate production integration
+        run: npm run validate:production
       - name: Lint
         run: npm run lint
       - name: Type check
