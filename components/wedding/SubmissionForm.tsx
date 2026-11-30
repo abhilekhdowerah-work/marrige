@@ -6,7 +6,7 @@ type Mode="rsvp"|"guestbook";
 export function SubmissionForm({mode,maxAttendees=6}:{mode:Mode;maxAttendees?:number}) {
  const t=useTranslations(mode==="rsvp"?"RSVP":"Guestbook");
  const [status,setStatus]=useState<"idle"|"sending"|"success"|"error">("idle");
- const [error,setError]=useState("");
+ const [error,setError]=useState("");\n const [persistent,setPersistent]=useState<boolean|null>(null);
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();setStatus("sending");setError("");
   const data=Object.fromEntries(new FormData(event.currentTarget).entries());
@@ -29,6 +29,6 @@ export function SubmissionForm({mode,maxAttendees=6}:{mode:Mode;maxAttendees?:nu
   <button className="button-primary" type="submit" disabled={status==="sending"}>{status==="sending"?"…":t("submit")}</button>
   {status==="success"&&<p className="form-status success" role="status">{t("success")}</p>}
   {status==="error"&&<p className="form-status error" role="alert">{error||t("error")}</p>}
-  <p className="storage-note form-full">{t("storageNote")}</p>
+  <p className="storage-note form-full">{persistent===false?t("storageTemporary"):t("storageNote")}</p>
  </form>;
 }
