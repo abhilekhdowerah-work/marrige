@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { locales } from "@/i18n/routing";
-const sections=["","themes","story","invitation","events","gallery","family","rsvp","location","guestbook","games"];
+const sections=["","themes","story","invitation","events","gallery","family","rsvp","location","guestbook","games",...["love-story-puzzle","find-differences","memory-match","word-hunt","couple-trivia","love-letter","sliding-puzzle"].map(game=>`games/${game}`)];
 export default function sitemap(): MetadataRoute.Sitemap {
  const lastModified = new Date();
  return locales.flatMap((locale) => sections.map((section) => ({
