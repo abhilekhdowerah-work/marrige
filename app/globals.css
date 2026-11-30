@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap");
 
 :root {
   --background:#fbf5e9; --surface:#fffaf1; --text:#422b25; --muted:#8b7162;
@@ -143,3 +144,34 @@ button,select { font:inherit; }
 }
 @media (max-width:460px) { .wedding-gallery { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+
+
+/* Locale-aware type: preserve each language's native script and readable shaping. */
+html[lang="as"] body { font-family:"Noto Sans Bengali","Noto Sans",sans-serif; }
+html[lang="as"] .home-hero h1,html[lang="as"] .theme-page-intro h1,html[lang="as"] .invitation-card h2 { font-family:"Noto Serif Bengali","Noto Serif",serif; }
+html[lang="hi"] body,html[lang="sa"] body { font-family:"Noto Sans Devanagari","Noto Sans",sans-serif; }
+html[lang="hi"] .home-hero h1,html[lang="hi"] .theme-page-intro h1,html[lang="hi"] .invitation-card h2,
+html[lang="sa"] .home-hero h1,html[lang="sa"] .theme-page-intro h1,html[lang="sa"] .invitation-card h2 { font-family:"Noto Serif Devanagari","Noto Serif",serif; }
+
+.site-preferences { display:flex; align-items:center; gap:9px; }
+.language-switcher { display:flex; align-items:center; gap:7px; border:1px solid var(--border); border-radius:999px; padding:9px 11px; color:var(--primary); background:var(--surface); }
+.language-switcher select { max-width:118px; border:0; outline:0; color:var(--text); background:transparent; font-size:12px; cursor:pointer; }
+.language-switcher:focus-within { outline:2px solid var(--accent); outline-offset:3px; }
+.invitation-card { margin-top:30px; }
+.invitation-card h2 { overflow-wrap:anywhere; }
+@media (max-width:760px) {
+  .site-preferences { margin-left:auto; gap:6px; }
+  .language-switcher { padding:8px 9px; }
+  .language-switcher select { max-width:92px; font-size:11px; }
+}
+@media (max-width:620px) {
+  .site-preferences { order:2; }
+  .site-preferences .theme-switcher { margin-left:0; }
+  .site-preferences .theme-switcher select { max-width:92px; }
+  .site-brand { order:1; }
+  .site-nav { order:3; }
+}
+
+/* Keep theme font choices, but replace the script-specific stacks per locale. */
+html[lang="as"] .site-frame { --font-display:"Noto Serif Bengali","Noto Serif",serif; --font-body:"Noto Sans Bengali","Noto Sans",sans-serif; }
+html[lang="hi"] .site-frame,html[lang="sa"] .site-frame { --font-display:"Noto Serif Devanagari","Noto Serif",serif; --font-body:"Noto Sans Devanagari","Noto Sans",sans-serif; }

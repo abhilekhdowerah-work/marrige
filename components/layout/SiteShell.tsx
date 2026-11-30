@@ -2,30 +2,37 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Palette } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
+import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
 
 export function SiteShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
+  const footer = useTranslations("Footer");
   return (
     <div className="site-frame">
       <header className="site-header">
-        <Link className="site-brand" href="/" aria-label="Wedding home">
+        <Link className="site-brand" href="/" aria-label={t("weddingHome")}>
           <span className="site-brand-mark"><Heart size={16} fill="currentColor" /></span>
-          <span>Our Wedding</span>
+          <span>{t("weddingHome")}</span>
         </Link>
-        <nav className="site-nav" aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/themes"><Palette size={15} /> Themes</Link>
+        <nav className="site-nav" aria-label={t("main")}>
+          <Link href="/">{t("home")}</Link>
+          <Link href="/themes"><Palette size={15} /> {t("themes")}</Link>
         </nav>
-        <ThemeSwitcher />
+        <div className="site-preferences">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
       </header>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={pathname} className="route-stage" initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -7 }} transition={{ duration: 0.22 }}>
           {children}
         </motion.div>
       </AnimatePresence>
-      <footer className="site-footer"><span>Made with love</span><span aria-hidden="true">✦</span><span>For our favourite people</span></footer>
+      <footer className="site-footer"><span>{footer("madeWithLove")}</span><span aria-hidden="true">✦</span><span>{footer("forGuests")}</span></footer>
     </div>
   );
 }

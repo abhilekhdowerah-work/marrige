@@ -18,6 +18,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Validate translation catalogs
+        run: npm run validate:locales
       - name: Lint
         run: npm run lint
       - name: Type check

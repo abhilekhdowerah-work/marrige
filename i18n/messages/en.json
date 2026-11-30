@@ -1,1 +1,165 @@
-{"HomePage":{"eyebrow":"A celebration of love","title":"Two stories, one beautiful journey.","description":"Our wedding website is taking shape. Soon, you’ll find our story, celebration details, photographs, and ways to share your wishes here.","story":"Our story","events":"Wedding events","comingSoon":"The celebration begins soon"}}
+{
+  "HomePage": {
+    "eyebrow": "A celebration of love",
+    "title": "Two stories, one beautiful journey.",
+    "description": "Our wedding website is taking shape. Soon, you’ll find our story, celebration details, photographs, and ways to share your wishes here.",
+    "exploreThemes": "Explore the themes",
+    "dateLine": "A day to remember · A lifetime together"
+  },
+  "Navigation": {
+    "home": "Home",
+    "themes": "Themes",
+    "main": "Main navigation",
+    "weddingHome": "Wedding home"
+  },
+  "Language": {
+    "label": "Choose language",
+    "english": "English",
+    "assamese": "অসমীয়া",
+    "sanskrit": "संस्कृतम्",
+    "hindi": "हिन्दी"
+  },
+  "ThemePage": {
+    "eyebrow": "A little world of our own",
+    "title": "Choose the feeling of our celebration.",
+    "description": "Five visual stories. One wedding. Explore each atmosphere and make it yours.",
+    "hint": "Preview a card to see its colours across the page. Select it to keep that theme."
+  },
+  "Themes": {
+    "assamese": {
+      "name": "Assamese Traditional",
+      "tagline": "Silk, heritage & celebration",
+      "description": "Muga-inspired warmth, ivory, vermilion and heirloom gold, with woven borders and festive motifs."
+    },
+    "ghibli": {
+      "name": "Studio Ghibli Inspired",
+      "tagline": "A little wonder in every moment",
+      "description": "A gentle storybook mood with sky blue, meadow green, cloud-soft surfaces and floating light."
+    },
+    "bts": {
+      "name": "BTS Inspired",
+      "tagline": "Under the same starlight",
+      "description": "A dreamy purple night sky, lavender glow and concert-light accents."
+    },
+    "rdr2": {
+      "name": "Red Dead Redemption 2 Inspired",
+      "tagline": "A love written in the wild",
+      "description": "A frontier-inspired palette of parchment, tobacco brown and dusty sunset, with vintage print details."
+    },
+    "shawshank": {
+      "name": "Shawshank Redemption Philosophy",
+      "tagline": "A promise beneath an open sky",
+      "description": "A reflective cinematic palette of slate blue, warm paper and sunlight, focused on hope and new beginnings."
+    },
+    "selected": "Selected theme",
+    "select": "Select theme",
+    "preview": "Preview this theme",
+    "currentlySelected": "Currently selected",
+    "choose": "Choose website theme",
+    "palette": "Theme colour palette"
+  },
+  "Invitation": {
+    "withFamilies": "Together with our families",
+    "invite": "joyfully invite you to celebrate their wedding",
+    "date": "Wedding date",
+    "venue": "Venue",
+    "rsvp": "Kindly respond",
+    "namesPending": "Our names",
+    "datePending": "Date to be announced",
+    "venuePending": "Venue to be announced"
+  },
+  "Story": {
+    "title": "Our Story",
+    "intro": "Every great journey begins with a moment. Ours is still being written.",
+    "beginning": "Where it began",
+    "beginningText": "A chance meeting became a favourite conversation, and a favourite conversation became a promise.",
+    "journey": "The journey",
+    "journeyText": "Through ordinary days and extraordinary memories, we found our way to each other.",
+    "today": "Here and now",
+    "todayText": "With grateful hearts, we invite you to be part of the next chapter."
+  },
+  "Events": {
+    "title": "Wedding Celebrations",
+    "intro": "We would be delighted to celebrate these moments with you.",
+    "date": "Date",
+    "time": "Time",
+    "venue": "Venue",
+    "description": "About this event",
+    "directions": "View directions",
+    "comingSoon": "Event details will be shared soon."
+  },
+  "RSVP": {
+    "title": "RSVP",
+    "intro": "Your presence would make our celebration complete. Please let us know if you can join us.",
+    "name": "Your name",
+    "email": "Email address",
+    "attendance": "Will you be joining us?",
+    "yes": "Joyfully accepts",
+    "no": "Regretfully declines",
+    "guests": "Number of guests",
+    "dietary": "Dietary requirements",
+    "message": "A message for the couple",
+    "submit": "Send RSVP",
+    "success": "Thank you! Your response has been received.",
+    "error": "We could not send your response. Please try again.",
+    "required": "Please complete this field."
+  },
+  "Gallery": {
+    "title": "Our Gallery",
+    "intro": "A few moments we would love to remember with you.",
+    "empty": "Our photographs will appear here soon.",
+    "imageAlt": "Wedding memory {number}"
+  },
+  "Family": {
+    "title": "Our Families",
+    "intro": "With the love and blessings of our families.",
+    "brideFamily": "Bride’s family",
+    "groomFamily": "Groom’s family"
+  },
+  "Guestbook": {
+    "title": "Guestbook",
+    "intro": "Leave a note, a blessing, or a memory for us to treasure.",
+    "name": "Your name",
+    "message": "Your wishes",
+    "submit": "Leave a message",
+    "success": "Your message has been added. Thank you!",
+    "empty": "Be the first to leave a wish."
+  },
+  "Games": {
+    "title": "Wedding Games",
+    "intro": "A little fun for our favourite people.",
+    "play": "Play now",
+    "comingSoon": "More games are on their way."
+  },
+  "Puzzle": {
+    "title": "A Little Wedding Puzzle",
+    "instructions": "Put the pieces together and reveal the picture.",
+    "moves": "Moves",
+    "restart": "Start again",
+    "complete": "You solved it! Well done.",
+    "hint": "Need a hint?"
+  },
+  "Notifications": {
+    "saved": "Your changes have been saved.",
+    "copied": "Copied to clipboard.",
+    "languageChanged": "Language updated."
+  },
+  "Errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "We couldn’t find that page.",
+    "missingTranslation": "This text is not available in your selected language yet."
+  },
+  "Footer": {
+    "madeWithLove": "Made with love",
+    "forGuests": "For our favourite people",
+    "copyright": "All our love, always."
+  },
+  "Loading": {
+    "message": "Preparing a little moment of magic…"
+  },
+  "Metadata": {
+    "title": "Our Wedding",
+    "titleTemplate": "%s | Our Wedding",
+    "description": "Join us as we celebrate our wedding, our story, and the people we love."
+  }
+}
