@@ -40,7 +40,7 @@ export async function GET() {
   if (!config) {
     if (process.env.NODE_ENV === "production") return unavailable();
     const entries = (memory.__weddingSubmissions ?? []).filter((entry) => entry.type === "guestbook").map(({ id, name, message, created_at }) => ({ id, name, message, createdAt: created_at }));
-    return NextResponse.json({ entries, storage: "development-memory", persistent: false });
+    return NextResponse.json({ entries, storage: "development-memory", persistent: false }, { headers: { "Cache-Control": "no-store" } });
   }
   try {
     const response = await fetch(`${config.url}/rest/v1/wedding_submissions?select=id,name,message,created_at&type=eq.guestbook&order=created_at.desc&limit=50`, {
@@ -48,7 +48,7 @@ export async function GET() {
     });
     if (!response.ok) return unavailable();
     const entries = (await response.json() as Array<{ id: string; name: string; message: string; created_at: string }>).map(({ id, name, message, created_at }) => ({ id, name, message, createdAt: created_at }));
-    return NextResponse.json({ entries, storage: "supabase", persistent: true });
+    return NextResponse.json({ entries, storage: "supabase", persistent: true }, { headers: { "Cache-Control": "no-store" } });
   } catch { return unavailable(); }
 }
 
