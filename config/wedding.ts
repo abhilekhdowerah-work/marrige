@@ -1,17 +1,47 @@
 /**
- * Central wedding details. Replace null/empty placeholders with confirmed facts.
- * Keep names, dates, venues and family/contact data out of translation files.
+ * Demo wedding content. Replace values here when the couple confirms details.
+ * Dates use ISO 8601; displayed copy belongs in locale message catalogs.
  */
 export const weddingContent = {
-  couple: { brideName: "", groomName: "" },
-  wedding: { date: null as string | null, venue: null as string | null, address: null as string | null },
+  couple: { brideName: "Ananya Deka", groomName: "Arjun Saikia", brideShortName: "Ananya", groomShortName: "Arjun" },
+  wedding: {
+    date: "2027-04-18T10:30:00+05:30", dateLabel: "18 April 2027", time: "10:30 AM",
+    venue: "The Garden Pavilion", address: "Beltola, Guwahati, Assam 781028, India",
+    mapQuery: "The Garden Pavilion, Beltola, Guwahati, Assam"
+  },
   events: [
-    { id: "engagement", date: null as string | null, time: null as string | null, venue: null as string | null, description: null as string | null },
-    { id: "wedding", date: null as string | null, time: null as string | null, venue: null as string | null, description: null as string | null }
+    { id: "engagement", date: "2027-04-16", time: "5:00 PM", venue: "The Garden Pavilion", descriptionKey: "engagementDescription" },
+    { id: "haldi", date: "2027-04-17", time: "9:00 AM", venue: "Deka Residence, Guwahati", descriptionKey: "haldiDescription" },
+    { id: "mehendi", date: "2027-04-17", time: "3:30 PM", venue: "Deka Residence, Guwahati", descriptionKey: "mehendiDescription" },
+    { id: "wedding", date: "2027-04-18", time: "10:30 AM", venue: "The Garden Pavilion", descriptionKey: "weddingDescription" },
+    { id: "reception", date: "2027-04-18", time: "7:00 PM", venue: "The Garden Pavilion", descriptionKey: "receptionDescription" }
+  ],
+  story: [
+    { id: "meeting", date: "A spring afternoon", image: "/images/dummy/story-meeting.svg" },
+    { id: "conversation", date: "A little later", image: "/images/dummy/story-conversation.svg" },
+    { id: "first-date", date: "A day to remember", image: "/images/dummy/story-first-date.svg" },
+    { id: "memories", date: "Countless little moments", image: "/images/dummy/story-memories.svg" },
+    { id: "engagement", date: "A promise made", image: "/images/dummy/story-engagement.svg" },
+    { id: "announcement", date: "The next chapter", image: "/images/dummy/story-announcement.svg" }
   ],
   families: {
-    bride: { members: [] as string[] },
-    groom: { members: [] as string[] }
+    bride: [
+      { id: "bride-parent-1", name: "Mrs. & Mr. Deka", relation: "Parents", bioKey: "familyBioOne", image: "/images/dummy/family-bride-1.svg" },
+      { id: "bride-parent-2", name: "Family & loved ones", relation: "Loved ones", bioKey: "familyBioTwo", image: "/images/dummy/family-bride-2.svg" }
+    ],
+    groom: [
+      { id: "groom-parent-1", name: "Mrs. & Mr. Saikia", relation: "Parents", bioKey: "familyBioOne", image: "/images/dummy/family-groom-1.svg" },
+      { id: "groom-parent-2", name: "Family & loved ones", relation: "Loved ones", bioKey: "familyBioTwo", image: "/images/dummy/family-groom-2.svg" }
+    ]
   },
-  contact: { email: null as string | null, phone: null as string | null }
+  gallery: [
+    { id: "memory-1", image: "/images/dummy/gallery-1.svg", captionKey: "galleryCaptionOne", shape: "tall" },
+    { id: "memory-2", image: "/images/dummy/gallery-2.svg", captionKey: "galleryCaptionTwo", shape: "wide" },
+    { id: "memory-3", image: "/images/dummy/gallery-3.svg", captionKey: "galleryCaptionThree", shape: "square" },
+    { id: "memory-4", image: "/images/dummy/gallery-4.svg", captionKey: "galleryCaptionFour", shape: "tall" },
+    { id: "memory-5", image: "/images/dummy/gallery-5.svg", captionKey: "galleryCaptionFive", shape: "square" },
+    { id: "memory-6", image: "/images/dummy/gallery-6.svg", captionKey: "galleryCaptionSix", shape: "wide" }
+  ],
+  familiesContact: { email: "hello@example.com", phone: "+91 90000 00000" },
+  rsvp: { deadline: "2027-03-31", maxAttendees: 6 }
 } as const;

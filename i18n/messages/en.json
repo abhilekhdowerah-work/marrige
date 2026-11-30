@@ -1,10 +1,16 @@
 {
   "HomePage": {
     "eyebrow": "A celebration of love",
-    "title": "Two stories, one beautiful journey.",
-    "description": "Our wedding website is taking shape. Soon, you’ll find our story, celebration details, photographs, and ways to share your wishes here.",
-    "exploreThemes": "Explore the themes",
-    "dateLine": "A day to remember · A lifetime together"
+    "title": "Ananya & Arjun",
+    "description": "Two hearts, two families, one beautiful beginning. We would be honoured to celebrate with you.",
+    "exploreThemes": "Choose your atmosphere",
+    "dateLine": "18 April 2027 · Guwahati, Assam",
+    "invitation": "Open our invitation",
+    "countdown": "The celebration begins in",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
   },
   "Navigation": {
     "home": "Home",
@@ -18,7 +24,9 @@
     "family": "Family",
     "guestbook": "Guestbook",
     "games": "Games",
-    "puzzle": "Puzzle"
+    "puzzle": "Puzzle",
+    "invitation": "Invitation",
+    "location": "Location"
   },
   "Language": {
     "label": "Choose language",
@@ -74,21 +82,40 @@
     "rsvp": "Kindly respond",
     "namesPending": "Our names",
     "datePending": "Date to be announced",
-    "venuePending": "Venue to be announced"
+    "venuePending": "Venue to be announced",
+    "title": "The Wedding Invitation",
+    "message": "With the blessings of our families, we invite you to join us as we begin our life together.",
+    "brideFamily": "Deka Family",
+    "groomFamily": "Saikia Family",
+    "ceremony": "Wedding ceremony",
+    "print": "Print invitation",
+    "printNote": "Please print this page to keep a copy of the invitation."
   },
   "Story": {
     "title": "Our Story",
-    "intro": "Every great journey begins with a moment. Ours is still being written.",
+    "intro": "From a chance hello to a promise for a lifetime. Here are a few chapters of our journey.",
     "beginning": "Where it began",
     "beginningText": "A chance meeting became a favourite conversation, and a favourite conversation became a promise.",
     "journey": "The journey",
     "journeyText": "Through ordinary days and extraordinary memories, we found our way to each other.",
     "today": "Here and now",
-    "todayText": "With grateful hearts, we invite you to be part of the next chapter."
+    "todayText": "With grateful hearts, we invite you to be part of the next chapter.",
+    "meeting": "How we met",
+    "meetingText": "A familiar place, an unexpected hello, and a conversation that made an ordinary day feel different.",
+    "conversation": "Our first conversation",
+    "conversationText": "One message became many. We discovered shared humour, favourite songs and a thousand reasons to keep talking.",
+    "firstDate": "The first date",
+    "firstDateText": "A simple afternoon together turned into a memory we both wanted to replay.",
+    "memories": "Little moments, big memories",
+    "memoriesText": "Quiet walks, long conversations, spontaneous plans and the comfort of being understood.",
+    "engagement": "A promise made",
+    "engagementText": "Surrounded by our families, we promised to keep choosing each other.",
+    "announcement": "The next chapter",
+    "announcementText": "Now we cannot wait to begin married life, with our favourite people beside us."
   },
   "Events": {
-    "title": "Wedding Celebrations",
-    "intro": "We would be delighted to celebrate these moments with you.",
+    "title": "Celebration Schedule",
+    "intro": "Five gatherings, countless memories. We hope you can join us for every moment.",
     "date": "Date",
     "time": "Time",
     "venue": "Venue",
@@ -96,45 +123,84 @@
     "directions": "View directions",
     "comingSoon": "Event details will be shared soon.",
     "engagement": "Engagement",
-    "wedding": "Wedding"
+    "wedding": "Wedding ceremony",
+    "haldi": "Haldi",
+    "mehendi": "Mehendi",
+    "reception": "Reception",
+    "engagementDescription": "An evening of blessings, rings and joyful beginnings.",
+    "haldiDescription": "A bright morning of turmeric, laughter and family traditions.",
+    "mehendiDescription": "An afternoon of intricate henna, music and togetherness.",
+    "weddingDescription": "Join us as we exchange vows and celebrate our union.",
+    "receptionDescription": "Dinner, music and a joyful evening with everyone we love.",
+    "timeline": "Event timeline"
   },
   "RSVP": {
-    "title": "RSVP",
-    "intro": "Your presence would make our celebration complete. Please let us know if you can join us.",
-    "name": "Your name",
+    "title": "Kindly RSVP",
+    "intro": "Your presence would make our celebration complete. Please reply by 31 March 2027.",
+    "name": "Guest name",
     "email": "Email address",
-    "attendance": "Will you be joining us?",
-    "yes": "Joyfully accepts",
-    "no": "Regretfully declines",
-    "guests": "Number of guests",
-    "dietary": "Dietary requirements",
-    "message": "A message for the couple",
-    "submit": "Send RSVP",
-    "success": "Thank you! Your response has been received.",
-    "error": "We could not send your response. Please try again.",
-    "required": "Please complete this field."
+    "attendance": "Will you attend?",
+    "yes": "Happily, yes!",
+    "no": "Sorry, cannot attend",
+    "guests": "Number of attendees",
+    "dietary": "Dietary preference",
+    "message": "Personal message",
+    "submit": "Send my response",
+    "success": "Thank you! Your RSVP was received in this demo session.",
+    "error": "We could not submit your RSVP. Please try again.",
+    "required": "This field is required.",
+    "phone": "Phone number",
+    "dietaryNone": "No special preference",
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "other": "Other / Please contact me",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidPhone": "Enter a valid phone number.",
+    "storageNote": "Demo mode: responses are held temporarily in server memory and are cleared when the server restarts.",
+    "attending": "Attending",
+    "notAttending": "Not attending",
+    "deadline": "Kindly respond by"
   },
   "Gallery": {
     "title": "Our Gallery",
-    "intro": "A few moments we would love to remember with you.",
+    "intro": "A little collection of moments, memories and the people who make them special.",
     "empty": "Our photographs will appear here soon.",
-    "imageAlt": "Wedding memory {number}"
+    "imageAlt": "Wedding memory {number}",
+    "galleryCaptionOne": "A day full of possibility",
+    "galleryCaptionTwo": "A favourite little adventure",
+    "galleryCaptionThree": "The joy of being together",
+    "galleryCaptionFour": "A memory to keep close",
+    "galleryCaptionFive": "Our favourite kind of ordinary",
+    "galleryCaptionSix": "The beginning of forever",
+    "openImage": "Open photograph",
+    "previous": "Previous photograph",
+    "next": "Next photograph",
+    "close": "Close gallery"
   },
   "Family": {
     "title": "Our Families",
-    "intro": "With the love and blessings of our families.",
+    "intro": "Two families, joined by love. We are grateful for the care and blessings that brought us here.",
     "brideFamily": "Bride’s family",
     "groomFamily": "Groom’s family",
-    "comingSoon": "Family details will be shared soon."
+    "comingSoon": "Family details will be shared soon.",
+    "parents": "Parents",
+    "lovedOnes": "Family & loved ones",
+    "familyBioOne": "The loving people whose guidance and blessings have shaped this journey.",
+    "familyBioTwo": "A circle of warmth, laughter and support through every chapter."
   },
   "Guestbook": {
-    "title": "Guestbook",
-    "intro": "Leave a note, a blessing, or a memory for us to treasure.",
+    "title": "A page for your wishes",
+    "intro": "Leave a note, a blessing or a favourite memory for us to treasure.",
     "name": "Your name",
     "message": "Your wishes",
-    "submit": "Leave a message",
-    "success": "Your message has been added. Thank you!",
-    "empty": "Be the first to leave a wish."
+    "submit": "Sign the guestbook",
+    "success": "Your wish has been added for this demo session.",
+    "empty": "Be the first to leave a wish.",
+    "storageNote": "Demo mode: guestbook entries are held temporarily in server memory and are cleared when the server restarts.",
+    "sampleOneName": "Mira & Dev",
+    "sampleOneMessage": "Wishing you a lifetime of laughter, kindness and little adventures together.",
+    "sampleTwoName": "Your favourite people",
+    "sampleTwoMessage": "May your home always be filled with warmth, music and beautiful memories."
   },
   "Games": {
     "title": "Wedding Games",
@@ -158,7 +224,8 @@
   "Errors": {
     "generic": "Something went wrong. Please try again.",
     "notFound": "We couldn’t find that page.",
-    "missingTranslation": "This text is not available in your selected language yet."
+    "missingTranslation": "This text is not available in your selected language yet.",
+    "invalidSubmission": "Please check the highlighted fields and try again."
   },
   "Footer": {
     "madeWithLove": "Made with love",
@@ -172,5 +239,14 @@
     "title": "Our Wedding",
     "titleTemplate": "%s | Our Wedding",
     "description": "Join us as we celebrate our wedding, our story, and the people we love."
+  },
+  "Location": {
+    "title": "Find the celebration",
+    "intro": "We look forward to welcoming you at our wedding venue.",
+    "venue": "The Garden Pavilion",
+    "address": "Beltola, Guwahati, Assam 781028, India",
+    "directions": "Get directions",
+    "mapNote": "Map preview placeholder. Use the directions link to open Google Maps.",
+    "contact": "Questions? Reach our family"
   }
 }
