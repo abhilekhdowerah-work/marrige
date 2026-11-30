@@ -6,11 +6,18 @@ import { PrintableInvitation } from "@/components/wedding/PrintableInvitation";
 import { LightboxGallery } from "@/components/wedding/LightboxGallery";
 import { SubmissionForm } from "@/components/wedding/SubmissionForm";
 import { GuestbookEntries } from "@/components/wedding/GuestbookEntries";
-import { Link } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";\nimport type { Metadata } from "next";\nimport { siteConfig } from "@/config/site";
 
 const sections={story:"Story",invitation:"Invitation",events:"Events",gallery:"Gallery",family:"Family",rsvp:"RSVP",location:"Location",guestbook:"Guestbook",games:"Games",puzzle:"Puzzle"} as const;
 type Section=keyof typeof sections;
-export function generateStaticParams(){return Object.keys(sections).map(section=>({section}));}
+export async function generateMetadata({params}:{params:Promise<{locale:string;section:string}>}):Promise<Metadata>{
+ const {locale,section}=await params;
+ if(!(section in sections))return {};
+ const t=await getTranslations({locale,namespace:sections[section as Section]});
+ const title=t("title"),description=t("intro");
+ return {title,description,alternates:{canonical:`/${locale}/${section}`},openGraph:{title,description,type:"website",siteName:siteConfig.name,url:`/${locale}/${section}`,images:[{url:"/images/dummy/hero.svg",width:900,height:560,alt:description}]},twitter:{card:"summary_large_image",title,description,images:["/images/dummy/hero.svg"]}};
+}
+\nexport function generateStaticParams(){return Object.keys(sections).map(section=>({section}));}
 
 export default async function ContentSectionPage({params}:{params:Promise<{locale:string;section:string}>}){
  const {locale,section}=await params;
