@@ -19,8 +19,13 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
   const [previewId, setPreviewId] = useState<ThemeId | null>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as ThemeId | null;
-    // Intentional hydration restore: read the saved preference after SSR to avoid a client/server markup mismatch.
+    let stored: ThemeId | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY) as ThemeId | null;
+    } catch {
+      // Storage may be disabled; keep the default theme.
+    }
+    // Restore after hydration to avoid a server/client markup mismatch.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored && stored in themes) setThemeId(stored);
   }, []);
@@ -37,7 +42,11 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
     setTheme: (id) => {
       setThemeId(id);
       setPreviewId(null);
-      window.localStorage.setItem(STORAGE_KEY, id);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, id);
+      } catch {
+        // The selected theme remains active for this page session.
+      }
     },
     previewTheme: setPreviewId,
     clearPreview: () => setPreviewId(null)
