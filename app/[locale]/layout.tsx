@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { siteConfig } from "@/config/site";
 import { routing, type Locale } from "@/i18n/routing";
 import "../globals.css";
 
@@ -14,8 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: t("title"), template: t("titleTemplate") },
     description: t("description"),
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-    openGraph: { title: t("title"), description: t("description"), type: "website" },
+    metadataBase: new URL(siteConfig.url),
+    alternates: { canonical: `/${locale}` },
+    openGraph: { title: t("title"), description: t("description"), type: "website", siteName: siteConfig.name, url: `/${locale}`, images: [{ url: "/images/dummy/hero.svg", width: 900, height: 560, alt: t("description") }], locale: locale },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/images/dummy/hero.svg"] },
     robots: { index: true, follow: true }
   };
 }
