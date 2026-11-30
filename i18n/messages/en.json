@@ -10,7 +10,15 @@
     "home": "Home",
     "themes": "Themes",
     "main": "Main navigation",
-    "weddingHome": "Wedding home"
+    "weddingHome": "Wedding home",
+    "story": "Our Story",
+    "events": "Events",
+    "rsvp": "RSVP",
+    "gallery": "Gallery",
+    "family": "Family",
+    "guestbook": "Guestbook",
+    "games": "Games",
+    "puzzle": "Puzzle"
   },
   "Language": {
     "label": "Choose language",
@@ -86,7 +94,9 @@
     "venue": "Venue",
     "description": "About this event",
     "directions": "View directions",
-    "comingSoon": "Event details will be shared soon."
+    "comingSoon": "Event details will be shared soon.",
+    "engagement": "Engagement",
+    "wedding": "Wedding"
   },
   "RSVP": {
     "title": "RSVP",
@@ -114,7 +124,8 @@
     "title": "Our Families",
     "intro": "With the love and blessings of our families.",
     "brideFamily": "Bride’s family",
-    "groomFamily": "Groom’s family"
+    "groomFamily": "Groom’s family",
+    "comingSoon": "Family details will be shared soon."
   },
   "Guestbook": {
     "title": "Guestbook",
