@@ -1,2 +1,17 @@
 @import "tailwindcss";
 :root{color-scheme:light;--background:#fbfaf7;--foreground:#172033}*{box-sizing:border-box}html{min-height:100%;background:var(--background)}body{min-height:100vh;margin:0;background:var(--background);color:var(--foreground);font-family:Arial,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",sans-serif}:lang(as){font-family:"Noto Sans Bengali","Nirmala UI",sans-serif}:lang(sa),:lang(hi){font-family:"Noto Sans Devanagari","Nirmala UI",sans-serif}
+.route-stage { min-height: 1px; }
+.wedding-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.wedding-gallery-item { position:relative; margin:0; padding:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); }
+.wedding-gallery-image { overflow:hidden; aspect-ratio:4/5; background:var(--background); }
+.wedding-gallery-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .7s ease; }
+.wedding-gallery-item:hover img { transform:scale(1.04); }
+.wedding-gallery-item figcaption { padding:12px 4px 4px; color:var(--muted); font-family:var(--font-display); font-size:13px; }
+.gallery-index { position:absolute; top:18px; left:18px; padding:5px 8px; background:var(--surface); color:var(--primary); font-size:10px; }
+:root[data-theme="assamese"] .wedding-gallery-item { border:4px double var(--accent); }
+:root[data-theme="ghibli"] .wedding-gallery-item { border-radius:18px; overflow:hidden; }
+:root[data-theme="bts"] .wedding-gallery-item { border-radius:14px; box-shadow:0 12px 32px #0004; }
+:root[data-theme="rdr2"] .wedding-gallery-item { border:4px double var(--primary); }
+:root[data-theme="shawshank"] .wedding-gallery-item { border-radius:2px; box-shadow:0 12px 32px #26394312; }
+@media (max-width:760px) { .wedding-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+@media (max-width:460px) { .wedding-gallery { grid-template-columns:1fr; } }
