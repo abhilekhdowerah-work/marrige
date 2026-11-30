@@ -21,6 +21,14 @@ export function SiteShell({ children }: Readonly<{ children: React.ReactNode }>)
         <nav className="site-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
           <Link href="/themes"><Palette size={15} /> {t("themes")}</Link>
+          <Link href="/story">{t("story")}</Link>
+          <Link href="/events">{t("events")}</Link>
+          <Link href="/rsvp">{t("rsvp")}</Link>
+          <Link href="/gallery">{t("gallery")}</Link>
+          <Link href="/family">{t("family")}</Link>
+          <Link href="/guestbook">{t("guestbook")}</Link>
+          <Link href="/games">{t("games")}</Link>
+          <Link href="/puzzle">{t("puzzle")}</Link>
         </nav>
         <div className="site-preferences">
           <LanguageSwitcher />
