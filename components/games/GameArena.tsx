@@ -3,7 +3,7 @@ import { useMemo,useState } from "react";
 import Image from "next/image";
 import { useTranslations,useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { saveGameResult,type GameId } from "@/games/engine/progress";
+import { recordGameStarted,saveGameResult,type GameId } from "@/games/engine/progress";
 
 const ART="/images/dummy/hero.svg";
 const DIFFERENCE_A="/images/dummy/difference-a.svg";
@@ -25,7 +25,7 @@ export function GameArena({game}:{game:GameId}){
  const [question,setQuestion]=useState(0),[answers,setAnswers]=useState<number[]>([]);
  const [stage,setStage]=useState(0),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState("");
  const finish=(points:number)=>{if(done)return;setDone(true);setScore(points);saveGameResult(game,points)};
- const begin=()=>{setStarted(true);setPaused(false);setDone(false);setScore(0);setMoves(0);setSelected(null);setDifferences([]);setFlipped([]);setMatched([]);setFoundWords([]);setActiveWord(null);setWordProgress([]);setQuestion(0);setAnswers([]);setStage(0);setAnswer("");setFeedback("");if(game==="love-story-puzzle"||game==="sliding-puzzle")setTiles(game==="sliding-puzzle"?makeSolvable(size):shuffled(Array.from({length:size*size},(_,i)=>i)));if(game==="memory-match")setCards(shuffled([...symbols.slice(0,pairCount),...symbols.slice(0,pairCount)]));};
+ const begin=()=>{recordGameStarted();setStarted(true);setPaused(false);setDone(false);setScore(0);setMoves(0);setSelected(null);setDifferences([]);setFlipped([]);setMatched([]);setFoundWords([]);setActiveWord(null);setWordProgress([]);setQuestion(0);setAnswers([]);setStage(0);setAnswer("");setFeedback("");if(game==="love-story-puzzle"||game==="sliding-puzzle")setTiles(game==="sliding-puzzle"?makeSolvable(size):shuffled(Array.from({length:size*size},(_,i)=>i)));if(game==="memory-match")setCards(shuffled([...symbols.slice(0,pairCount),...symbols.slice(0,pairCount)]));};
  const swap=(a:number,b:number)=>{if(a===b)return;const next=[...tiles];[next[a],next[b]]=[next[b],next[a]];setTiles(next);setMoves(v=>v+1);setSelected(null);if(next.every((v,i)=>v===i)){finish(Math.max(10,100-moves))}};
  const tapTile=(index:number)=>{if(game==="sliding-puzzle"){const empty=tiles.indexOf(0),r=Math.floor(index/size),c=index%size,er=Math.floor(empty/size),ec=empty%size;if(Math.abs(r-er)+Math.abs(c-ec)===1){const next=[...tiles];[next[index],next[empty]]=[next[empty],next[index]];setTiles(next);setMoves(v=>v+1);if(next.every((v,i)=>v===(i+1)%(size*size)))finish(Math.max(10,100-moves))}return}if(selected===null)setSelected(index);else swap(selected,index)};
  const chooseSize=(n:number)=>{setSize(n);setTiles(game==="sliding-puzzle"?makeSolvable(n):shuffled(Array.from({length:n*n},(_,i)=>i)));setSelected(null)};
