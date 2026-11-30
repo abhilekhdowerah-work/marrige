@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 const root = process.cwd();
 const required = [
- "app/sitemap.ts","app/robots.ts","app/icon.svg","app/api/wedding-submissions/route.ts",
+ "app/sitemap.ts","app/robots.ts","app/icon.svg","app/[locale]/opengraph-image.tsx","app/[locale]/twitter-image.tsx","app/api/wedding-submissions/route.ts",
  "supabase/migrations/202612010001_wedding_submissions.sql",
  "app/[locale]/page.tsx","app/[locale]/[section]/page.tsx",
  "app/[locale]/games/page.tsx","app/[locale]/games/[game]/page.tsx",
