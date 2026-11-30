@@ -27,7 +27,8 @@
     "puzzle": "Puzzle",
     "invitation": "Invitation",
     "location": "Location",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skipToContent": "Skip to main content"
   },
   "Language": {
     "label": "Choose language",
