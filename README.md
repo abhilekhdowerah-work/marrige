@@ -1,49 +1,75 @@
-# Marrige — Multilingual Wedding Website
+# Wedding Website
 
-A themeable, multilingual wedding website built with Next.js App Router, TypeScript, Tailwind CSS, next-intl, and Framer Motion.
+A multilingual wedding website built with Next.js App Router, next-intl, TypeScript, Tailwind CSS and a configurable five-theme engine.
 
-## Getting started
-
-Requirements: Node.js 20.9+ and npm.
+## Local development
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. Supported locales are `/en`, `/as`, `/sa`, and `/hi`.
+Open `http://localhost:3000/en`. Supported locales are `en`, `as`, `hi` and `sa`.
 
-## Internationalization
+## Website sections
 
-- Locale routing and message loading are configured in `i18n/routing.ts` and `i18n/request.ts`.
-- Translation dictionaries are maintained in `i18n/messages/{en,as,sa,hi}.json`.
-- The default locale is English. Locale-prefixed routes preserve the current page when switching languages.
-- The language switcher stores the selected locale locally and next-intl persists it in a cookie.
-- Assamese uses Assamese script; Hindi and Sanskrit use Devanagari. CSS font stacks provide script-appropriate fallbacks.
-- Add all new user-facing copy to all four dictionaries; do not hardcode interface text in React components.
+- Welcome page with live countdown and invitation call to action
+- Theme gallery with five selectable themes
+- Our Story timeline
+- Printable wedding invitation
+- Engagement, Haldi, Mehendi, Wedding and Reception schedule
+- Masonry gallery with keyboard-accessible lightbox
+- Bride's and groom's family introductions
+- Zod-validated RSVP form
+- Venue details and Google Maps directions link
+- Guestbook with sample wishes and guest submissions
 
-## Wedding content
+Every page uses the active theme and locale. The language selector preserves the current route; theme and language preferences are remembered by the existing providers.
 
-Replace the placeholders in `config/wedding.ts` with confirmed names, dates, event details, venue, family members and contact details. Factual wedding details are deliberately kept separate from translation dictionaries.
+## Configure real wedding details
 
-## Theme engine
+Edit `config/wedding.ts` to change:
+- Couple names
+- Wedding date, time, venue, address and map query
+- Event schedule
+- Story and gallery image paths
+- Family members and portrait paths
+- RSVP deadline and attendee limit
+- Contact email and phone number
 
-Theme definitions live in `themes/registry.ts`; the ThemeProvider stores the selected theme and temporary previews. The theme picker and navigation switcher read from the registry. Five themes remain available in every locale.
+Keep interface copy in `i18n/messages/{en,as,hi,sa}.json`. Add the same message keys to all four files. Replace the sample SVG artwork under `public/images/dummy/` with approved photographs when available.
 
-## Adding a translation
+## RSVP and Guestbook storage warning
 
-1. Add the message key to all four JSON dictionaries.
-2. Use `useTranslations` in client components or `getTranslations` in server components.
-3. Use translated accessible labels for buttons, controls and image descriptions.
-4. Run lint, typecheck and production build.
+The current `/api/wedding-submissions` endpoint validates input with Zod and stores submissions in a process-level in-memory array. It is **temporary development storage only**:
+- Data may disappear when the server restarts or a deployment/serverless instance changes.
+- It is not a durable database and should not be used for collecting real guest responses.
+- No claim of permanent storage is made by the UI.
+
+Before launch, replace the in-memory adapter with a durable database or managed form service, add rate limiting, spam protection, privacy/retention policy, and secure access to RSVP records. The guestbook API currently exposes guestbook wishes publicly by design; review consent and moderation requirements before production.
 
 ## Quality checks
 
 ```bash
+npm run validate:locales
 npm run lint
 npm run typecheck
 npm run build
 ```
 
-No copyrighted characters, logos, film stills or official artwork are bundled. Theme artwork is composed from original CSS treatments.
+GitHub Actions runs these checks for pull requests and feature branches.
+
+## Theme architecture
+
+Theme IDs: `assamese`, `ghibli`, `bts`, `rdr2`, `shawshank`.
+
+The theme registry in `themes/registry.ts` owns palette, typography, component variants and animation preferences. Theme-specific styling is applied through CSS variables and `data-theme`; locale-specific font stacks are layered on top so all five themes work with Assamese and Devanagari scripts.
+
+## Before publishing
+
+1. Replace all sample couple/family/event/contact details.
+2. Replace SVG placeholders with authorized wedding photographs.
+3. Confirm venue, map pin and schedule.
+4. Connect a durable database for RSVP and guestbook.
+5. Test all 20 theme/locale combinations on real mobile devices and target browsers.
+6. Confirm privacy, consent and guestbook moderation requirements.
