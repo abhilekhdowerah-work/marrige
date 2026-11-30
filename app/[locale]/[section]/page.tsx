@@ -17,7 +17,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string;s
  if(!(section in sections))return {};
  const t=await getTranslations({locale,namespace:sections[section as Section]});
  const title=t("title"),description=t("intro");
- return {title,description,alternates:{canonical:`/${locale}/${section}`},openGraph:{title,description,type:"website",siteName:siteConfig.name,url:`/${locale}/${section}`,images:[{url:"/images/dummy/hero.svg",width:900,height:560,alt:description}]},twitter:{card:"summary_large_image",title,description,images:["/images/dummy/hero.svg"]}};
+ return {title,description,alternates:{canonical:`/${locale}/${section}`},openGraph:{title,description,type:"website",siteName:siteConfig.name,url:`/${locale}/${section}`},twitter:{card:"summary_large_image",title,description,images:["/images/dummy/hero.svg"]}};
 }
 
 export function generateStaticParams(){return Object.keys(sections).map(section=>({section}));}
