@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 export async function generateMetadata({params}:{params:Promise<{locale:string;game:string}>}):Promise<Metadata>{
  const {locale,game}=await params;if(!GAME_IDS.includes(game as GameId))return {};
  const g=await getTranslations({locale,namespace:"GamePlay"});const title=g(game),description=g(game+"Desc");
- return {title,description,alternates:{canonical:`/${locale}/games/${game}`},openGraph:{title,description,siteName:siteConfig.name,type:"website",images:["/images/dummy/hero.svg"]}};
+ return {title,description,alternates:{canonical:`/${locale}/games/${game}`},openGraph:{title,description,siteName:siteConfig.name,type:"website"}};
 }
 export default async function GamePage({params}:{params:Promise<{locale:string;game:string}>}){
  const {game}=await params;if(!GAME_IDS.includes(game as GameId))notFound();
