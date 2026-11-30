@@ -161,7 +161,8 @@
     "attending": "Attending",
     "notAttending": "Not attending",
     "deadline": "Kindly respond by",
-    "storageTemporary": "Development preview: this response is held temporarily and may be cleared when the server restarts."
+    "storageTemporary": "Development preview: this response is held temporarily and may be cleared when the server restarts.",
+    "storagePending": "Submissions use the storage configured for this website. A confirmation will tell you whether your response was saved persistently."
   },
   "Gallery": {
     "title": "Our Gallery",
@@ -203,7 +204,8 @@
     "sampleOneMessage": "Wishing you a lifetime of laughter, kindness and little adventures together.",
     "sampleTwoName": "Your favourite people",
     "sampleTwoMessage": "May your home always be filled with warmth, music and beautiful memories.",
-    "storageTemporary": "Development preview: this response is held temporarily and may be cleared when the server restarts."
+    "storageTemporary": "Development preview: this response is held temporarily and may be cleared when the server restarts.",
+    "storagePending": "Submissions use the storage configured for this website. A confirmation will tell you whether your response was saved persistently."
   },
   "Games": {
     "title": "Wedding Arcade",
