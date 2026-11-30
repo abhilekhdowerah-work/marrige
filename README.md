@@ -1,19 +1,12 @@
-# Marrige — Wedding Website
+# Marrige — Multilingual Wedding Website
 
-A multilingual wedding website foundation using Next.js App Router, TypeScript, Tailwind CSS, and next-intl.
-
-## Requirements
-- Node.js 20.9 or newer
-- npm
+A themeable, multilingual wedding website built with Next.js App Router, TypeScript, Tailwind CSS, next-intl, and Framer Motion.
 
 ## Getting started
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
-Visit http://localhost:3000. Locale routes: /en, /as, /sa, /hi.
+- Node.js 20.9+
+- npm
 
+<<<<<<< HEAD
 ## Scripts
 - npm run dev — development server
 - npm run lint — ESLint
@@ -22,22 +15,53 @@ Visit http://localhost:3000. Locale routes: /en, /as, /sa, /hi.
 
 - npm run format / format:check — Prettier
 - npm run start — production server
+=======
+    npm install
+    cp .env.example .env.local
+    npm run dev
+>>>>>>> 0a9e9ce3620a80f2c614e488e7aa76b05ae05b67
 
-## Structure
-- app/[locale] — localized routes and layout; app/api — API handlers
-- components — layout, navigation, wedding, themes, games, shared UI
-- themes — Assamese, Ghibli, BTS, RDR2, Shawshank theme modules
-- i18n — locale routing, request configuration, navigation, translations
-- games, hooks, lib, types, config — future modules and shared code
-- public/images — dummy, theme, and icon assets
+Open http://localhost:3000. Locales: /en, /as, /sa, /hi.
 
-## Fonts and languages
-English (en), Assamese (as), Sanskrit (sa), Hindi (hi). CSS font stacks use platform fallbacks for Bengali/Assamese and Devanagari. Self-host licensed font files in a later asset pass for consistent rendering.
+## Theme engine
+The theme engine is configuration-driven. Theme definitions live in themes/registry.ts and share a WeddingTheme contract: identity, palette, font stacks, background, component variants, animation preferences, and decorative asset descriptors.
 
-## Environment
-See .env.example. Never commit secrets. Set NEXT_PUBLIC_SITE_URL to the canonical deployment URL.
+- components/theme/ThemeProvider.tsx owns selected and temporary preview themes.
+- The selected theme is stored in localStorage under marrige:selected-theme.
+- The default is Assamese Traditional.
+- CSS custom properties are applied through data-theme on the document root.
+- ThemeSwitcher is available in the global navigation.
+- ThemeGallery provides responsive preview cards and theme selection.
+- ThemeLoadingScreen and InvitationCard are reusable theme-aware presentation components.
 
-## Scope
-Foundation only. Story, events, gallery, RSVP, games, guestbook, theme selection, persistence, and backend integrations are intentionally not built yet.
+### Adding a theme
+1. Add a new ThemeId value in themes/registry.ts.
+2. Add a complete configuration object matching WeddingTheme.
+3. Add matching root CSS tokens and a theme background class in app/globals.css.
+4. Add original or licensed assets under public/images/themes.
+5. The theme picker and navigation switcher read from the registry automatically.
 
-Run npm install, npm run lint, npm run typecheck, and npm run build before merging.
+All themes share the same page components and wedding content. Theme-specific styling is expressed through tokens and semantic CSS selectors, not duplicated pages.
+
+## Current themes
+- Assamese Traditional — woven silk-inspired geometry and ceremonial ivory, red and gold
+- Ghibli Inspired — storybook sky, meadow gradients and gentle ambient motion; original CSS scenery only
+- BTS Inspired — starlight, lavender and midnight violet; no official marks or artwork
+- Frontier Romance — sepia parchment and western print styling inspired by frontier storytelling
+- Freedom & Hope — cinematic slate, paper and sunlight inspired by themes of hope and freedom
+
+No copyrighted characters, logos, film stills, or official artwork are bundled. Theme thumbnails and decorative treatments are original CSS compositions.
+
+## Project structure
+- app/[locale] — localized pages
+- components/layout — global shell and navigation
+- components/theme — provider, switcher, gallery, loading presentation
+- components/wedding — reusable wedding presentation components
+- themes — theme registry and configuration
+- i18n — locale routing and translations
+- hooks, lib, types, config — shared utilities
+
+## Quality checks
+Run npm run lint, npm run typecheck, and npm run build before merging.
+
+The GitHub integration used for this change can commit and inspect repository files, but it does not provide a local Node.js checkout. These commands still need to be run in CI or locally before merging.
