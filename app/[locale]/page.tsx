@@ -8,7 +8,6 @@ import { weddingContent } from "@/config/wedding";
 
 export default function HomePage() {
  const t=useTranslations("HomePage");
- const invitation=useTranslations("Invitation");
  const names=`${weddingContent.couple.brideName} & ${weddingContent.couple.groomName}`;
  return <main className="home-page">
   <motion.section className="home-hero immersive-hero" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.7}}>
