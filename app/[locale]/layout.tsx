@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("description"),
     metadataBase: new URL(siteConfig.url),
     alternates: { canonical: `/${locale}` },
-    openGraph: { title: t("title"), description: t("description"), type: "website", siteName: siteConfig.name, url: `/${locale}`, images: [{ url: "/images/dummy/hero.svg", width: 900, height: 560, alt: t("description") }], locale: locale },
+    openGraph: { title: t("title"), description: t("description"), type: "website", siteName: siteConfig.name, url: `/${locale}`, locale: locale },
     twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/images/dummy/hero.svg"] },
     robots: { index: true, follow: true }
   };
