@@ -1,0 +1,1 @@
+export const siteConfig = { name: "Our Wedding", description: "A celebration of love, family, and togetherness.", url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000", locales: ["en","as","sa","hi"] as const } as const;
