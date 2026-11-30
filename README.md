@@ -18,8 +18,9 @@ Visit http://localhost:3000. Locale routes: /en, /as, /sa, /hi.
 - npm run dev — development server
 - npm run lint — ESLint
 - npm run typecheck — TypeScript validation
-- npm run format / format:check — Prettier
 - npm run build — production build
+
+- npm run format / format:check — Prettier
 - npm run start — production server
 
 ## Structure
