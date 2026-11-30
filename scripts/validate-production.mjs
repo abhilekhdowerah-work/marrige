@@ -18,7 +18,7 @@ const registry=readFileSync(join(root,"themes/registry.ts"),"utf8");
 for(const id of themeIds)if(!registry.includes(`"${id}"`))throw new Error("Missing theme "+id);
 for(const locale of locales){const messages=JSON.parse(readFileSync(join(root,`i18n/messages/${locale}.json`),"utf8"));if(!messages.Navigation?.menu)throw new Error(locale+" missing mobile menu translation");if(!messages.RSVP?.storageTemporary||!messages.Guestbook?.storageTemporary)throw new Error(locale+" missing temporary storage warning")}
 const wedding=readFileSync(join(root,"config/wedding.ts"),"utf8");
-for(const [,asset] of wedding.matchAll(/"([^"]+\\.svg)"/g)){if(asset.startsWith("/images/")&&!existsSync(join(root,"public",asset.slice(1))))throw new Error("Missing wedding asset "+asset)}
+for(const [,asset] of wedding.matchAll(/"([^"]+\.svg)"/g)){if(asset.startsWith("/images/")&&!existsSync(join(root,"public",asset.slice(1))))throw new Error("Missing wedding asset "+asset)}
 const api=readFileSync(join(root,"app/api/wedding-submissions/route.ts"),"utf8");
 if(!api.includes("SUPABASE_SERVICE_ROLE_KEY")||!api.includes('process.env.NODE_ENV === "production"'))throw new Error("Production submissions must use persistent storage or fail closed.");
 console.log(`Validated ${required.length} integration files, ${locales.length} locales × ${themeIds.length} themes, and referenced wedding artwork.`);
