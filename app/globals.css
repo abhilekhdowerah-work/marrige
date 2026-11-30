@@ -438,3 +438,11 @@ html[lang="hi"] .site-frame,html[lang="sa"] .site-frame { --font-display:"Noto S
 @media(max-width:980px) { .site-header { justify-content:space-between; } .site-header>.site-nav { display:none; } .mobile-nav { display:block; order:3; } .site-preferences { order:2; margin-left:auto; } }
 @media(max-width:540px) { .site-header { gap:8px; } .site-brand { font-size:16px; } .site-preferences { gap:5px; } .theme-switcher select { max-width:82px; } .language-switcher select { max-width:72px; } .mobile-nav[open] nav { grid-template-columns:1fr 1fr; } }
 @media(prefers-reduced-motion:reduce) { .mobile-nav nav { scroll-behavior:auto; } }
+
+
+.skip-link { position:fixed; z-index:100; top:10px; left:10px; transform:translateY(-160%); padding:11px 15px; border-radius:7px; background:var(--surface); color:var(--text); box-shadow:0 5px 24px #0003; }
+.skip-link:focus { transform:translateY(0); outline:3px solid var(--accent); outline-offset:3px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+button:disabled { cursor:not-allowed; opacity:.65; }
+:root[data-theme="bts"] .button-primary,:root[data-theme="bts"] .theme-apply-button { color:#1b1230; }
+@media print { .skip-link,.mobile-nav { display:none!important; } }
