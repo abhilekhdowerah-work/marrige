@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 export function Countdown({ target }: { target: string }) {
   const t = useTranslations("HomePage");
   const [now, setNow] = useState<number | null>(null);
-  useEffect(() => { setNow(Date.now()); const id = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(id); }, []);
+  useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(id); }, []);
   const distance = Math.max(0, new Date(target).getTime() - (now ?? Date.now()));
   const values = [
     [Math.floor(distance / 86400000), t("days")],
