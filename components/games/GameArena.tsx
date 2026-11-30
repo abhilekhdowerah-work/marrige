@@ -5,7 +5,9 @@ import { useTranslations,useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { saveGameResult,type GameId } from "@/games/engine/progress";
 
-const ART="/images/dummy/hero.svg";\nconst DIFFERENCE_A="/images/dummy/difference-a.svg";\nconst DIFFERENCE_B="/images/dummy/difference-b.svg";
+const ART="/images/dummy/hero.svg";
+const DIFFERENCE_A="/images/dummy/difference-a.svg";
+const DIFFERENCE_B="/images/dummy/difference-b.svg";
 const symbols=["💗","🌸","💍","🪷","⭐","🦋","🌿","🪔","💐","🕊️"];
 const questions=[{q:"q1",a:["q1a","q1b","q1c"],correct:1},{q:"q2",a:["q2a","q2b","q2c"],correct:0},{q:"q3",a:["q3a","q3b","q3c"],correct:0}];
 const wordKeys=["wordLove","wordWedding","wordFamily","wordTogether","wordForever","wordAssamese","wordSanskrit"];
