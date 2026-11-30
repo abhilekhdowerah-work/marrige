@@ -18,10 +18,11 @@ export default async function ContentSectionPage({params}:{params:Promise<{local
  const key=section as Section;
  const t=await getTranslations({locale,namespace:sections[key]});
  const date=(value:string)=>new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"Asia/Kolkata"}).format(new Date(value+"T12:00:00+05:30"));
+ const storyKey=(id:string)=>id==="first-date"?"firstDate":id;
  return <main className={`content-page section-${key}`}>
   <section className="content-panel">
    <p className="eyebrow">{t("title")}</p><h1>{t("title")}</h1><p className="content-intro">{t("intro")}</p>
-   {key==="story"&&<div className="story-timeline">{weddingContent.story.map((item,i)=><article className={`story-moment ${i%2?"reverse":""}`} key={item.id}><div className="story-image"><Image src={item.image} alt={t(item.id)} width={900} height={1100}/></div><div className="story-copy"><span className="story-number">{String(i+1).padStart(2,"0")}</span><h2>{t(item.id)}</h2><p>{t(item.id+"Text")}</p></div></article>)}</div>}
+   {key==="story"&&<div className="story-timeline">{weddingContent.story.map((item,i)=><article className={`story-moment ${i%2?"reverse":""}`} key={item.id}><div className="story-image"><Image src={item.image} alt={t(storyKey(item.id))} width={900} height={1100}/></div><div className="story-copy"><span className="story-number">{String(i+1).padStart(2,"0")}</span><h2>{t(storyKey(item.id))}</h2><p>{t(storyKey(item.id)+"Text")}</p></div></article>)}</div>}
    {key==="invitation"&&<PrintableInvitation/>}
    {key==="events"&&<><p className="timeline-label">{t("timeline")}</p><div className="event-timeline">{weddingContent.events.map((event,i)=><article className="event-card" key={event.id}><div className="event-marker">{String(i+1).padStart(2,"0")}</div><div><p className="event-date">{date(event.date)} · {event.time}</p><h2>{t(event.id)}</h2><p>{t(event.descriptionKey)}</p><p className="event-venue">{event.venue}</p></div></article>)}</div></>}
    {key==="gallery"&&<LightboxGallery photos={weddingContent.gallery.map(item=>({...item,caption:t(item.captionKey)}))}/>}
