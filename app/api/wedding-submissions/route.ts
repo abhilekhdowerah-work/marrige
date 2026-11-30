@@ -29,7 +29,7 @@ function supabaseConfig() {
   return url && key ? { url, key } : null;
 }
 function unavailable() {
-  return NextResponse.json({ error: "SUBMISSION_STORAGE_UNAVAILABLE" }, { status: 503 });
+  return NextResponse.json({ error: "SUBMISSION_STORAGE_UNAVAILABLE" }, { status: 503, headers: { "Cache-Control": "no-store" } });
 }
 function supabaseHeaders(key: string, prefer?: string) {
   return { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) };
@@ -54,9 +54,16 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const origin = request.headers.get("origin");
+    const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+    if (origin && host && new URL(origin).host !== host) {
+      return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 });
+    }
+    const contentLength = Number(request.headers.get("content-length") ?? 0);
+    if (contentLength > 12_000) return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413 });
     const body: unknown = await request.json();
-    const parsed = typeof body === "object" && body !== null && "type" in body && body.type === "rsvp"
-      ? rsvpSchema.safeParse(body) : guestbookSchema.safeParse(body);
+    const isRsvp = typeof body === "object" && body !== null && "type" in body && body.type === "rsvp";
+    const parsed = isRsvp ? rsvpSchema.safeParse(body) : guestbookSchema.safeParse(body);
     if (!parsed.success) return NextResponse.json({ error: "INVALID_SUBMISSION" }, { status: 400 });
     const data = parsed.data;
     const config = supabaseConfig();
@@ -64,13 +71,13 @@ export async function POST(request: Request) {
       if (process.env.NODE_ENV === "production") return unavailable();
       const entry: Entry = { id: crypto.randomUUID(), type: data.type, created_at: new Date().toISOString(), name: data.name, message: data.message };
       memory.__weddingSubmissions!.push(entry);
-      return NextResponse.json({ ok: true, storage: "development-memory", persistent: false }, { status: 201 });
+      return NextResponse.json({ ok: true, storage: "development-memory", persistent: false }, { status: 201, headers: { "Cache-Control": "no-store" } });
     }
     const response = await fetch(`${config.url}/rest/v1/wedding_submissions`, {
       method: "POST", headers: supabaseHeaders(config.key, "return=minimal"),
       body: JSON.stringify({ ...data, created_at: new Date().toISOString() }), cache: "no-store"
     });
     if (!response.ok) return unavailable();
-    return NextResponse.json({ ok: true, storage: "supabase", persistent: true }, { status: 201 });
-  } catch { return NextResponse.json({ error: "INVALID_SUBMISSION" }, { status: 400 }); }
+    return NextResponse.json({ ok: true, storage: "supabase", persistent: true }, { status: 201, headers: { "Cache-Control": "no-store" } });
+  } catch { return NextResponse.json({ error: "INVALID_SUBMISSION" }, { status: 400, headers: { "Cache-Control": "no-store" } }); }
 }
