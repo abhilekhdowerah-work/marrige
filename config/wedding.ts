@@ -3,7 +3,12 @@
  * Dates use ISO 8601; displayed copy belongs in locale message catalogs.
  */
 export const weddingContent = {
-  couple: { brideName: "Ananya Deka", groomName: "Arjun Saikia", brideShortName: "Ananya", groomShortName: "Arjun" },
+  couple: {
+    brideName: "Himbarsha Das",
+    groomName: "Abhilekh Dowerah",
+    brideShortName: "Pilpili",
+    groomShortName: "Abhilekh"
+  },
   wedding: {
     date: "2027-04-18T10:30:00+05:30", dateLabel: "18 April 2027", time: "10:30 AM",
     venue: "The Garden Pavilion", address: "Beltola, Guwahati, Assam 781028, India",
@@ -30,7 +35,7 @@ export const weddingContent = {
       { id: "bride-parent-2", name: "Family & loved ones", relation: "Loved ones", bioKey: "familyBioTwo", image: "/images/dummy/family-bride-2.svg" }
     ],
     groom: [
-      { id: "groom-parent-1", name: "Mrs. & Mr. Saikia", relation: "Parents", bioKey: "familyBioOne", image: "/images/dummy/family-groom-1.svg" },
+      { id: "groom-parent-1", name: "Mrs. & Mr. Dowerah", relation: "Parents", bioKey: "familyBioOne", image: "/images/dummy/family-groom-1.svg" },
       { id: "groom-parent-2", name: "Family & loved ones", relation: "Loved ones", bioKey: "familyBioTwo", image: "/images/dummy/family-groom-2.svg" }
     ]
   },
