@@ -73,6 +73,7 @@ export function CmsWorkspace({ section }: { section: string }) {
       else if(field.kind==="boolean") result[field.key]=Boolean(value);
       else result[field.key]=value===""?null:value;
     }
+    if(!isNew) { for (const key of ["slug","event_key","side","page_id","locale","theme_id","game_id","setting_key"]) delete result[key]; }
     if(module.entity==="translations") result.locale=locale;
     return result;
   }
