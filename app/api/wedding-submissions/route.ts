@@ -75,7 +75,7 @@ export async function POST(request: Request) {
     }
     const response = await fetch(`${config.url}/rest/v1/wedding_submissions`, {
       method: "POST", headers: supabaseHeaders(config.key, "return=minimal"),
-      body: JSON.stringify({ ...data, created_at: new Date().toISOString() }), cache: "no-store"
+      body: JSON.stringify({ ...data, moderation_status: data.type === "guestbook" ? "pending" : "not_applicable", created_at: new Date().toISOString() }), cache: "no-store"
     });
     if (!response.ok) return unavailable();
     return NextResponse.json({ ok: true, storage: "supabase", persistent: true }, { status: 201, headers: { "Cache-Control": "no-store" } });
