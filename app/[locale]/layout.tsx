@@ -5,7 +5,8 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { SiteShell } from "@/components/layout/SiteShell";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteConfig } from "@/config/site";
-import { routing, type Locale } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
+import { getPublishedThemeId } from "@/lib/cms/public";
 import "../globals.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -35,10 +36,11 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
+  const publishedTheme = await getPublishedThemeId();
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <ThemeProvider>
+      <ThemeProvider initialTheme={publishedTheme}>
         <SiteShell>{children}</SiteShell>
       </ThemeProvider>
     </NextIntlClientProvider>

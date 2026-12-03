@@ -14,8 +14,8 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "marrige:selected-theme";
 
-export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [themeId, setThemeId] = useState<ThemeId>(DEFAULT_THEME);
+export function ThemeProvider({ children, initialTheme = DEFAULT_THEME }: Readonly<{ children: React.ReactNode; initialTheme?: ThemeId }>) {
+  const [themeId, setThemeId] = useState<ThemeId>(initialTheme);
   const [previewId, setPreviewId] = useState<ThemeId | null>(null);
 
   useEffect(() => {
