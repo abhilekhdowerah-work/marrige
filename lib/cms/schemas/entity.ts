@@ -29,3 +29,6 @@ export type WritableCmsEntity = keyof typeof cmsEntitySchemas;
 export function validateCmsPayload(entity: WritableCmsEntity, payload: unknown) {
   return cmsEntitySchemas[entity].safeParse(payload);
 }
+export function validateCmsPatchPayload(entity: WritableCmsEntity, payload: unknown) {
+  return cmsEntitySchemas[entity].partial().strict().safeParse(payload);
+}
