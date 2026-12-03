@@ -20,7 +20,7 @@ Apply migrations in order from Supabase Dashboard → SQL Editor:
 1. `202612010001_wedding_submissions.sql` — existing RSVP/guestbook schema.
 2. `202612040001_wedding_cms_foundation.sql` — existing CMS tables, translations, draft/published columns, media metadata, gallery, themes, games, revisions and publishing metadata.
 3. `202612040002_cms_indexes_and_rls.sql` — additive indexes and explicit RLS enablement.
-4. `202612040003_cms_draft_publish_columns.sql` — draft/published counterparts for structural content fields, with existing values preserved during backfill.
+4. `202612040003_cms_draft_publish_columns.sql` — draft/published counterparts for structural content fields, with existing values preserved during backfill.\n5. `202612040004_cms_publishing_media_moderation.sql` — atomic per-record publishing RPC, private `cms-media` Storage bucket and administrator policies, and guestbook moderation status.
 
 All migrations are additive and non-destructive. Do not reset the database. CMS tables have RLS enabled; no anonymous policies are created. Authenticated table access is limited by `cms_is_admin()` and the `cms_admin_users` allowlist.
 
@@ -49,4 +49,4 @@ Writable request schemas explicitly whitelist draft columns; published values an
 - RSVP/guestbook admin moderation and revision restore UI.
 - Live Supabase integration tests; database behavior must be verified in the target project after migrations and admin allowlist setup.
 
-Do not describe the CMS as fully production-ready until these follow-up workflows and live RLS/auth checks are completed.
+Do not describe the CMS as fully production-ready until these follow-up workflows and live RLS/auth checks are completed.\n## Admin CMS modules\n\n- The admin content workspace provides record listing, JSON-backed draft editing, save, delete and per-record publish controls for pages, wedding settings, events, story milestones, family, gallery items, themes and games. Translation records are managed through locale-specific page translation entries.\n- The revision workspace lists snapshots and restores a selected snapshot into draft columns only. Publishing remains a separate action.\n- RSVP and guestbook submissions are served through administrator-only routes; RSVP export is CSV. Guestbook moderation supports approve/reject/delete. The public guestbook endpoint filters to approved messages.\n- Media uploads are restricted to JPEG, PNG, WebP and AVIF up to 12 MB and stored in the private `cms-media` bucket. Existing `/images/couple/1.jpeg` through `/images/couple/15.jpeg` remain local assets and are not migrated or removed.\n\n## Publishing\n\n`POST /api/admin/cms/{entity}/{id}/publish` invokes `cms_publish_entity` in one database transaction. The RPC copies only the selected record's draft fields, adds a publication revision and updates publishing metadata. Apply the migration before using the publish action.\n
