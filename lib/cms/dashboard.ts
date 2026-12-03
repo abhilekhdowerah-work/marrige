@@ -1,9 +1,9 @@
 import "server-only";
 
-type Submission = { id: string; type: "rsvp" | "guestbook"; attendance: "yes" | "no" | null; created_at: string };
+type Revision = { id: string; entity_type: string; change_summary: string | null; created_at: string };
 export type DashboardData = {
   available: boolean; totalRsvps: number | null; attending: number | null; declined: number | null;
-  guestbookMessages: number | null; draftChanges: number | null; publishedAt: string | null; recent: Submission[];
+  guestbookMessages: number | null; draftChanges: number | null; publishedAt: string | null; recent: Revision[];
 };
 function serviceConfig() {
   const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
@@ -30,10 +30,10 @@ export async function getDashboardData(): Promise<DashboardData> {
       readCount(url, key, "wedding_submissions?select=id&type=eq.guestbook"),
       readCount(url, key, "cms_content_revisions?select=id&published_at=is.null"),
       fetch(`${url}/rest/v1/cms_publishing_metadata?select=published_at&id=eq.true&limit=1`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" }),
-      fetch(`${url}/rest/v1/wedding_submissions?select=id,type,attendance,created_at&order=created_at.desc&limit=6`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" })
+      fetch(`${url}/rest/v1/cms_content_revisions?select=id,entity_type,change_summary,created_at&order=created_at.desc&limit=6`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store" })
     ]);
     const publishedRows = publishedResponse.ok ? await publishedResponse.json() as Array<{ published_at: string | null }> : [];
-    const recent = recentResponse.ok ? await recentResponse.json() as Submission[] : [];
+    const recent = recentResponse.ok ? await recentResponse.json() as Revision[] : [];
     return { available: [totalRsvps, attending, declined, guestbookMessages].some(value => value !== null), totalRsvps, attending, declined, guestbookMessages, draftChanges, publishedAt: publishedRows[0]?.published_at ?? null, recent };
   } catch { return { available: false, totalRsvps: null, attending: null, declined: null, guestbookMessages: null, draftChanges: null, publishedAt: null, recent: [] }; }
 }
