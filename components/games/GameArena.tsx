@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { recordGameStarted,saveGameResult,type GameId } from "@/games/engine/progress";
 
 const COUPLE_PHOTOS=Array.from({length:15},(_,index)=>`/images/couple/${index+1}.jpeg`);
+function randomCouplePhotoNumber(){return 1+Math.floor(Math.random()*COUPLE_PHOTOS.length)}
 const DIFFERENCE_MARKS=["♥","✦","✿","★","❀"];
 const questions=[{q:"q1",a:["q1a","q1b","q1c"],correct:1},{q:"q2",a:["q2a","q2b","q2c"],correct:0},{q:"q3",a:["q3a","q3b","q3c"],correct:0}];
 const wordKeys=["wordLove","wordWedding","wordFamily","wordTogether","wordForever","wordAssamese","wordSanskrit"];
@@ -25,7 +26,7 @@ export function GameArena({game}:{game:GameId}){
  const [question,setQuestion]=useState(0),[answers,setAnswers]=useState<number[]>([]);
  const [stage,setStage]=useState(0),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState("");
  const finish=(points:number)=>{if(done)return;setDone(true);setScore(points);saveGameResult(game,points)};
- const begin=()=>{recordGameStarted();setPhotoNumber(1+Math.floor(Math.random()*COUPLE_PHOTOS.length));setStarted(true);setPaused(false);setDone(false);setScore(0);setMoves(0);setSelected(null);setDifferences([]);setFlipped([]);setMatched([]);setFoundWords([]);setActiveWord(null);setWordSelection([]);setWordCells(buildWordSearch(wordGrid.map(item=>item.word)));setQuestion(0);setAnswers([]);setStage(0);setAnswer("");setFeedback("");if(game==="love-story-puzzle"||game==="sliding-puzzle")setTiles(game==="sliding-puzzle"?makeSolvable(size):shuffled(Array.from({length:size*size},(_,i)=>i)));if(game==="memory-match")setCards(shuffled([...Array.from({length:pairCount},(_,i)=>i+1),...Array.from({length:pairCount},(_,i)=>i+1)]));};
+ const begin=()=>{recordGameStarted();setPhotoNumber(randomCouplePhotoNumber());setStarted(true);setPaused(false);setDone(false);setScore(0);setMoves(0);setSelected(null);setDifferences([]);setFlipped([]);setMatched([]);setFoundWords([]);setActiveWord(null);setWordSelection([]);setWordCells(buildWordSearch(wordGrid.map(item=>item.word)));setQuestion(0);setAnswers([]);setStage(0);setAnswer("");setFeedback("");if(game==="love-story-puzzle"||game==="sliding-puzzle")setTiles(game==="sliding-puzzle"?makeSolvable(size):shuffled(Array.from({length:size*size},(_,i)=>i)));if(game==="memory-match")setCards(shuffled([...Array.from({length:pairCount},(_,i)=>i+1),...Array.from({length:pairCount},(_,i)=>i+1)]));};
  const swap=(a:number,b:number)=>{if(a===b)return;const next=[...tiles];[next[a],next[b]]=[next[b],next[a]];setTiles(next);setMoves(v=>v+1);setSelected(null);if(next.every((v,i)=>v===i)){finish(Math.max(10,100-moves))}};
  const tapTile=(index:number)=>{if(game==="sliding-puzzle"){const empty=tiles.indexOf(0),r=Math.floor(index/size),c=index%size,er=Math.floor(empty/size),ec=empty%size;if(Math.abs(r-er)+Math.abs(c-ec)===1){const next=[...tiles];[next[index],next[empty]]=[next[empty],next[index]];setTiles(next);setMoves(v=>v+1);if(next.every((v,i)=>v===(i+1)%(size*size)))finish(Math.max(10,100-moves))}return}if(selected===null)setSelected(index);else swap(selected,index)};
  const chooseSize=(n:number)=>{setSize(n);setTiles(game==="sliding-puzzle"?makeSolvable(n):shuffled(Array.from({length:n*n},(_,i)=>i)));setSelected(null)};
