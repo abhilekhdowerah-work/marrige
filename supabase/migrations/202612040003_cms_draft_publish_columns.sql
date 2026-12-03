@@ -80,3 +80,5 @@ create index if not exists cms_story_milestones_draft_sort_idx on public.cms_sto
 create index if not exists cms_families_draft_sort_idx on public.cms_families(side, draft_sort_order);
 create index if not exists cms_gallery_items_draft_sort_idx on public.cms_gallery_items(album, draft_sort_order);
 create index if not exists cms_game_settings_draft_sort_idx on public.cms_game_settings(draft_sort_order);
+create unique index if not exists cms_single_draft_default_theme on public.cms_theme_settings(draft_is_default) where draft_is_default is true;
+create unique index if not exists cms_single_published_default_theme on public.cms_theme_settings(published_is_default) where published_is_default is true;
