@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/cms/auth";
 import { isWritableCmsEntity } from "@/lib/cms/services/content";
 import { cmsRequest } from "@/lib/cms/supabase";
@@ -22,6 +23,7 @@ export async function POST(request: Request, context: Context) {
       method: "POST",
       body: JSON.stringify({ p_entity_type: params.data.entity, p_entity_id: params.data.id })
     });
+    revalidatePath("/", "layout");
     return NextResponse.json({ data: result }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return NextResponse.json({ error: "PUBLISH_FAILED", message: error instanceof Error ? error.message : "Publishing failed" }, { status: 400 });
