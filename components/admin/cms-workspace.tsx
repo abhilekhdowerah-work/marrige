@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Eye, LoaderCircle, Plus, RefreshCw, Save, Send, Trash2 } from "lucide-react";
+import { ChevronDown, Eye, LoaderCircle, Plus, RefreshCw, Save, Send, Trash2, Download } from "lucide-react";
 
 type Row = Record<string, unknown> & { id?: string };
 type Field = { key: string; label: string; kind?: "text" | "textarea" | "number" | "boolean" | "json" | "date"; required?: boolean; hint?: string };
@@ -40,7 +40,7 @@ export function CmsWorkspace({ section }: { section: string }) {
   const [filter,setFilter] = useState("");
   const [dirty,setDirty] = useState(false);
   const [locale,setLocale] = useState("en");
-  const [guestStatus,setGuestStatus] = useState("pending");
+
 
   const load = useCallback(async () => {
     setLoading(true); setError("");
@@ -80,12 +80,12 @@ export function CmsWorkspace({ section }: { section: string }) {
     try {
       const body=parseDraft();
       const url=isNew? `/api/admin/cms/${module.entity}` : `/api/admin/cms/${module.entity}?id=${selected?.id}`;
-      const response=await fetch(url,{method:isNew?"POST":"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(isNew?body:{id:selected?.id,...body})});
+      const response=await fetch(url,{method:isNew?"POST":"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(isNew?body:{id:selected?.id,data:body})});
       const payload=await response.json();
       if(!response.ok) throw new Error(payload.message??payload.error??"Save failed");
       setNotice("Draft saved successfully.");setDirty(false);setIsNew(false);
       await load();
-      if(payload.data?.[0]) {setSelected(payload.data[0]);setDraft(payload.data[0]);}
+      if(payload.data) {setSelected(payload.data);setDraft(payload.data);}
     } catch(e) {setError(e instanceof Error?e.message:"Save failed");}
     finally {setSaving(false);}
   }
@@ -149,6 +149,8 @@ function SubmissionManager(){
   const load=useCallback(async()=>{setBusy(true);try{const r=await fetch("/api/admin/submissions?type="+kind+"&status="+status,{cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.message??j.error??"Unable to load submissions");setItems(j.data??[]);}catch(e){setError(e instanceof Error?e.message:"Unable to load");}finally{setBusy(false);}},[kind,status]);
   useEffect(()=>{void load();},[load]);
   async function moderate(id:string,next:string){const r=await fetch("/api/admin/submissions",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,moderation_status:next})});if(!r.ok){setError("Moderation action failed");return;}await load();}
+  async function remove(id:string){if(!window.confirm("Permanently delete this guestbook message?"))return;const r=await fetch("/api/admin/submissions?id="+id,{method:"DELETE"});if(!r.ok){setError("Delete failed");return;}await load();}
+  function exportCsv(){const columns=["name","email","phone","attendance","attendees","dietary","message","moderation_status","created_at"];const quote=(v:unknown)=>'"'+String(v??"").replaceAll('"','""')+'"';const csv=[columns.join(","),...filtered.map(row=>columns.map(key=>quote(row[key])).join(","))].join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="marrige-"+kind+"-submissions.csv";a.click();URL.revokeObjectURL(url);}
   const filtered=items.filter(x=>JSON.stringify(x).toLowerCase().includes(query.toLowerCase()));
-  return <div className="rounded-xl border border-[#e8e6e0] bg-white p-5"><div className="flex flex-wrap gap-3"><select value={kind} onChange={e=>setKind(e.target.value)} className="rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"><option value="rsvp">RSVP</option><option value="guestbook">Guestbook</option></select>{kind==="guestbook"&&<select value={status} onChange={e=>setStatus(e.target.value)} className="rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search guests…" className="min-w-48 flex-1 rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"/></div>{error&&<p role="alert" className="mt-3 text-xs text-red-600">{error}</p>}{busy?<p className="py-10 text-center text-sm text-[#92959a]">Loading submissions…</p>:filtered.length===0?<p className="py-10 text-center text-sm text-[#92959a]">No submissions found.</p>:<div className="mt-4 divide-y divide-[#f0eee9]">{filtered.map(item=><article key={String(item.id)} className="flex flex-wrap items-center justify-between gap-4 py-4"><div className="min-w-0"><p className="text-sm font-semibold text-[#263244]">{String(item.name??"Guest")}</p><p className="mt-1 text-xs text-[#858b94]">{String(item.email??item.message??"")} · {String(item.created_at??"")}</p><p className="mt-1 text-[11px] text-[#9a9ca1]">Attendance: {String(item.attendance??"—")} · Guests: {String(item.attendees??"—")}</p></div>{kind==="guestbook"&&<div className="flex gap-2">{item.moderation_status!=="approved"&&<button onClick={()=>void moderate(String(item.id),"approved")} className="rounded-lg bg-[#eef5ee] px-3 py-2 text-xs font-medium text-[#426a49]">Approve</button>}{item.moderation_status!=="rejected"&&<button onClick={()=>void moderate(String(item.id),"rejected")} className="rounded-lg bg-[#fbefed] px-3 py-2 text-xs font-medium text-[#98574d]">Reject</button>}</div>}</article>)}</div>}</div>;
+  return <div className="rounded-xl border border-[#e8e6e0] bg-white p-5"><div className="flex flex-wrap gap-3"><select value={kind} onChange={e=>setKind(e.target.value)} className="rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"><option value="rsvp">RSVP</option><option value="guestbook">Guestbook</option></select>{kind==="guestbook"&&<select value={status} onChange={e=>setStatus(e.target.value)} className="rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>}<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search guests…" className="min-w-48 flex-1 rounded-lg border border-[#e8e6e0] px-3 py-2 text-sm"/><button onClick={exportCsv} className="inline-flex items-center gap-2 rounded-lg border border-[#e8e6e0] px-3 py-2 text-xs font-medium text-[#596273]"><Download size={14}/> Export CSV</button></div>{error&&<p role="alert" className="mt-3 text-xs text-red-600">{error}</p>}{busy?<p className="py-10 text-center text-sm text-[#92959a]">Loading submissions…</p>:filtered.length===0?<p className="py-10 text-center text-sm text-[#92959a]">No submissions found.</p>:<div className="mt-4 divide-y divide-[#f0eee9]">{filtered.map(item=><article key={String(item.id)} className="flex flex-wrap items-center justify-between gap-4 py-4"><div className="min-w-0"><p className="text-sm font-semibold text-[#263244]">{String(item.name??"Guest")}</p><p className="mt-1 text-xs text-[#858b94]">{String(item.email??item.message??"")} · {String(item.created_at??"")}</p><p className="mt-1 text-[11px] text-[#9a9ca1]">Attendance: {String(item.attendance??"—")} · Guests: {String(item.attendees??"—")}</p></div>{kind==="guestbook"&&<div className="flex gap-2">{item.moderation_status!=="approved"&&<button onClick={()=>void moderate(String(item.id),"approved")} className="rounded-lg bg-[#eef5ee] px-3 py-2 text-xs font-medium text-[#426a49]">Approve</button>}{item.moderation_status!=="rejected"&&<button onClick={()=>void moderate(String(item.id),"rejected")} className="rounded-lg bg-[#fbefed] px-3 py-2 text-xs font-medium text-[#98574d]">Reject</button>}<button onClick={()=>void remove(String(item.id))} className="rounded-lg px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50">Delete</button></div>}</article>)}</div>}</div>;
 }
