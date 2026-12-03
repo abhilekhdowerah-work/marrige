@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Countdown } from "@/components/wedding/Countdown";
 import { InvitationCard } from "@/components/wedding/InvitationCard";
@@ -6,7 +6,7 @@ import { weddingContent } from "@/config/wedding";
 import { getPublishedWeddingSettings } from "@/lib/cms/public";
 
 export default async function HomePage() {
-  const t = useTranslations("HomePage");
+  const t = await getTranslations("HomePage");
   const published = await getPublishedWeddingSettings();
   const couple = typeof published.couple === "object" && published.couple !== null ? published.couple as Record<string, unknown> : {};
   const wedding = typeof published.wedding === "object" && published.wedding !== null ? published.wedding as Record<string, unknown> : {};
