@@ -20,7 +20,7 @@ export const cmsEntitySchemas = {
   families: z.object({ side: z.enum(["bride", "groom"]), draft_side: z.enum(["bride", "groom"]).optional(), draft_relationship: stringValue.max(120).nullable().optional(), draft_image_asset_id: uuid.nullable().optional(), draft_sort_order: integer.optional(), draft_is_enabled: bool.optional(), draft_name: stringValue.max(200).nullable().optional() }).strict(),
   "family-translations": z.object({ family_id: uuid, locale, draft_content: jsonValue.optional() }).strict(),
   "media-assets": z.object({ bucket: stringValue.min(1).max(100), object_path: stringValue.min(1).max(1000), title: stringValue.max(240).nullable().optional(), alt_text: stringValue.max(500).nullable().optional(), mime_type: stringValue.min(1).max(120), byte_size: z.number().int().positive().max(100000000), width: z.number().int().positive().nullable().optional(), height: z.number().int().positive().nullable().optional(), is_public: bool.optional() }).strict(),
-  "gallery-items": z.object({ media_asset_id: uuid.nullable().optional(), legacy_image_path: stringValue.max(1000).nullable().optional(), draft_media_asset_id: uuid.nullable().optional(), draft_legacy_image_path: stringValue.max(1000).nullable().optional(), draft_album: stringValue.min(1).max(120).optional(), draft_sort_order: integer.optional(), draft_is_enabled: bool.optional(), draft_caption: jsonValue.optional(), draft_alt_text: jsonValue.optional() }).strict().refine(value => value.media_asset_id != null || value.legacy_image_path != null || value.draft_media_asset_id != null || value.draft_legacy_image_path != null, "A media asset or legacy image path is required"),
+  "gallery-items": z.object({ media_asset_id: uuid.nullable().optional(), legacy_image_path: stringValue.max(1000).nullable().optional(), draft_media_asset_id: uuid.nullable().optional(), draft_legacy_image_path: stringValue.max(1000).nullable().optional(), draft_album: stringValue.min(1).max(120).optional(), draft_sort_order: integer.optional(), draft_is_enabled: bool.optional(), draft_caption: jsonValue.optional(), draft_alt_text: jsonValue.optional() }).strict(),
   themes: z.object({ theme_id: stringValue.min(1).max(120), draft_is_enabled: bool.optional(), draft_is_default: bool.optional(), draft_config: jsonValue.optional() }).strict(),
   games: z.object({ game_id: stringValue.min(1).max(120), draft_is_enabled: bool.optional(), draft_sort_order: integer.optional(), draft_config: jsonValue.optional() }).strict()
 } as const;
@@ -37,14 +37,18 @@ const cmsPatchSchemas = {
   families: cmsEntitySchemas.families.omit({ side: true }),
   "family-translations": cmsEntitySchemas["family-translations"].omit({ family_id: true, locale: true }),
   "media-assets": cmsEntitySchemas["media-assets"].omit({ bucket: true, object_path: true }),
-  "gallery-items": cmsEntitySchemas["gallery-items"].omit({ media_asset_id: true, legacy_image_path: true }),
+  "gallery-items": z.object({ draft_media_asset_id: uuid.nullable().optional(), draft_legacy_image_path: stringValue.max(1000).nullable().optional(), draft_album: stringValue.min(1).max(120).optional(), draft_sort_order: integer.optional(), draft_is_enabled: bool.optional(), draft_caption: jsonValue.optional(), draft_alt_text: jsonValue.optional() }).strict(),
   themes: cmsEntitySchemas.themes.omit({ theme_id: true }),
   games: cmsEntitySchemas.games.omit({ game_id: true })
 } as const;
 
 export type WritableCmsEntity = keyof typeof cmsEntitySchemas;
 export function validateCmsPayload(entity: WritableCmsEntity, payload: unknown) {
-  return cmsEntitySchemas[entity].safeParse(payload);
+  const result = cmsEntitySchemas[entity].safeParse(payload);
+  if (!result.success || entity !== "gallery-items") return result;
+  const value = result.data as { media_asset_id?: string | null; legacy_image_path?: string | null; draft_media_asset_id?: string | null; draft_legacy_image_path?: string | null };
+  if (value.media_asset_id != null || value.legacy_image_path != null || value.draft_media_asset_id != null || value.draft_legacy_image_path != null) return result;
+  return { success: false as const, error: new z.ZodError([{ code: "custom", path: [], message: "A media asset or legacy image path is required" }]) };
 }
 export function validateCmsPatchPayload(entity: WritableCmsEntity, payload: unknown) {
   return cmsPatchSchemas[entity].partial().strict().safeParse(payload);
