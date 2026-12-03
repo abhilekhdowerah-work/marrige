@@ -43,7 +43,7 @@ export async function GET() {
     return NextResponse.json({ entries, storage: "development-memory", persistent: false }, { headers: { "Cache-Control": "no-store" } });
   }
   try {
-    const response = await fetch(`${config.url}/rest/v1/wedding_submissions?select=id,name,message,created_at&type=eq.guestbook&order=created_at.desc&limit=50`, {
+    const response = await fetch(`${config.url}/rest/v1/wedding_submissions?select=id,name,message,created_at&type=eq.guestbook&moderation_status=eq.approved&order=created_at.desc&limit=50`, {
       headers: supabaseHeaders(config.key), cache: "no-store"
     });
     if (!response.ok) return unavailable();
