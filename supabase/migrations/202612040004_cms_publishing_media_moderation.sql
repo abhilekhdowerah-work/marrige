@@ -138,7 +138,7 @@ grant execute on function public.cms_publish_entity(text, uuid) to authenticated
 
 -- RSVP data is never exposed publicly. Public guestbook readers see approved entries only.
 create or replace view public.cms_public_guestbook
-with (security_invoker = true)
+with (security_invoker = false)
 as select id, name, message, created_at
 from public.wedding_submissions
 where type = 'guestbook' and moderation_status = 'approved';
