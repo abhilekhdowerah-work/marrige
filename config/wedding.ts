@@ -40,12 +40,21 @@ export const weddingContent = {
     ]
   },
   gallery: [
-    { id: "memory-1", image: "/images/dummy/gallery-1.svg", captionKey: "galleryCaptionOne", shape: "tall" },
-    { id: "memory-2", image: "/images/dummy/gallery-2.svg", captionKey: "galleryCaptionTwo", shape: "wide" },
-    { id: "memory-3", image: "/images/dummy/gallery-3.svg", captionKey: "galleryCaptionThree", shape: "square" },
-    { id: "memory-4", image: "/images/dummy/gallery-4.svg", captionKey: "galleryCaptionFour", shape: "tall" },
-    { id: "memory-5", image: "/images/dummy/gallery-5.svg", captionKey: "galleryCaptionFive", shape: "square" },
-    { id: "memory-6", image: "/images/dummy/gallery-6.svg", captionKey: "galleryCaptionSix", shape: "wide" }
+    { id: "memory-1", image: "/images/couple/1.jpeg", captionKey: "galleryCaptionOne", shape: "tall" },
+    { id: "memory-2", image: "/images/couple/2.jpeg", captionKey: "galleryCaptionTwo", shape: "tall" },
+    { id: "memory-3", image: "/images/couple/3.jpeg", captionKey: "galleryCaptionThree", shape: "wide" },
+    { id: "memory-4", image: "/images/couple/4.jpeg", captionKey: "galleryCaptionFour", shape: "tall" },
+    { id: "memory-5", image: "/images/couple/5.jpeg", captionKey: "galleryCaptionFive", shape: "tall" },
+    { id: "memory-6", image: "/images/couple/6.jpeg", captionKey: "galleryCaptionSix", shape: "tall" },
+    { id: "memory-7", image: "/images/couple/7.jpeg", captionKey: "galleryCaptionOne", shape: "tall" },
+    { id: "memory-8", image: "/images/couple/8.jpeg", captionKey: "galleryCaptionTwo", shape: "tall" },
+    { id: "memory-9", image: "/images/couple/9.jpeg", captionKey: "galleryCaptionThree", shape: "tall" },
+    { id: "memory-10", image: "/images/couple/10.jpeg", captionKey: "galleryCaptionFour", shape: "tall" },
+    { id: "memory-11", image: "/images/couple/11.jpeg", captionKey: "galleryCaptionFive", shape: "tall" },
+    { id: "memory-12", image: "/images/couple/12.jpeg", captionKey: "galleryCaptionSix", shape: "tall" },
+    { id: "memory-13", image: "/images/couple/13.jpeg", captionKey: "galleryCaptionOne", shape: "tall" },
+    { id: "memory-14", image: "/images/couple/14.jpeg", captionKey: "galleryCaptionTwo", shape: "tall" },
+    { id: "memory-15", image: "/images/couple/15.jpeg", captionKey: "galleryCaptionThree", shape: "tall" }
   ],
   familiesContact: { email: "hello@example.com", phone: "+91 90000 00000" },
   rsvp: { deadline: "2027-03-31", maxAttendees: 6 }
