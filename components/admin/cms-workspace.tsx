@@ -27,7 +27,7 @@ const locales = ["en","as","sa","hi"];
 const emptyValue = (field: Field) => field.kind === "boolean" ? false : field.kind === "json" ? "{}" : field.kind === "number" ? 0 : "";
 
 export function CmsWorkspace({ section }: { section: string }) {
-  const module = modules[section] ?? modules["website-content"];
+  const cmsModule = modules[section] ?? modules["website-content"];
   const [rows,setRows] = useState<Row[]>([]);
   const [selected,setSelected] = useState<Row | null>(null);
   const [draft,setDraft] = useState<Row>({});
@@ -44,28 +44,26 @@ export function CmsWorkspace({ section }: { section: string }) {
 
 
   const load = useCallback(async () => {
-    setLoading(true); setError("");
+    setError("");
     try {
-      const endpoint = module.entity === "submissions" ? "/api/admin/submissions" : module.entity === "publishing" ? "/api/admin/cms/publishing" : `/api/admin/cms/${module.entity}`;
+      const endpoint = cmsModule.entity === "submissions" ? "/api/admin/submissions" : cmsModule.entity === "publishing" ? "/api/admin/cms/publishing" : `/api/admin/cms/${cmsModule.entity}`;
       const response = await fetch(endpoint,{cache:"no-store"});
       const payload = await response.json();
       if(!response.ok) throw new Error(payload.message ?? payload.error ?? "Unable to load CMS data");
       const data = Array.isArray(payload.data) ? payload.data : payload.data ? [payload.data] : [];
-      setRows(data); setSelected(current => current && data.find((item:Row)=>item.id===current.id) ? current : data[0] ?? null);
-      if(!selected && data[0]) setDraft(data[0]);
+      setRows(data); setSelected(data[0] ?? null); setDraft(data[0] ?? {});
     } catch(e) { setError(e instanceof Error ? e.message : "Unable to load data"); }
     finally { setLoading(false); }
-  },[module.entity,selected]);
+  },[cmsModule.entity]);
   useEffect(()=>{ void load(); },[load]);
-  useEffect(()=>{ if(selected && !dirty && !isNew) setDraft(selected); },[selected,dirty,isNew]);
 
   const visibleRows = useMemo(()=>rows.filter(row=>JSON.stringify(row).toLowerCase().includes(filter.toLowerCase())),[rows,filter]);
   function choose(row:Row) { if(dirty && !window.confirm("Discard unsaved changes?")) return; setSelected(row);setDraft(row);setDirty(false);setIsNew(false);setNotice(""); }
-  function startNew() { if(dirty && !window.confirm("Discard unsaved changes?")) return; const value:Row={}; module.fields.forEach(f=>value[f.key]=emptyValue(f)); setSelected(null);setDraft(value);setDirty(true);setIsNew(true);setNotice(""); }
+  function startNew() { if(dirty && !window.confirm("Discard unsaved changes?")) return; const value:Row={}; cmsModule.fields.forEach(f=>value[f.key]=emptyValue(f)); setSelected(null);setDraft(value);setDirty(true);setIsNew(true);setNotice(""); }
   function update(key:string,value:unknown) { setDraft(current=>({...current,[key]:value}));setDirty(true); }
   function parseDraft() {
     const result:Row={};
-    for(const field of module.fields) {
+    for(const field of cmsModule.fields) {
       const value=draft[field.key];
       if(field.required && (value===undefined || value===null || value==="")) throw new Error(`${field.label} is required`);
       if(field.kind==="json" && typeof value==="string") { try { result[field.key]=JSON.parse(value); } catch { throw new Error(`${field.label} must be valid JSON`); } }
@@ -80,7 +78,7 @@ export function CmsWorkspace({ section }: { section: string }) {
     setSaving(true);setError("");setNotice("");
     try {
       const body=parseDraft();
-      const url=isNew? `/api/admin/cms/${module.entity}` : `/api/admin/cms/${module.entity}?id=${selected?.id}`;
+      const url=isNew? `/api/admin/cms/${cmsModule.entity}` : `/api/admin/cms/${cmsModule.entity}?id=${selected?.id}`;
       const response=await fetch(url,{method:isNew?"POST":"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(isNew?body:{id:selected?.id,data:body})});
       const payload=await response.json();
       if(!response.ok) throw new Error(payload.message??payload.error??"Save failed");
@@ -100,28 +98,28 @@ export function CmsWorkspace({ section }: { section: string }) {
   async function publish() {
     if(!selected?.id || !window.confirm("Publish this record? Its draft values will become visible as the published version.")) return;
     setPublishing(true);setError("");setNotice("");
-    try { const response=await fetch(`/api/admin/cms/${module.entity}/${selected.id}/publish`,{method:"POST"});const payload=await response.json();if(!response.ok) throw new Error(payload.message??payload.error??"Publish failed");setNotice("Record published.");await load(); }
+    try { const response=await fetch(`/api/admin/cms/${cmsModule.entity}/${selected.id}/publish`,{method:"POST"});const payload=await response.json();if(!response.ok) throw new Error(payload.message??payload.error??"Publish failed");setNotice("Record published.");await load(); }
     catch(e){setError(e instanceof Error?e.message:"Publish failed");}
     finally{setPublishing(false);}
   }
   async function remove() {
     if(!selected?.id || !window.confirm("Delete this record? This cannot be undone.")) return;
-    try {const response=await fetch(`/api/admin/cms/${module.entity}?id=${selected.id}`,{method:"DELETE"});const payload=await response.json();if(!response.ok)throw new Error(payload.message??payload.error??"Delete failed");setNotice("Record deleted.");setSelected(null);setDraft({});await load();}
+    try {const response=await fetch(`/api/admin/cms/${cmsModule.entity}?id=${selected.id}`,{method:"DELETE"});const payload=await response.json();if(!response.ok)throw new Error(payload.message??payload.error??"Delete failed");setNotice("Record deleted.");setSelected(null);setDraft({});await load();}
     catch(e){setError(e instanceof Error?e.message:"Delete failed");}
   }
 
-  if(module.entity==="submissions") return <div className="space-y-6"><Header title={module.title} description={module.description}/><SubmissionManager/></div>;
-  if(module.entity==="revisions") return <div className="space-y-6"><Header title={module.title} description={module.description}/><RevisionManager/></div>;
-  if(module.entity==="publishing") return <div className="space-y-6"><Header title={module.title} description={module.description}/><div className="rounded-xl border border-[#e8e6e0] bg-white p-6 text-sm text-[#657080]">Administrator access is controlled by <code>CMS_ADMIN_USER_ID</code>. Publication metadata is available in the Revision History module.</div></div>;
+  if(cmsModule.entity==="submissions") return <div className="space-y-6"><Header title={cmsModule.title} description={cmsModule.description}/><SubmissionManager/></div>;
+  if(cmsModule.entity==="revisions") return <div className="space-y-6"><Header title={cmsModule.title} description={cmsModule.description}/><RevisionManager/></div>;
+  if(cmsModule.entity==="publishing") return <div className="space-y-6"><Header title={cmsModule.title} description={cmsModule.description}/><div className="rounded-xl border border-[#e8e6e0] bg-white p-6 text-sm text-[#657080]">Administrator access is controlled by <code>CMS_ADMIN_USER_ID</code>. Publication metadata is available in the Revision History cmsModule.</div></div>;
 
   return <div className="space-y-6">
-    <Header title={module.title} description={module.description}/>
+    <Header title={cmsModule.title} description={cmsModule.description}/>
     <div className="grid gap-5 xl:grid-cols-[260px_minmax(340px,1fr)_minmax(280px,0.8fr)]">
       <aside className="rounded-xl border border-[#e8e6e0] bg-white p-4">
         <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-[#17263b]">Records <span className="ml-1 text-xs font-normal text-[#9b9ca0]">{rows.length}</span></h3><button onClick={startNew} className="inline-flex items-center gap-1 rounded-lg bg-[#17263b] px-2.5 py-2 text-xs font-medium text-white hover:bg-[#263b57]"><Plus size={14}/> Add</button></div>
         <input value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Search records…" className="mt-4 w-full rounded-lg border border-[#e8e6e0] bg-[#fbfaf7] px-3 py-2 text-xs outline-none focus:border-[#b99a64]"/>
         <div className="mt-3 space-y-1">
-          {loading ? <p className="p-4 text-xs text-[#9b9ca0]">Loading records…</p> : visibleRows.length ? visibleRows.map((row,i)=><button key={row.id??i} onClick={()=>choose(row)} className={`w-full rounded-lg px-3 py-3 text-left transition ${selected?.id===row.id?"bg-[#f2efe8]":"hover:bg-[#faf9f6]"}`}><p className="truncate text-xs font-semibold text-[#344052]">{String(row[module.titleKey]??row.id??"Untitled record")}</p><p className="mt-1 truncate text-[10px] text-[#9b9ca0]">{row.id??"Unsaved"}</p></button>) : <div className="rounded-lg border border-dashed border-[#e8e6e0] p-4 text-center text-xs text-[#92959a]">No records yet. Add the first one to begin.</div>}
+          {loading ? <p className="p-4 text-xs text-[#9b9ca0]">Loading records…</p> : visibleRows.length ? visibleRows.map((row,i)=><button key={row.id??i} onClick={()=>choose(row)} className={`w-full rounded-lg px-3 py-3 text-left transition ${selected?.id===row.id?"bg-[#f2efe8]":"hover:bg-[#faf9f6]"}`}><p className="truncate text-xs font-semibold text-[#344052]">{String(row[cmsModule.titleKey]??row.id??"Untitled record")}</p><p className="mt-1 truncate text-[10px] text-[#9b9ca0]">{row.id??"Unsaved"}</p></button>) : <div className="rounded-lg border border-dashed border-[#e8e6e0] p-4 text-center text-xs text-[#92959a]">No records yet. Add the first one to begin.</div>}
         </div>
         <button onClick={()=>void load()} className="mt-4 inline-flex items-center gap-2 px-2 py-1 text-xs text-[#858992] hover:text-[#17263b]"><RefreshCw size={13}/> Refresh</button>
       </aside>
@@ -129,11 +127,11 @@ export function CmsWorkspace({ section }: { section: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0eee9] pb-4"><div><p className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#b08e57]">Draft editor</p><h3 className="mt-1 text-base font-semibold text-[#17263b]">{isNew?"New record":selected?"Edit record":"Select a record"}</h3></div><span className="rounded-full bg-[#f8f5ee] px-2.5 py-1 text-[10px] font-medium text-[#987b4d]">{dirty?"Unsaved changes":"Saved draft"}</span></div>
         {error&&<div role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">{error}</div>}
         {notice&&<div role="status" className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-700">{notice}</div>}
-        {module.fields.length===0?<p className="py-8 text-sm text-[#90949a]">This module is read-only.</p>:(!selected&&!isNew)?<p className="py-10 text-center text-sm text-[#90949a]">Choose a record or create a new one.</p>:<div className="mt-5 space-y-4">
-          {module.entity==="gallery-items"&&<div className="rounded-lg border border-dashed border-[#d9d2c5] bg-[#fbfaf7] p-4"><p className="text-xs font-semibold text-[#5e6875]">Upload a new image</p><p className="mt-1 text-[11px] text-[#999b9f]">JPEG, PNG, WebP or AVIF · up to 12 MB</p><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploading} onChange={e=>void uploadMedia(e.target.files?.[0])} className="mt-3 block w-full text-xs text-[#657080]"/>{uploading&&<p className="mt-2 text-xs text-[#8b744f]">Uploading image…</p>}</div>}
-          {module.entity==="page-translations"&&<label className="block text-xs font-medium text-[#5e6875]">Language<select value={locale} onChange={e=>{setLocale(e.target.value);update("locale",e.target.value);}} className="mt-2 w-full rounded-lg border border-[#e8e6e0] bg-white px-3 py-2.5 text-sm">{locales.map(l=><option key={l} value={l}>{l.toUpperCase()}</option>)}</select></label>}
-          {module.fields.map(field=><FieldControl key={field.key} field={field} value={draft[field.key]} onChange={value=>update(field.key,value)}/>)}
-          <div className="flex flex-wrap gap-2 border-t border-[#f0eee9] pt-5"><button onClick={()=>void save()} disabled={saving||!dirty} className="inline-flex items-center gap-2 rounded-lg bg-[#17263b] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-40">{saving?<LoaderCircle className="animate-spin" size={14}/>:<Save size={14}/>} Save draft</button>{module.publish&&selected?.id&&<button onClick={()=>void publish()} disabled={publishing||dirty} className="inline-flex items-center gap-2 rounded-lg border border-[#d9c9a8] bg-[#fbf8f1] px-4 py-2.5 text-xs font-semibold text-[#7b6238] disabled:opacity-40">{publishing?<LoaderCircle className="animate-spin" size={14}/>:<Send size={14}/>} Publish</button>}{selected?.id&&<button onClick={()=>void remove()} className="ml-auto inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><Trash2 size={14}/> Delete</button>}</div>
+        {cmsModule.fields.length===0?<p className="py-8 text-sm text-[#90949a]">This module is read-only.</p>:(!selected&&!isNew)?<p className="py-10 text-center text-sm text-[#90949a]">Choose a record or create a new one.</p>:<div className="mt-5 space-y-4">
+          {cmsModule.entity==="gallery-items"&&<div className="rounded-lg border border-dashed border-[#d9d2c5] bg-[#fbfaf7] p-4"><p className="text-xs font-semibold text-[#5e6875]">Upload a new image</p><p className="mt-1 text-[11px] text-[#999b9f]">JPEG, PNG, WebP or AVIF · up to 12 MB</p><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploading} onChange={e=>void uploadMedia(e.target.files?.[0])} className="mt-3 block w-full text-xs text-[#657080]"/>{uploading&&<p className="mt-2 text-xs text-[#8b744f]">Uploading image…</p>}</div>}
+          {cmsModule.entity==="page-translations"&&<label className="block text-xs font-medium text-[#5e6875]">Language<select value={locale} onChange={e=>{setLocale(e.target.value);update("locale",e.target.value);}} className="mt-2 w-full rounded-lg border border-[#e8e6e0] bg-white px-3 py-2.5 text-sm">{locales.map(l=><option key={l} value={l}>{l.toUpperCase()}</option>)}</select></label>}
+          {cmsModule.fields.map(field=><FieldControl key={field.key} field={field} value={draft[field.key]} onChange={value=>update(field.key,value)}/>)}
+          <div className="flex flex-wrap gap-2 border-t border-[#f0eee9] pt-5"><button onClick={()=>void save()} disabled={saving||!dirty} className="inline-flex items-center gap-2 rounded-lg bg-[#17263b] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-40">{saving?<LoaderCircle className="animate-spin" size={14}/>:<Save size={14}/>} Save draft</button>{cmsModule.publish&&selected?.id&&<button onClick={()=>void publish()} disabled={publishing||dirty} className="inline-flex items-center gap-2 rounded-lg border border-[#d9c9a8] bg-[#fbf8f1] px-4 py-2.5 text-xs font-semibold text-[#7b6238] disabled:opacity-40">{publishing?<LoaderCircle className="animate-spin" size={14}/>:<Send size={14}/>} Publish</button>}{selected?.id&&<button onClick={()=>void remove()} className="ml-auto inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><Trash2 size={14}/> Delete</button>}</div>
         </div>}
       </section>
       <aside className="rounded-xl border border-[#e8e6e0] bg-white p-5">
