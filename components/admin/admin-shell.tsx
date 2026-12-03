@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Activity, CalendarDays, ChevronDown, ChevronRight, Clock3, FileImage, FileText,
+  CalendarDays, ChevronRight, Clock3, FileImage, FileText,
   Gamepad2, Heart, Languages, LayoutDashboard, Menu, Monitor, Palette, Settings,
   ShieldCheck, Users, X, LogOut, ExternalLink
 } from "lucide-react";
