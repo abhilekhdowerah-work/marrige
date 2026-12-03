@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -35,6 +35,23 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const isLogin = pathname === "/admin/login";
+
+  useEffect(() => {
+    if (isLogin) return;
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/admin/session", { method: "POST", cache: "no-store" });
+        if (active && response.status === 401) {
+          router.replace("/admin/login");
+          router.refresh();
+        }
+      } catch { /* A transient network error should not sign the administrator out. */ }
+    };
+    void refresh();
+    const interval = window.setInterval(() => void refresh(), 45 * 60 * 1000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, [isLogin, router]);
 
   async function logout() {
     setLoggingOut(true);
