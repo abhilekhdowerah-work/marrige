@@ -70,7 +70,10 @@ export function CmsWorkspace({ section }: { section: string }) {
       if(field.kind==="json" && typeof value==="string") { try { result[field.key]=JSON.parse(value); } catch { throw new Error(`${field.label} must be valid JSON`); } }
       else if(field.kind==="number") result[field.key]=value===""?0:Number(value);
       else if(field.kind==="boolean") result[field.key]=Boolean(value);
-      else result[field.key]=value===""?null:value;
+      else if(value==="") {
+        const nullable = ["draft_event_date","draft_venue","draft_address","draft_map_url","draft_image_asset_id","draft_milestone_date","draft_media_asset_id","draft_legacy_image_path","draft_relationship","draft_name"];
+        if (nullable.includes(field.key)) result[field.key]=null;
+      } else result[field.key]=value;
     }
     if(!isNew) { for (const key of ["slug","event_key","side","page_id","locale","theme_id","game_id","setting_key"]) delete result[key]; }
     return result;
