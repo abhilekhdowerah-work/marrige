@@ -20,6 +20,7 @@ Apply migrations in order from Supabase Dashboard → SQL Editor:
 1. `202612010001_wedding_submissions.sql` — existing RSVP/guestbook schema.
 2. `202612040001_wedding_cms_foundation.sql` — existing CMS tables, translations, draft/published columns, media metadata, gallery, themes, games, revisions and publishing metadata.
 3. `202612040002_cms_indexes_and_rls.sql` — additive indexes and explicit RLS enablement.
+4. `202612040003_cms_draft_publish_columns.sql` — draft/published counterparts for structural content fields, with existing values preserved during backfill.
 
 All migrations are additive and non-destructive. Do not reset the database. CMS tables have RLS enabled; no anonymous policies are created. Authenticated table access is limited by `cms_is_admin()` and the `cms_admin_users` allowlist.
 
