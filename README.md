@@ -66,7 +66,7 @@ Edit `config/wedding.ts` only:
 
 Interface copy belongs in `i18n/messages/{en,as,hi,sa}.json`. Keep personal names, dates, contact details and other wedding-specific facts in `config/wedding.ts`, not duplicated in translation catalogs.
 
-Replace the SVG placeholders in `public/images/dummy/` with approved optimized photographs. Keep the same file paths to avoid editing components, or update the relevant path in `config/wedding.ts`. Use WebP/AVIF where possible, provide portrait crops for family cards, and get permission from everyone whose photo is published. Use descriptive alt text/captions in the locale files. Do not upload private guest photos without consent.
+Add the 15 initial couple photographs to `public/images/couple/` using these exact filenames: `1.jpeg`, `2.jpeg`, …, `15.jpeg`. The gallery is configured to load `/images/couple/1.jpeg` through `/images/couple/15.jpeg`; preserve this naming and folder path when uploading. Future photographs can be added by extending the `gallery` array in `config/wedding.ts`. Use descriptive localized captions/alt text when available, and get permission from everyone whose photo is published. Do not upload private guest photos without consent.
 
 ## Add a theme
 
