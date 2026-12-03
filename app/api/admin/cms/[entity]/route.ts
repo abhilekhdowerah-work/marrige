@@ -19,6 +19,13 @@ function failure(error: unknown) {
   return NextResponse.json({ error: "CMS_REQUEST_FAILED", message: error instanceof Error ? error.message : "Unexpected CMS error" }, { status: 400, headers: { "Cache-Control": "no-store" } });
 }
 async function authorize() { return await requireAdminApi(); }
+function rejectInvalidOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (!origin || !host) return null;
+  try { return new URL(origin).host === host ? null : NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 }); }
+  catch { return NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 }); }
+}
 
 export async function GET(request: Request, context: Context) {
   const admin = await authorize();
@@ -33,6 +40,9 @@ export async function GET(request: Request, context: Context) {
 }
 
 export async function POST(request: Request, context: Context) {
+  const originError = rejectInvalidOrigin(request);
+  if (originError) return originError;
+  if (Number(request.headers.get("content-length") ?? 0) > 1000000) return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413 });
   const admin = await authorize();
   if (!admin) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const { entity } = await context.params;
@@ -52,6 +62,9 @@ export async function POST(request: Request, context: Context) {
 }
 
 export async function PATCH(request: Request, context: Context) {
+  const originError = rejectInvalidOrigin(request);
+  if (originError) return originError;
+  if (Number(request.headers.get("content-length") ?? 0) > 1000000) return NextResponse.json({ error: "PAYLOAD_TOO_LARGE" }, { status: 413 });
   const admin = await authorize();
   if (!admin) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const { entity } = await context.params;
@@ -70,6 +83,8 @@ export async function PATCH(request: Request, context: Context) {
 }
 
 export async function DELETE(request: Request, context: Context) {
+  const originError = rejectInvalidOrigin(request);
+  if (originError) return originError;
   const admin = await authorize();
   if (!admin) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
   const { entity } = await context.params;
