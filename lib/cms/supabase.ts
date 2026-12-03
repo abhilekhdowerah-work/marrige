@@ -17,16 +17,11 @@ export async function cmsRequest<T>(path: string, init: RequestInit = {}): Promi
   const settings = config();
   const token = (await cookies()).get(ACCESS_COOKIE)?.value;
   if (!settings || !token) throw new CmsDatabaseError("Supabase CMS is not configured", 503, "CMS_NOT_CONFIGURED");
-  const response = await fetch(`${settings.url}/rest/v1/${path}`, {
-    ...init,
-    headers: {
-      apikey: settings.key,
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      ...(init.headers ?? {})
-    },
-    cache: "no-store"
-  });
+  const headers = new Headers(init.headers);
+  headers.set("apikey", settings.key);
+  headers.set("Authorization", `Bearer ${token}`);
+  headers.set("Content-Type", "application/json");
+  const response = await fetch(`${settings.url}/rest/v1/${path}`, { ...init, headers, cache: "no-store" });
   if (!response.ok) {
     const body = await response.text().catch(() => "");
     throw new CmsDatabaseError(body.slice(0, 500) || "Supabase request failed", response.status, "SUPABASE_REQUEST_FAILED");
@@ -35,6 +30,4 @@ export async function cmsRequest<T>(path: string, init: RequestInit = {}): Promi
   const body = await response.text();
   return (body ? JSON.parse(body) : undefined) as T;
 }
-export function cmsSelect(table: string, query = "select=*") {
-  return `${table}?${query}`;
-}
+export function cmsSelect(table: string, query = "select=*") { return `${table}?${query}`; }
