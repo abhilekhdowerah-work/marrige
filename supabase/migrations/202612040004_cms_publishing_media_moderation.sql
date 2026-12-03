@@ -7,7 +7,7 @@ update public.wedding_submissions
   set moderation_status = case when type = 'guestbook' then 'approved' else 'not_applicable' end
   where moderation_status is null;
 alter table public.wedding_submissions
-  alter column moderation_status set default 'pending';
+  alter column moderation_status set default 'not_applicable';
 alter table public.wedding_submissions
   add constraint wedding_submissions_moderation_status_check
   check (moderation_status in ('pending','approved','rejected','not_applicable')) not valid;
