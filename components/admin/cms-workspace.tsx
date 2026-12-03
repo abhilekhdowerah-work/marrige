@@ -155,6 +155,7 @@ function FieldControl({field,value,onChange}:{field:Field;value:unknown;onChange
 function SubmissionManager(){
   const [items,setItems]=useState<Row[]>([]);const [query,setQuery]=useState("");const [status,setStatus]=useState("all");const [kind,setKind]=useState("rsvp");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
   const load=useCallback(async()=>{try{const r=await fetch("/api/admin/submissions?type="+kind+"&status="+status,{cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.message??j.error??"Unable to load submissions");setItems(j.data??[]);}catch(e){setError(e instanceof Error?e.message:"Unable to load");}finally{setBusy(false);}},[kind,status]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(()=>{void load();},[load]);
   async function moderate(id:string,next:string){const r=await fetch("/api/admin/submissions",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,moderation_status:next})});if(!r.ok){setError("Moderation action failed");return;}await load();}
   async function remove(id:string){if(!window.confirm("Permanently delete this guestbook message?"))return;const r=await fetch("/api/admin/submissions?id="+id,{method:"DELETE"});if(!r.ok){setError("Delete failed");return;}await load();}
