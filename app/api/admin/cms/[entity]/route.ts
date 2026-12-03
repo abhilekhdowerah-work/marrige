@@ -40,13 +40,13 @@ export async function POST(request: Request, context: Context) {
   const body: unknown = await request.json().catch(() => null);
   const reorder = reorderSchema.safeParse(body);
   if (reorder.success) {
-    try { await reorderCmsRecords(entity, reorder.data.ids); return NextResponse.json({ ok: true }); }
+    try { await reorderCmsRecords(entity, reorder.data.ids, admin.id); return NextResponse.json({ ok: true }); }
     catch (error) { return failure(error); }
   }
   const parsed = validateCmsPayload(entity, body);
   if (!parsed.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: parsed.error.issues }, { status: 400 });
   try {
-    const rows = await createCmsRecord(entity, parsed.data as Record<string, unknown>);
+    const rows = await createCmsRecord(entity, parsed.data as Record<string, unknown>, admin.id);
     return NextResponse.json({ data: rows[0] ?? null }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) { return failure(error); }
 }
@@ -63,7 +63,7 @@ export async function PATCH(request: Request, context: Context) {
   const parsed = validateCmsPatchPayload(entity, envelope.data.data);
   if (!parsed.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: parsed.error.issues }, { status: 400 });
   try {
-    const rows = await updateCmsRecord(entity, envelope.data.id, parsed.data as Record<string, unknown>);
+    const rows = await updateCmsRecord(entity, envelope.data.id, parsed.data as Record<string, unknown>, admin.id);
     if (!rows.length) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
     return NextResponse.json({ data: rows[0] }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) { return failure(error); }
@@ -76,6 +76,6 @@ export async function DELETE(request: Request, context: Context) {
   if (!isWritableCmsEntity(entity)) return NextResponse.json({ error: "ENTITY_READ_ONLY_OR_UNKNOWN" }, { status: 405 });
   const id = new URL(request.url).searchParams.get("id");
   if (!idSchema.safeParse(id).success) return NextResponse.json({ error: "INVALID_ID" }, { status: 400 });
-  try { const rows = await deleteCmsRecord(entity, id!); if (!rows.length) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 }); return NextResponse.json({ ok: true }); }
+  try { const rows = await deleteCmsRecord(entity, id!, admin.id); if (!rows.length) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 }); return NextResponse.json({ ok: true }); }
   catch (error) { return failure(error); }
 }
