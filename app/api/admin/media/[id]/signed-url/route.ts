@@ -18,6 +18,6 @@ export async function GET(request:Request,context:Context){
   if(!response.ok)return NextResponse.json({error:"SIGNED_URL_FAILED"},{status:502});
   const data=await response.json() as {signedURL?:string;signedUrl?:string};
   const signed=data.signedURL??data.signedUrl;
-  return signed?NextResponse.json({url:signed},{headers:{"Cache-Control":"no-store"}}):NextResponse.json({error:"SIGNED_URL_FAILED"},{status:502});
+  return signed?NextResponse.json({url:signed.startsWith("http")?signed:url+signed},{headers:{"Cache-Control":"no-store"}}):NextResponse.json({error:"SIGNED_URL_FAILED"},{status:502});
  }catch{return NextResponse.json({error:"SIGNED_URL_FAILED"},{status:502});}
 }
