@@ -68,7 +68,7 @@ export async function requireAdminApi(): Promise<SupabaseUser | null> {
 
 export async function requireAdmin(): Promise<SupabaseUser> {
   const user = await getAdminSession();
-  if (!user) redirect("/admin/login");
+  if (!user) redirect("/api/admin/session?next=/admin/dashboard");
   return user;
 }
 
