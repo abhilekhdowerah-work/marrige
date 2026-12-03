@@ -23,7 +23,6 @@ const modules: Record<string, Module> = {
   submissions: { title: "RSVP & guestbook", description: "Guest submissions are private. This module displays data returned by the administrator-only endpoint.", entity: "submissions", titleKey: "name", fields: [] },
   settingsAdmin: { title: "CMS settings", description: "Single-administrator configuration and operational status.", entity: "publishing", titleKey: "published_at", fields: [] }
 };
-const labels: Record<string,string> = { "website-content":"Website Content", events:"Events", "our-story":"Our Story", family:"Family", gallery:"Gallery", translations:"Translations", themes:"Themes", games:"Mini Games", settings:"Wedding Settings", revisions:"Revision History", submissions:"RSVP & Guestbook" };
 const locales = ["en","as","sa","hi"];
 const emptyValue = (field: Field) => field.kind === "boolean" ? false : field.kind === "json" ? "{}" : field.kind === "number" ? 0 : "";
 
@@ -56,7 +55,7 @@ export function CmsWorkspace({ section }: { section: string }) {
       if(!selected && data[0]) setDraft(data[0]);
     } catch(e) { setError(e instanceof Error ? e.message : "Unable to load data"); }
     finally { setLoading(false); }
-  },[module.entity]);
+  },[module.entity,selected]);
   useEffect(()=>{ void load(); },[load]);
   useEffect(()=>{ if(selected && !dirty && !isNew) setDraft(selected); },[selected,dirty,isNew]);
 
