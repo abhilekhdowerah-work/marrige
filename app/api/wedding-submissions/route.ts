@@ -19,7 +19,7 @@ const guestbookSchema = z.object({
   name: z.string().trim().min(2).max(80),
   message: z.string().trim().min(2).max(500)
 });
-type Entry = { id: string; type: "rsvp" | "guestbook"; created_at: string; name: string; message: string };
+type Entry = { id: string; type: "rsvp" | "guestbook"; created_at: string; name: string; message: string; moderation_status?: "pending" | "approved" | "rejected" | "not_applicable" };
 const memory = globalThis as typeof globalThis & { __weddingSubmissions?: Entry[] };
 memory.__weddingSubmissions ??= [];
 
@@ -39,7 +39,7 @@ export async function GET() {
   const config = supabaseConfig();
   if (!config) {
     if (process.env.NODE_ENV === "production") return unavailable();
-    const entries = (memory.__weddingSubmissions ?? []).filter((entry) => entry.type === "guestbook").map(({ id, name, message, created_at }) => ({ id, name, message, createdAt: created_at }));
+    const entries = (memory.__weddingSubmissions ?? []).filter((entry) => entry.type === "guestbook" && entry.moderation_status === "approved").map(({ id, name, message, created_at }) => ({ id, name, message, createdAt: created_at }));
     return NextResponse.json({ entries, storage: "development-memory", persistent: false }, { headers: { "Cache-Control": "no-store" } });
   }
   try {
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
     const config = supabaseConfig();
     if (!config) {
       if (process.env.NODE_ENV === "production") return unavailable();
-      const entry: Entry = { id: crypto.randomUUID(), type: data.type, created_at: new Date().toISOString(), name: data.name, message: data.message };
+      const entry: Entry = { id: crypto.randomUUID(), type: data.type, created_at: new Date().toISOString(), name: data.name, message: data.message, moderation_status: data.type === "guestbook" ? "pending" : "not_applicable" };
       memory.__weddingSubmissions!.push(entry);
       return NextResponse.json({ ok: true, storage: "development-memory", persistent: false }, { status: 201, headers: { "Cache-Control": "no-store" } });
     }
