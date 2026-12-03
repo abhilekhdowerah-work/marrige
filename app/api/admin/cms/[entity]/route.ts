@@ -59,6 +59,7 @@ export async function PATCH(request: Request, context: Context) {
   const body: unknown = await request.json().catch(() => null);
   const envelope = z.object({ id: idSchema, data: z.record(z.string(), z.unknown()) }).strict().safeParse(body);
   if (!envelope.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: envelope.error.issues }, { status: 400 });
+  if (Object.keys(envelope.data.data).length === 0) return NextResponse.json({ error: "EMPTY_UPDATE" }, { status: 400 });
   const parsed = validateCmsPatchPayload(entity, envelope.data.data);
   if (!parsed.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: parsed.error.issues }, { status: 400 });
   try {
@@ -75,6 +76,6 @@ export async function DELETE(request: Request, context: Context) {
   if (!isWritableCmsEntity(entity)) return NextResponse.json({ error: "ENTITY_READ_ONLY_OR_UNKNOWN" }, { status: 405 });
   const id = new URL(request.url).searchParams.get("id");
   if (!idSchema.safeParse(id).success) return NextResponse.json({ error: "INVALID_ID" }, { status: 400 });
-  try { await deleteCmsRecord(entity, id!); return NextResponse.json({ ok: true }); }
+  try { const rows = await deleteCmsRecord(entity, id!); if (!rows.length) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 }); return NextResponse.json({ ok: true }); }
   catch (error) { return failure(error); }
 }
