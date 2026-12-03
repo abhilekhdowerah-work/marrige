@@ -44,7 +44,9 @@ export async function updateCmsRecord(entity: WritableCmsEntity, id: string, dat
 }
 export async function deleteCmsRecord(entity: WritableCmsEntity, id: string) {
   const definition = CMS_ENTITIES[entity];
-  return cmsRequest<void>(cmsSelect(definition.table, `id=eq.${encodeURIComponent(id)}`), { method: "DELETE" });
+  return cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&id=eq.${encodeURIComponent(id)}`), {
+    method: "DELETE", headers: { Prefer: "return=representation" }
+  });
 }
 export async function reorderCmsRecords(entity: WritableCmsEntity, ids: string[]) {
   const definition = CMS_ENTITIES[entity];
