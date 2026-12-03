@@ -30,26 +30,43 @@ export async function listCmsRecords(entity: CmsEntityKey, limit = 100) {
   const order = definition.orderBy ? `&order=${definition.orderBy}` : "";
   return cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&limit=${Math.min(Math.max(limit, 1), 200)}${order}`));
 }
-export async function createCmsRecord(entity: WritableCmsEntity, data: CmsRecord) {
+async function recordRevision(entity: WritableCmsEntity, record: CmsRecord, adminId: string, summary: string) {
+  if (typeof record.id !== "string") return;
+  const latest = await cmsRequest<Array<{ revision_number: number }>>(cmsSelect("cms_content_revisions", `select=revision_number&entity_type=eq.${encodeURIComponent(entity)}&entity_id=eq.${encodeURIComponent(record.id)}&order=revision_number.desc&limit=1`));
+  const revisionNumber = (latest[0]?.revision_number ?? 0) + 1;
+  await cmsRequest<void>(cmsSelect("cms_content_revisions", "select=id"), {
+    method: "POST", headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({ entity_type: entity, entity_id: record.id, revision_number: revisionNumber, change_summary: summary, snapshot: record, created_by: adminId })
+  });
+}
+
+export async function createCmsRecord(entity: WritableCmsEntity, data: CmsRecord, adminId: string) {
   const definition = CMS_ENTITIES[entity];
-  return cmsRequest<CmsRecord[]>(cmsSelect(definition.table, "select=*"), {
+  const rows = await cmsRequest<CmsRecord[]>(cmsSelect(definition.table, "select=*"), {
     method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(data)
   });
+  if (rows[0]) await recordRevision(entity, rows[0], adminId, "Created draft");
+  return rows;
 }
-export async function updateCmsRecord(entity: WritableCmsEntity, id: string, data: CmsRecord) {
+export async function updateCmsRecord(entity: WritableCmsEntity, id: string, data: CmsRecord, adminId?: string) {
   const definition = CMS_ENTITIES[entity];
-  return cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&id=eq.${encodeURIComponent(id)}`), {
+  const rows = await cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&id=eq.${encodeURIComponent(id)}`), {
     method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(data)
   });
+  if (rows[0] && adminId) await recordRevision(entity, rows[0], adminId, "Updated draft");
+  return rows;
 }
-export async function deleteCmsRecord(entity: WritableCmsEntity, id: string) {
+export async function deleteCmsRecord(entity: WritableCmsEntity, id: string, adminId: string) {
   const definition = CMS_ENTITIES[entity];
+  const existing = await cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&id=eq.${encodeURIComponent(id)}`));
+  if (!existing[0]) return [];
+  await recordRevision(entity, existing[0], adminId, "Deleted draft");
   return cmsRequest<CmsRecord[]>(cmsSelect(definition.table, `select=*&id=eq.${encodeURIComponent(id)}`), {
     method: "DELETE", headers: { Prefer: "return=representation" }
   });
 }
-export async function reorderCmsRecords(entity: WritableCmsEntity, ids: string[]) {
+export async function reorderCmsRecords(entity: WritableCmsEntity, ids: string[], adminId: string) {
   const definition = CMS_ENTITIES[entity];
   if (!definition.writable.includes("sort_order")) throw new Error("This content type cannot be reordered");
-  for (const [index, id] of ids.entries()) await updateCmsRecord(entity, id, { sort_order: index });
+  for (const [index, id] of ids.entries()) await updateCmsRecord(entity, id, { sort_order: index }, adminId);
 }
