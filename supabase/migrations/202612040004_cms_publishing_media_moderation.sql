@@ -102,6 +102,8 @@ begin
         published_caption = draft_caption, published_alt_text = draft_alt_text
         where id = p_entity_id returning to_jsonb(cms_gallery_items.*) into v_record;
     when 'themes' then
+      update public.cms_theme_settings set published_is_default = false, updated_at = now()
+        where id <> p_entity_id and published_is_default is true;
       update public.cms_theme_settings set published_is_enabled = draft_is_enabled,
         published_is_default = draft_is_default, published_config = draft_config, updated_at = now()
         where id = p_entity_id returning to_jsonb(cms_theme_settings.*) into v_record;
