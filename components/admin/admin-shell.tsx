@@ -91,7 +91,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <span className="hidden items-center gap-2 rounded-full border border-[#e8e4da] bg-[#fbfaf7] px-3 py-1.5 text-[11px] font-medium text-[#77766f] sm:inline-flex"><span className="h-1.5 w-1.5 rounded-full bg-[#c29d5e]"/> Draft workspace</span>
-            <Link href="/en" target="_blank" className="inline-flex items-center gap-2 rounded-lg border border-[#e7e5df] px-3 py-2 text-xs font-medium text-[#596273] transition hover:bg-[#f8f7f4]"><Monitor size={14}/><span className="hidden sm:inline">Preview site</span><ExternalLink size={12}/></Link>
+            <Link href="/en" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-[#e7e5df] px-3 py-2 text-xs font-medium text-[#596273] transition hover:bg-[#f8f7f4]"><Monitor size={14}/><span className="hidden sm:inline">Preview site</span><ExternalLink size={12}/></Link>
             <button onClick={logout} disabled={loggingOut} className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium text-[#7d7e83] hover:bg-[#f7f6f3] hover:text-[#17263b] disabled:opacity-50" aria-label="Sign out"><LogOut size={15}/><span className="hidden sm:inline">{loggingOut ? "Signing out…" : "Sign out"}</span></button>
           </div>
         </header>
