@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/cms/auth";
-import { validateCmsPayload } from "@/lib/cms/schemas/entity";
+import { validateCmsPatchPayload, validateCmsPayload } from "@/lib/cms/schemas/entity";
 import { CmsDatabaseError } from "@/lib/cms/supabase";
 import { createCmsRecord, deleteCmsRecord, isCmsEntity, isWritableCmsEntity, listCmsRecords, reorderCmsRecords, updateCmsRecord } from "@/lib/cms/services/content";
 
@@ -59,7 +59,7 @@ export async function PATCH(request: Request, context: Context) {
   const body: unknown = await request.json().catch(() => null);
   const envelope = z.object({ id: idSchema, data: z.record(z.string(), z.unknown()) }).strict().safeParse(body);
   if (!envelope.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: envelope.error.issues }, { status: 400 });
-  const parsed = validateCmsPayload(entity, envelope.data.data);
+  const parsed = validateCmsPatchPayload(entity, envelope.data.data);
   if (!parsed.success) return NextResponse.json({ error: "VALIDATION_ERROR", issues: parsed.error.issues }, { status: 400 });
   try {
     const rows = await updateCmsRecord(entity, envelope.data.id, parsed.data as Record<string, unknown>);
