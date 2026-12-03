@@ -22,8 +22,9 @@ In Supabase Dashboard → SQL Editor, run the existing migrations in chronologic
 
 1. `supabase/migrations/202612010001_wedding_submissions.sql`
 2. `supabase/migrations/202612040001_wedding_cms_foundation.sql`
+3. `supabase/migrations/202612040002_cms_indexes_and_rls.sql`
 
-The first creates the existing RSVP/guestbook table. The second creates the CMS tables and administrator RLS allowlist. They are preserved; no destructive reset is required.
+The first creates the existing RSVP/guestbook table. The second creates the CMS tables and administrator RLS allowlist. The third adds non-destructive indexes and explicitly reaffirms RLS on every CMS table. They are additive; no destructive reset is required.
 
 ## 3. Configure the single administrator
 
