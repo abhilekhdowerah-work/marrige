@@ -4,26 +4,63 @@ import type { CmsEntityDefinition, CmsEntityKey, CmsRecord } from "@/lib/cms/typ
 import type { WritableCmsEntity } from "@/lib/cms/schemas/entity";
 
 export const CMS_ENTITIES: Record<CmsEntityKey, CmsEntityDefinition> = {
-  settings: { table: "cms_wedding_settings", writable: ["setting_key", "draft_value"], requiredOnCreate: ["setting_key"] },
-  "setting-translations": { table: "cms_setting_translations", writable: ["setting_id", "locale", "draft_value"], requiredOnCreate: ["setting_id", "locale"] },
-  pages: { table: "cms_pages", writable: ["slug", "sort_order", "is_enabled", "draft_config"], requiredOnCreate: ["slug"], orderBy: "sort_order.asc" },
-  "page-translations": { table: "cms_page_translations", writable: ["page_id", "locale", "draft_content"], requiredOnCreate: ["page_id", "locale"] },
-  events: { table: "cms_events", writable: ["event_key", "event_date", "timezone", "venue", "address", "map_url", "image_asset_id", "sort_order", "is_enabled", "draft_config"], requiredOnCreate: ["event_key"], orderBy: "sort_order.asc" },
-  "event-translations": { table: "cms_event_translations", writable: ["event_id", "locale", "draft_content"], requiredOnCreate: ["event_id", "locale"] },
-  "story-milestones": { table: "cms_story_milestones", writable: ["milestone_date", "image_asset_id", "sort_order", "is_enabled", "draft_config"], requiredOnCreate: [], orderBy: "sort_order.asc" },
-  "story-milestone-translations": { table: "cms_story_milestone_translations", writable: ["milestone_id", "locale", "draft_content"], requiredOnCreate: ["milestone_id", "locale"] },
-  families: { table: "cms_families", writable: ["side", "relationship", "image_asset_id", "sort_order", "is_enabled", "draft_name"], requiredOnCreate: ["side"], orderBy: "sort_order.asc" },
-  "family-translations": { table: "cms_family_translations", writable: ["family_id", "locale", "draft_content"], requiredOnCreate: ["family_id", "locale"] },
-  "media-assets": { table: "cms_media_assets", writable: ["bucket", "object_path", "title", "alt_text", "mime_type", "byte_size", "width", "height", "is_public"], requiredOnCreate: ["bucket", "object_path", "mime_type", "byte_size"] },
-  "gallery-items": { table: "cms_gallery_items", writable: ["media_asset_id", "legacy_image_path", "album", "sort_order", "is_enabled", "draft_caption", "draft_alt_text"], requiredOnCreate: [], orderBy: "sort_order.asc" },
-  themes: { table: "cms_theme_settings", writable: ["theme_id", "is_enabled", "is_default", "draft_config"], requiredOnCreate: ["theme_id"] },
-  games: { table: "cms_game_settings", writable: ["game_id", "is_enabled", "sort_order", "draft_config"], requiredOnCreate: ["game_id"], orderBy: "sort_order.asc" },
+  settings: { table: "cms_wedding_settings", writable: ["draft_value"], requiredOnCreate: ["setting_key"] },
+  "setting-translations": { table: "cms_setting_translations", writable: ["draft_value"], requiredOnCreate: ["setting_id", "locale"] },
+  pages: { table: "cms_pages", writable: ["draft_slug", "draft_sort_order", "draft_is_enabled", "draft_config"], requiredOnCreate: ["slug"], orderBy: "draft_sort_order.asc" },
+  "page-translations": { table: "cms_page_translations", writable: ["draft_content"], requiredOnCreate: ["page_id", "locale"] },
+  events: { table: "cms_events", writable: ["draft_event_date", "draft_timezone", "draft_venue", "draft_address", "draft_map_url", "draft_image_asset_id", "draft_sort_order", "draft_is_enabled", "draft_config"], requiredOnCreate: ["event_key"], orderBy: "draft_sort_order.asc" },
+  "event-translations": { table: "cms_event_translations", writable: ["draft_content"], requiredOnCreate: ["event_id", "locale"] },
+  "story-milestones": { table: "cms_story_milestones", writable: ["draft_milestone_date", "draft_image_asset_id", "draft_sort_order", "draft_is_enabled", "draft_config"], requiredOnCreate: [], orderBy: "draft_sort_order.asc" },
+  "story-milestone-translations": { table: "cms_story_milestone_translations", writable: ["draft_content"], requiredOnCreate: ["milestone_id", "locale"] },
+  families: { table: "cms_families", writable: ["draft_side", "draft_relationship", "draft_image_asset_id", "draft_sort_order", "draft_is_enabled", "draft_name"], requiredOnCreate: ["side"], orderBy: "draft_sort_order.asc" },
+  "family-translations": { table: "cms_family_translations", writable: ["draft_content"], requiredOnCreate: ["family_id", "locale"] },
+  "media-assets": { table: "cms_media_assets", writable: ["title", "alt_text", "mime_type", "byte_size", "width", "height", "is_public"], requiredOnCreate: ["bucket", "object_path", "mime_type", "byte_size"] },
+  "gallery-items": { table: "cms_gallery_items", writable: ["draft_media_asset_id", "draft_legacy_image_path", "draft_album", "draft_sort_order", "draft_is_enabled", "draft_caption", "draft_alt_text"], requiredOnCreate: [], orderBy: "draft_sort_order.asc" },
+  themes: { table: "cms_theme_settings", writable: ["draft_is_enabled", "draft_is_default", "draft_config"], requiredOnCreate: ["theme_id"] },
+  games: { table: "cms_game_settings", writable: ["draft_is_enabled", "draft_sort_order", "draft_config"], requiredOnCreate: ["game_id"], orderBy: "draft_sort_order.asc" },
   revisions: { table: "cms_content_revisions", writable: [], requiredOnCreate: [], readOnly: true, orderBy: "created_at.desc" },
   publishing: { table: "cms_publishing_metadata", writable: [], requiredOnCreate: [], readOnly: true }
 };
 const writableEntities = Object.keys(CMS_ENTITIES).filter(key => !CMS_ENTITIES[key as CmsEntityKey].readOnly) as WritableCmsEntity[];
-export function isCmsEntity(value: string): value is CmsEntityKey { return value in CMS_ENTITIES; }
-export function isWritableCmsEntity(value: string): value is WritableCmsEntity { return writableEntities.includes(value as WritableCmsEntity); }
+export function isCmsEntity(value: string): value is CmsEntityKey {
+  return Object.prototype.hasOwnProperty.call(CMS_ENTITIES, value);
+}
+export function isWritableCmsEntity(value: string): value is WritableCmsEntity {
+  return writableEntities.includes(value as WritableCmsEntity);
+}
+
+function prepareCreate(entity: WritableCmsEntity, input: CmsRecord): CmsRecord {
+  const data = { ...input };
+  if (entity === "pages") {
+    data.draft_slug ??= data.slug;
+    data.draft_sort_order ??= 0;
+    data.draft_is_enabled ??= true;
+  } else if (entity === "events") {
+    data.draft_timezone ??= "Asia/Kolkata";
+    data.draft_sort_order ??= 0;
+    data.draft_is_enabled ??= true;
+  } else if (entity === "story-milestones") {
+    data.draft_sort_order ??= 0;
+    data.draft_is_enabled ??= true;
+  } else if (entity === "families") {
+    data.draft_side ??= data.side;
+    data.draft_sort_order ??= 0;
+    data.draft_is_enabled ??= true;
+  } else if (entity === "gallery-items") {
+    data.draft_media_asset_id ??= data.media_asset_id;
+    data.draft_legacy_image_path ??= data.legacy_image_path;
+    data.draft_album ??= "couple";
+    data.draft_sort_order ??= 0;
+    data.draft_is_enabled ??= true;
+  } else if (entity === "themes") {
+    data.draft_is_enabled ??= true;
+    data.draft_is_default ??= false;
+  } else if (entity === "games") {
+    data.draft_is_enabled ??= true;
+    data.draft_sort_order ??= 0;
+  }
+  return data;
+}
 
 export async function listCmsRecords(entity: CmsEntityKey, limit = 100) {
   const definition = CMS_ENTITIES[entity];
@@ -39,11 +76,10 @@ async function recordRevision(entity: WritableCmsEntity, record: CmsRecord, admi
     body: JSON.stringify({ entity_type: entity, entity_id: record.id, revision_number: revisionNumber, change_summary: summary, snapshot: record, created_by: adminId })
   });
 }
-
-export async function createCmsRecord(entity: WritableCmsEntity, data: CmsRecord, adminId: string) {
+export async function createCmsRecord(entity: WritableCmsEntity, input: CmsRecord, adminId: string) {
   const definition = CMS_ENTITIES[entity];
   const rows = await cmsRequest<CmsRecord[]>(cmsSelect(definition.table, "select=*"), {
-    method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(data)
+    method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(prepareCreate(entity, input))
   });
   if (rows[0]) await recordRevision(entity, rows[0], adminId, "Created draft");
   return rows;
@@ -67,6 +103,6 @@ export async function deleteCmsRecord(entity: WritableCmsEntity, id: string, adm
 }
 export async function reorderCmsRecords(entity: WritableCmsEntity, ids: string[], adminId: string) {
   const definition = CMS_ENTITIES[entity];
-  if (!definition.writable.includes("sort_order")) throw new Error("This content type cannot be reordered");
-  for (const [index, id] of ids.entries()) await updateCmsRecord(entity, id, { sort_order: index }, adminId);
+  if (!definition.writable.includes("draft_sort_order")) throw new Error("This content type cannot be reordered");
+  for (const [index, id] of ids.entries()) await updateCmsRecord(entity, id, { draft_sort_order: index }, adminId);
 }
