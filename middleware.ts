@@ -1,4 +1,14 @@
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-export default createMiddleware(routing);
-export const config = { matcher: "/((?!api|_next|_vercel|.*\\..*).*)" };
+
+const handleI18n = createMiddleware(routing);
+
+export default function middleware(request: Parameters<typeof handleI18n>[0]) {
+  const pathname = request.nextUrl.pathname;
+  if (pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/api" || pathname.startsWith("/api/")) {
+    return;
+  }
+  return handleI18n(request);
+}
+
+export const config = { matcher: "/((?!_next|_vercel|.*\\..*).*)" };
