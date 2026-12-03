@@ -3,7 +3,7 @@ import { requireAdmin } from "@/lib/cms/auth";
 import { getDashboardData } from "@/lib/cms/dashboard";
 import {
   ArrowDownRight, ArrowUpRight, CalendarPlus, CheckCircle2, Clock3, FileImage,
-  FileText, HeartHandshake, MessageCircle, Monitor, Plus, Sparkles, Users, type LucideIcon
+  FileText, HeartHandshake, LockKeyhole, MessageCircle, Monitor, Plus, Sparkles, Users, type LucideIcon
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -50,9 +50,12 @@ export default async function AdminDashboardPage() {
       <div className="rounded-xl border border-[#e9e6df] bg-white p-5 sm:p-6">
         <div className="flex items-center justify-between"><div><h3 className="text-[13px] font-semibold text-[#344052]">Quick actions</h3><p className="mt-1 text-[11px] text-[#999ba0]">Jump into a part of your wedding website</p></div><span className="rounded-lg bg-[#f5f2eb] p-2 text-[#a8864e]"><Plus size={15}/></span></div>
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
-          {actions.map(action => { const Icon = action.icon; return <Link key={action.href} href={action.href} target={action.external ? "_blank" : undefined} className="group flex items-center gap-3 rounded-lg border border-[#f0eee9] p-3 transition hover:border-[#d9c9a9] hover:bg-[#fcfbf8]">
+          {actions.map(action => { const Icon = action.icon; return <Link key={action.href} href={action.href} target={action.external ? "_blank" : undefined} rel={action.external ? "noreferrer" : undefined} className="group flex items-center gap-3 rounded-lg border border-[#f0eee9] p-3 transition hover:border-[#d9c9a9] hover:bg-[#fcfbf8]">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#f5f2eb] text-[#a8864e]"><Icon size={16}/></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[#3b4655]">{action.title}</span><span className="mt-0.5 block text-[10px] text-[#999ba0]">{action.description}</span></span><ArrowUpRight size={14} className="text-[#b2afa7] transition group-hover:text-[#a8864e]"/>
           </Link>; })}
+          <div aria-disabled="true" title="Publishing will be enabled after the publishing workflow is implemented" className="flex cursor-not-allowed items-center gap-3 rounded-lg border border-dashed border-[#e8e4da] bg-[#fbfaf7] p-3 opacity-75">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#f0eee8] text-[#99958b]"><LockKeyhole size={16}/></span><span className="min-w-0 flex-1"><span className="block text-[12px] font-semibold text-[#737780]">Publish changes</span><span className="mt-0.5 block text-[10px] text-[#999ba0]">Publishing workflow not connected</span></span>
+          </div>
         </div>
       </div>
       <div className="space-y-4">
@@ -69,7 +72,7 @@ export default async function AdminDashboardPage() {
 
     <section className="rounded-xl border border-[#e9e6df] bg-white p-5 sm:p-6">
       <div className="flex items-center justify-between"><div><h3 className="text-[13px] font-semibold text-[#344052]">Recent activity</h3><p className="mt-1 text-[11px] text-[#999ba0]">Latest guest submissions</p></div><ActivityIcon/></div>
-      {data.recent.length === 0 ? <div className="mt-5 rounded-lg border border-dashed border-[#e9e6df] px-4 py-8 text-center"><p className="text-[12px] font-medium text-[#747b85]">No recent activity</p><p className="mt-1 text-[11px] text-[#a0a1a3]">New guest submissions will appear here when available.</p></div> : <div className="mt-4 divide-y divide-[#f0eee9]">{data.recent.map(item => <div key={item.id} className="flex items-center justify-between gap-4 py-3"><div className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#f5f2eb] text-[#a8864e]">{item.type === "rsvp" ? <Users size={14}/> : <MessageCircle size={14}/>}</span><div><p className="text-[12px] font-medium text-[#4b5665]">{item.type === "rsvp" ? "New RSVP submission" : "New guestbook message"}</p><p className="text-[10px] text-[#a0a1a3]">{item.type === "rsvp" ? item.attendance === "yes" ? "Attending" : "Declined" : "Guestbook"}</p></div></div><time className="shrink-0 text-[10px] text-[#999ba0]">{new Date(item.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</time></div>)}</div>}
+      {data.recent.length === 0 ? <div className="mt-5 rounded-lg border border-dashed border-[#e9e6df] px-4 py-8 text-center"><p className="text-[12px] font-medium text-[#747b85]">No recent activity</p><p className="mt-1 text-[11px] text-[#a0a1a3]">New guest submissions will appear here when available.</p></div> : <div className="mt-4 divide-y divide-[#f0eee9]">{data.recent.map(item => <div key={item.id} className="flex items-center justify-between gap-4 py-3"><div className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#f5f2eb] text-[#a8864e]">{item.type === "rsvp" ? <Users size={14}/> : <MessageCircle size={14}/>}</span><div><p className="text-[12px] font-medium text-[#4b5665]">{item.change_summary || item.entity_type.replaceAll("_", " ")}</p><p className="text-[10px] text-[#a0a1a3]">Content revision</p></div></div><time className="shrink-0 text-[10px] text-[#999ba0]">{new Date(item.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</time></div>)}</div>}
     </section>
   </div>;
 }
