@@ -67,4 +67,4 @@ The revisions and publishing metadata endpoints are read-only. A dedicated trans
 
 ## 6. Storage
 
-Media metadata CRUD is available, but this change does not create or alter Supabase Storage buckets or object policies. Configure a private bucket separately before uploading media; use signed URLs for private assets.
+Media metadata CRUD is available, but this change does not create or alter Supabase Storage buckets or object policies. Configure a private bucket separately before uploading media; use signed URLs for private assets.\n## Storage and moderation setup\n\nThe fifth migration creates a private `cms-media` Storage bucket (12 MB maximum; JPEG, PNG, WebP and AVIF) and policies that require the configured CMS administrator. It also adds `moderation_status` to `wedding_submissions`, marks existing guestbook messages approved to preserve their current visibility, and defaults new guestbook messages to pending. Public guestbook reads are filtered to approved entries.\n\nApply all five migrations in order. Do not reset the project.\n
