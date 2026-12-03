@@ -74,7 +74,6 @@ export function CmsWorkspace({ section }: { section: string }) {
       else result[field.key]=value===""?null:value;
     }
     if(!isNew) { for (const key of ["slug","event_key","side","page_id","locale","theme_id","game_id","setting_key"]) delete result[key]; }
-    if(module.entity==="translations") result.locale=locale;
     return result;
   }
   async function save() {
@@ -132,7 +131,7 @@ export function CmsWorkspace({ section }: { section: string }) {
         {notice&&<div role="status" className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-700">{notice}</div>}
         {module.fields.length===0?<p className="py-8 text-sm text-[#90949a]">This module is read-only.</p>:(!selected&&!isNew)?<p className="py-10 text-center text-sm text-[#90949a]">Choose a record or create a new one.</p>:<div className="mt-5 space-y-4">
           {module.entity==="gallery-items"&&<div className="rounded-lg border border-dashed border-[#d9d2c5] bg-[#fbfaf7] p-4"><p className="text-xs font-semibold text-[#5e6875]">Upload a new image</p><p className="mt-1 text-[11px] text-[#999b9f]">JPEG, PNG, WebP or AVIF · up to 12 MB</p><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={uploading} onChange={e=>void uploadMedia(e.target.files?.[0])} className="mt-3 block w-full text-xs text-[#657080]"/>{uploading&&<p className="mt-2 text-xs text-[#8b744f]">Uploading image…</p>}</div>}
-          {module.entity==="page-translations"&&<label className="block text-xs font-medium text-[#5e6875]">Language<select value={locale} onChange={e=>setLocale(e.target.value)} className="mt-2 w-full rounded-lg border border-[#e8e6e0] bg-white px-3 py-2.5 text-sm">{locales.map(l=><option key={l} value={l}>{l.toUpperCase()}</option>)}</select></label>}
+          {module.entity==="page-translations"&&<label className="block text-xs font-medium text-[#5e6875]">Language<select value={locale} onChange={e=>{setLocale(e.target.value);update("locale",e.target.value);}} className="mt-2 w-full rounded-lg border border-[#e8e6e0] bg-white px-3 py-2.5 text-sm">{locales.map(l=><option key={l} value={l}>{l.toUpperCase()}</option>)}</select></label>}
           {module.fields.map(field=><FieldControl key={field.key} field={field} value={draft[field.key]} onChange={value=>update(field.key,value)}/>)}
           <div className="flex flex-wrap gap-2 border-t border-[#f0eee9] pt-5"><button onClick={()=>void save()} disabled={saving||!dirty} className="inline-flex items-center gap-2 rounded-lg bg-[#17263b] px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-40">{saving?<LoaderCircle className="animate-spin" size={14}/>:<Save size={14}/>} Save draft</button>{module.publish&&selected?.id&&<button onClick={()=>void publish()} disabled={publishing||dirty} className="inline-flex items-center gap-2 rounded-lg border border-[#d9c9a8] bg-[#fbf8f1] px-4 py-2.5 text-xs font-semibold text-[#7b6238] disabled:opacity-40">{publishing?<LoaderCircle className="animate-spin" size={14}/>:<Send size={14}/>} Publish</button>}{selected?.id&&<button onClick={()=>void remove()} className="ml-auto inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><Trash2 size={14}/> Delete</button>}</div>
         </div>}
