@@ -192,6 +192,22 @@ create table if not exists public.cms_publishing_metadata (
   updated_at timestamptz not null default now()
 );
 
+-- SECURITY DEFINER avoids recursive RLS evaluation when policies check the admin allowlist.
+create or replace function public.cms_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.cms_admin_users
+    where user_id = auth.uid()
+  );
+$;
+revoke all on function public.cms_is_admin() from public;
+grant execute on function public.cms_is_admin() to authenticated;
+
 -- All CMS tables are private by default. Public readers receive only explicit
 -- published-column views in a later integration phase; drafts stay server/admin-only.
 do $$
@@ -208,7 +224,7 @@ begin
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists cms_admin_all on public.%I', t);
     execute format(
-      'create policy cms_admin_all on public.%I for all to authenticated using (exists (select 1 from public.cms_admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.cms_admin_users a where a.user_id = auth.uid()))',
+      'create policy cms_admin_all on public.%I for all to authenticated using (public.cms_is_admin()) with check (public.cms_is_admin())',
       t
     );
   end loop;
