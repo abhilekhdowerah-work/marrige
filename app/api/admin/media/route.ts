@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { z } from "zod";
 import { requireAdminApi } from "@/lib/cms/auth";
 import { createCmsRecord, listCmsRecords } from "@/lib/cms/services/content";
 
@@ -29,7 +28,7 @@ export async function POST(request:Request){
   try{
     const upload=await fetch(cfg.url+"/storage/v1/object/cms-media/"+objectPath,{method:"POST",headers:{apikey:cfg.key,Authorization:"Bearer "+token,"Content-Type":file.type,"x-upsert":"false"},body:await file.arrayBuffer(),cache:"no-store"});
     if(!upload.ok)return NextResponse.json({error:"STORAGE_UPLOAD_FAILED"},{status:502});
-    let width:number|null=null,height:number|null=null;
+    const width:number|null=null,height:number|null=null;
     const metadata=await createCmsRecord("media-assets",{bucket:"cms-media",object_path:objectPath,title:file.name,alt_text:"",mime_type:file.type,byte_size:file.size,width,height,is_public:false},admin.id);
     return NextResponse.json({data:metadata[0]??null},{status:201,headers:{"Cache-Control":"no-store"}});
   }catch{
