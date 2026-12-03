@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { RevisionManager } from "@/components/admin/revision-manager";
 import { ChevronDown, Eye, LoaderCircle, Plus, RefreshCw, Save, Send, Trash2, Download } from "lucide-react";
 
 type Row = Record<string, unknown> & { id?: string };
@@ -111,6 +112,7 @@ export function CmsWorkspace({ section }: { section: string }) {
   }
 
   if(module.entity==="submissions") return <div className="space-y-6"><Header title={module.title} description={module.description}/><SubmissionManager/></div>;
+  if(module.entity==="revisions") return <div className="space-y-6"><Header title={module.title} description={module.description}/><RevisionManager/></div>;
   if(module.entity==="publishing") return <div className="space-y-6"><Header title={module.title} description={module.description}/><div className="rounded-xl border border-[#e8e6e0] bg-white p-6 text-sm text-[#657080]">Administrator access is controlled by <code>CMS_ADMIN_USER_ID</code>. Publication metadata is available in the Revision History module.</div></div>;
 
   return <div className="space-y-6">
