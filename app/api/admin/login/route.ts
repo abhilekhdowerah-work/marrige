@@ -35,20 +35,17 @@ export async function POST(request: Request) {
 
     const session = (await response.json()) as {
       access_token?: string;
+      refresh_token?: string;
+      expires_in?: number;
       user?: { id?: string };
     };
-    if (!session.access_token || session.user?.id !== config.adminId) {
+    if (!session.access_token || !session.refresh_token || session.user?.id !== config.adminId) {
       return NextResponse.json({ error: "ADMIN_ACCESS_DENIED" }, { status: 403 });
     }
 
     const result = NextResponse.json({ ok: true });
-    result.cookies.set(adminSessionCookie.name, session.access_token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      maxAge: adminSessionCookie.maxAge
-    });
+    result.cookies.set(adminSessionCookie.name, session.access_token, adminSessionCookie.options(Math.min(session.expires_in ?? adminSessionCookie.maxAge, adminSessionCookie.maxAge)));
+    result.cookies.set(adminSessionCookie.refreshName, session.refresh_token, adminSessionCookie.options(adminSessionCookie.refreshMaxAge));
     return result;
   } catch {
     return NextResponse.json({ error: "AUTH_SERVICE_UNAVAILABLE" }, { status: 503 });
