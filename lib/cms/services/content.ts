@@ -47,6 +47,8 @@ function prepareCreate(entity: WritableCmsEntity, input: CmsRecord): CmsRecord {
     data.draft_sort_order ??= 0;
     data.draft_is_enabled ??= true;
   } else if (entity === "gallery-items") {
+    data.media_asset_id ??= data.draft_media_asset_id;
+    data.legacy_image_path ??= data.draft_legacy_image_path;
     data.draft_media_asset_id ??= data.media_asset_id;
     data.draft_legacy_image_path ??= data.legacy_image_path;
     data.draft_album ??= "couple";
