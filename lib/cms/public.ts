@@ -23,3 +23,22 @@ export async function getPublishedWeddingSettings(): Promise<Record<string, unkn
     return {};
   }
 }
+
+export async function getPublishedThemeId(): Promise<import("@/themes/registry").ThemeId> {
+  const settings = config();
+  if (!settings) return "assamese";
+  try {
+    const response = await fetch(
+      settings.url + "/rest/v1/cms_public_themes?select=theme_id&is_default=eq.true&limit=1",
+      { headers: { apikey: settings.key, Authorization: "Bearer " + settings.key }, cache: "no-store" }
+    );
+    if (!response.ok) return "assamese";
+    const rows = await response.json() as Array<{ theme_id: string }>;
+    const themeId = rows[0]?.theme_id;
+    return themeId === "assamese" || themeId === "ghibli" || themeId === "bts" || themeId === "rdr2" || themeId === "shawshank"
+      ? themeId
+      : "assamese";
+  } catch {
+    return "assamese";
+  }
+}
