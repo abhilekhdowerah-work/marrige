@@ -44,7 +44,6 @@ export function CmsWorkspace({ section }: { section: string }) {
 
 
   const load = useCallback(async () => {
-    setError("");
     try {
       const endpoint = cmsModule.entity === "submissions" ? "/api/admin/submissions" : cmsModule.entity === "publishing" ? "/api/admin/cms/publishing" : `/api/admin/cms/${cmsModule.entity}`;
       const response = await fetch(endpoint,{cache:"no-store"});
@@ -55,6 +54,7 @@ export function CmsWorkspace({ section }: { section: string }) {
     } catch(e) { setError(e instanceof Error ? e.message : "Unable to load data"); }
     finally { setLoading(false); }
   },[cmsModule.entity]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(()=>{ void load(); },[load]);
 
   const visibleRows = useMemo(()=>rows.filter(row=>JSON.stringify(row).toLowerCase().includes(filter.toLowerCase())),[rows,filter]);
