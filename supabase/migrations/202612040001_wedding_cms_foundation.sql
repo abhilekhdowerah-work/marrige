@@ -203,9 +203,7 @@ as $
   select exists (
     select 1 from public.cms_admin_users
     where user_id = auth.uid()
-  );
-$;
-revoke all on function public.cms_is_admin() from public;
+  );\n$;\nrevoke all on function public.cms_is_admin() from public;
 grant execute on function public.cms_is_admin() to authenticated;
 
 -- All CMS tables are private by default. Public readers receive only explicit
