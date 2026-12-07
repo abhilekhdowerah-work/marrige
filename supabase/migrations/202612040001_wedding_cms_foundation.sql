@@ -199,11 +199,13 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.cms_admin_users
     where user_id = auth.uid()
-  );\n$;\nrevoke all on function public.cms_is_admin() from public;
+  );
+$$;
+revoke all on function public.cms_is_admin() from public;
 grant execute on function public.cms_is_admin() to authenticated;
 
 -- All CMS tables are private by default. Public readers receive only explicit
