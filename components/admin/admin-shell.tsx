@@ -97,7 +97,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f6fc] text-[#292344]">
+    <div className="admin-shell min-h-screen bg-[#f7f6fc] text-[#292344]">
       <div className="fixed inset-y-0 left-0 z-30 hidden lg:block">{sidebar}</div>
       {mobileOpen && <div className="fixed inset-0 z-40 lg:hidden"><button aria-label="Close navigation" onClick={() => setMobileOpen(false)} className="absolute inset-0 bg-[#292344]/35" /><div className="relative h-full w-[min(84vw,300px)]">{sidebar}<button aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute right-3 top-5 rounded-lg p-2 text-[#777]"><X size={18}/></button></div></div>}
       <div className="lg:pl-[264px]">
