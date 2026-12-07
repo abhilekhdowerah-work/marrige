@@ -199,12 +199,12 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.cms_admin_users
     where user_id = auth.uid()
   );
-$;
+$$;
 revoke all on function public.cms_is_admin() from public;
 grant execute on function public.cms_is_admin() to authenticated;
 
