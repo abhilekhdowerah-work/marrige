@@ -369,10 +369,12 @@
   },
   "WelcomeGate": {
     "eyebrow": "A personal invitation",
-    "title": "Before you enter, kindly reply",
-    "intro": "We would love to know if you can celebrate with us. Please leave your details below.",
+    "title": "Will You Celebrate With Us?",
+    "intro": "We'd love to have you with us on our special day. Let us know if you can make it!",
     "privacy": "Your details are saved in this browser so you can return without filling this form again.",
     "welcome": "Welcome, {name}",
-    "invited": "You are warmly invited to celebrate with us."
+    "invited": "You are warmly invited to celebrate with us.",
+    "deadline": "Please reply by 31 March 2027",
+    "footer": "A little reply means a lot to us"
   }
 }
