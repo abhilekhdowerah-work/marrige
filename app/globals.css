@@ -480,3 +480,20 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .admin-shell ::-webkit-scrollbar { width: 8px; height: 8px; }
 .admin-shell ::-webkit-scrollbar-thumb { background: #d8d1ee; border-radius: 999px; }
 .admin-shell ::-webkit-scrollbar-track { background: transparent; }
+
+
+/* First-visit RSVP welcome gate */
+.welcome-rsvp-backdrop { position:fixed; z-index:120; inset:0; display:grid; place-items:center; overflow-y:auto; padding:clamp(12px,3vw,32px); background:rgba(22,18,18,.72); backdrop-filter:blur(9px); }
+.welcome-rsvp-dialog { width:min(760px,100%); max-height:calc(100dvh - 24px); overflow-y:auto; padding:clamp(22px,4vw,46px); border:1px solid var(--accent); border-radius:18px; background:var(--surface); color:var(--text); box-shadow:0 24px 90px #0005; }
+.welcome-rsvp-dialog .eyebrow { text-align:center; }
+.welcome-rsvp-dialog h1 { margin:8px 0 10px; color:var(--primary); font-family:var(--font-display,Georgia,serif); font-size:clamp(30px,5vw,48px); line-height:1.08; text-align:center; }
+.welcome-rsvp-intro { max-width:560px; margin:0 auto 22px; color:var(--muted); text-align:center; }
+.welcome-rsvp-ornament { margin-bottom:10px; color:var(--accent); text-align:center; letter-spacing:.5em; }
+.welcome-rsvp-dialog .wedding-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 16px; }
+.welcome-rsvp-dialog .wedding-form .form-full { grid-column:1/-1; }
+.welcome-rsvp-dialog .wedding-form button { justify-self:start; }
+.welcome-rsvp-privacy { margin:16px 0 0; color:var(--muted); font-size:11px; text-align:center; }
+.guest-welcome-banner { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; padding:12px 18px; border-bottom:1px solid var(--border); background:var(--surface); color:var(--text); text-align:center; }
+.guest-welcome-banner span:first-child { color:var(--primary); font-family:var(--font-display,Georgia,serif); font-size:20px; }
+.guest-welcome-banner span:last-child { align-self:center; color:var(--muted); font-size:12px; }
+@media(max-width:600px) { .welcome-rsvp-dialog { padding:22px 16px; border-radius:14px; } .welcome-rsvp-dialog .wedding-form { grid-template-columns:1fr; } .welcome-rsvp-dialog .wedding-form .form-full { grid-column:auto; } }
