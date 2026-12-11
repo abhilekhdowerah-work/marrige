@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" role="img" aria-label="Illustrated Assamese wedding couple placeholder">
+<defs><linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#e9cda9"/></linearGradient><pattern id="woven" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 1 17 9 9 17 1 9Z" fill="none" stroke="#9b292c" stroke-width="2"/></pattern></defs>
+<ellipse cx="270" cy="530" rx="220" ry="20" fill="#b98c68" opacity=".18"/>
+<!-- groom hair and body -->
+<path d="M93 178Q80 72 177 46Q272 44 283 150L269 236H105Z" fill="#39241f"/>
+<path d="M95 168Q103 85 176 66Q248 70 270 154L252 190Q207 151 111 194Z" fill="#241b19"/>
+<path d="M72 222Q88 180 155 177L235 202Q300 245 320 510H22Q24 330 72 222Z" fill="url(#cloth)" stroke="#b38a64" stroke-width="4"/>
+<path d="M45 238Q95 205 141 211L191 510H20Z" fill="url(#woven)" opacity=".95"/>
+<path d="M104 193Q152 208 194 234L244 510H150Z" fill="#fff3df" stroke="#a52d30" stroke-width="5"/>
+<path d="M115 210Q150 223 181 248L218 510H173Z" fill="url(#woven)"/>
+<!-- bride hair -->
+<path d="M248 250Q244 150 342 148Q442 155 446 262L419 350H272Z" fill="#38221d"/>
+<path d="M278 240Q319 183 386 206Q435 222 438 287Q400 255 348 266L294 310Z" fill="#211817"/>
+<circle cx="380" cy="215" r="42" fill="#38221d"/>
+<!-- flowers in bun -->
+<g fill="#e88aa0" stroke="#fff1e6" stroke-width="3"><circle cx="359" cy="201" r="12"/><circle cx="378" cy="190" r="12"/><circle cx="397" cy="205" r="12"/><circle cx="379" cy="218" r="12"/><circle cx="398" cy="226" r="10"/></g>
+<g fill="#e9bf65"><circle cx="378" cy="204" r="5"/><circle cx="398" cy="205" r="4"/></g>
+<!-- bride back and mekhela -->
+<path d="M274 291Q330 255 414 287Q481 322 506 510H210Q221 365 274 291Z" fill="url(#cloth)" stroke="#b58c69" stroke-width="4"/>
+<path d="M275 295Q316 326 350 340L390 510H236Q235 365 275 295Z" fill="url(#woven)"/>
+<path d="M409 288Q454 305 470 354L514 510H425Q422 385 372 335Z" fill="url(#woven)"/>
+<path d="M279 305Q337 353 421 319" fill="none" stroke="#a42c31" stroke-width="8"/>
+<path d="M320 330Q354 352 385 331M353 341Q355 380 375 399" fill="none" stroke="#a42c31" stroke-width="4"/>
+<path d="M374 400q-12 20 0 31q12-11 0-31" fill="#c99b54"/>
+<!-- shoulder embrace -->
+<path d="M186 274Q251 267 286 330Q314 384 403 412" fill="none" stroke="#f1d7b9" stroke-width="42" stroke-linecap="round"/>
+<path d="M186 274Q251 267 286 330Q314 384 403 412" fill="none" stroke="#b58a64" stroke-width="3" stroke-linecap="round"/>
+<text x="26" y="550" fill="#9d302e" font-family="Georgia,serif" font-size="12">PLACEHOLDER — REPLACE WITH YOUR COUPLE PHOTO</text>
+</svg>
