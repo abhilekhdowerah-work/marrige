@@ -366,5 +366,13 @@
     "touchHint": "On a phone? Tap one tile, then another to swap.",
     "puzzleTile": "Puzzle tile {number}",
     "differenceSpot": "Difference {number}"
+  },
+  "WelcomeGate": {
+    "eyebrow": "A personal invitation",
+    "title": "Before you enter, kindly reply",
+    "intro": "We would love to know if you can celebrate with us. Please leave your details below.",
+    "privacy": "Your details are saved in this browser so you can return without filling this form again.",
+    "welcome": "Welcome, {name}",
+    "invited": "You are warmly invited to celebrate with us."
   }
 }
