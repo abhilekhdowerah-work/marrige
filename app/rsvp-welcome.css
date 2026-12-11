@@ -1,0 +1,38 @@
+/* Full-screen Assamese RSVP invitation — reference-matched layout */
+.welcome-rsvp-backdrop{position:fixed;z-index:999;inset:0;display:grid;place-items:center;overflow:auto;padding:0;background:#f7eee2;color:#49352f}
+.welcome-rsvp-dialog{position:relative;isolation:isolate;width:100%;height:100%;min-height:720px;max-height:100dvh;overflow:hidden;display:block;padding:0;border:0;border-radius:0;background:#f8efe2;color:#49352f;box-shadow:none}
+.welcome-rsvp-dialog:before{content:"";position:absolute;z-index:1;inset:clamp(16px,2.2vw,34px);border:4px double #7d2528;outline:1px solid #7d2528;outline-offset:5px;pointer-events:none}
+.welcome-rsvp-dialog:after{content:"";position:absolute;z-index:1;inset:clamp(21px,2.55vw,40px);pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 9px,#7d2528 9px 11px,transparent 11px 15px,#7d2528 15px 18px,transparent 18px 25px);height:25px;mask-image:linear-gradient(90deg,transparent 0 2%,#000 4% 96%,transparent 98%);opacity:.9}
+.welcome-rsvp-content{position:relative;z-index:2;width:min(545px,46vw);margin:clamp(78px,9vw,138px) auto 0;transform:translateX(6vw);padding:0}
+.welcome-rsvp-dialog h1{margin:0 0 12px;color:#7d2528;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,3.5vw,48px);font-weight:500;line-height:1.08;text-align:center;letter-spacing:-.02em}
+.figma-rsvp-intro{max-width:430px;margin:0 auto 18px;color:#49352f;font-family:"DM Sans",Arial,sans-serif;font-size:14px;font-style:italic;line-height:1.5;text-align:center}
+.figma-rsvp-deadline{width:max-content;max-width:100%;min-width:290px;justify-content:center;margin:0 auto 38px;padding:9px 20px;border-radius:24px;background:#ebd9c3;color:#7d2528;font-family:"DM Sans",Arial,sans-serif;font-size:12px;display:flex;align-items:center;gap:10px}
+.figma-rsvp-form{width:100%;display:flex;flex-direction:column;align-items:center;gap:17px}
+.figma-rsvp-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 31px}
+.figma-rsvp-field{min-width:0;display:flex;flex-direction:column;gap:7px;color:#49352f;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500}
+.figma-rsvp-field input,.figma-rsvp-field select,.figma-rsvp-field textarea{width:100%;min-width:0;min-height:45px;padding:10px 15px;border:1px solid #c69a62;border-radius:17px;background:#fff;color:#49352f;font-family:"DM Sans",Arial,sans-serif;font-size:14px;font-weight:400;outline:none;box-shadow:none}
+.figma-rsvp-field textarea{min-height:62px;resize:vertical}
+.figma-rsvp-field input:focus,.figma-rsvp-field select:focus,.figma-rsvp-field textarea:focus{border-color:#7d2528;box-shadow:0 0 0 2px #7d252822}
+.figma-rsvp-field input::placeholder,.figma-rsvp-field textarea::placeholder{color:#8e7d71;opacity:1}
+.figma-rsvp-attendance{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
+.figma-rsvp-attendance legend{margin:0 0 8px;padding:0;color:#49352f;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:500}
+.figma-rsvp-choice-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:31px}
+.figma-rsvp-choice{min-height:45px;padding:8px 13px;border:1px solid #c69a62;border-radius:17px;background:#fff;color:#49352f;font-family:"DM Sans",Arial,sans-serif;font-size:14px;cursor:pointer}
+.figma-rsvp-choice.is-selected{border-color:#7d2528;background:#7d2528;color:#f8efe2;font-weight:600}
+.figma-rsvp-choice span{margin-left:7px;font-size:17px}
+.figma-rsvp-message{grid-column:1/-1}
+.figma-rsvp-submit{min-width:190px;min-height:46px;margin-top:2px;padding:10px 20px;border:1px solid #7d2528;border-radius:17px;background:#7d2528;color:#f8efe2;font-family:"DM Sans",Arial,sans-serif;font-size:15px;font-weight:600;cursor:pointer}
+.figma-rsvp-submit span{margin-left:10px}
+.figma-rsvp-submit:disabled{opacity:.65;cursor:wait}
+.figma-rsvp-footer{margin:7px 0 0;color:#49352f;font-family:"DM Sans",Arial,sans-serif;font-size:12px;text-align:center}
+.welcome-rsvp-privacy{display:none}
+.figma-rsvp-couple{position:absolute;z-index:2;left:clamp(35px,5vw,78px);bottom:clamp(26px,4vw,58px);width:clamp(190px,22vw,330px);height:auto;max-height:42%;object-fit:contain;object-position:left bottom;pointer-events:none}
+.figma-rsvp-flowers{position:absolute;z-index:3;width:clamp(110px,15vw,220px);height:auto;pointer-events:none}
+.figma-rsvp-flowers-top{top:-8px;left:2.5vw;transform:rotate(-8deg)}
+.figma-rsvp-flowers-bottom{right:2vw;bottom:2px;transform:rotate(180deg)}
+.figma-rsvp-ornament{position:absolute;z-index:2;color:#7d2528;font-size:clamp(18px,2vw,28px);text-shadow:0 0 0 #7d2528;pointer-events:none}
+.figma-rsvp-ornament-left{left:clamp(22px,2.8vw,44px);top:12%;bottom:12%;writing-mode:vertical-rl;letter-spacing:4px}
+.figma-rsvp-ornament-right{right:clamp(22px,2.8vw,44px);top:12%;bottom:12%;writing-mode:vertical-rl;letter-spacing:4px}
+@media(max-width:900px){.welcome-rsvp-dialog{min-height:100dvh;max-height:none;overflow-y:auto}.welcome-rsvp-content{width:min(560px,calc(100% - 52px));margin:95px auto 250px;transform:none}.figma-rsvp-couple{width:220px;left:22px;bottom:16px;max-height:220px}.figma-rsvp-flowers{width:130px}.figma-rsvp-deadline{margin-bottom:25px}.figma-rsvp-grid{gap:17px 18px}}
+@media(max-width:560px){.welcome-rsvp-dialog:before{inset:10px;border-width:3px}.welcome-rsvp-dialog:after{inset:16px;height:16px}.welcome-rsvp-content{width:calc(100% - 58px);margin:78px auto 235px}.welcome-rsvp-dialog h1{font-size:34px}.figma-rsvp-intro{font-size:12px}.figma-rsvp-grid{grid-template-columns:1fr;gap:13px}.figma-rsvp-attendance,.figma-rsvp-message{grid-column:auto}.figma-rsvp-choice-row{gap:9px}.figma-rsvp-couple{width:180px;left:8px;bottom:12px}.figma-rsvp-flowers{width:95px}.figma-rsvp-flowers-bottom{right:5px}.figma-rsvp-ornament{display:none}}
+@media(max-height:760px) and (min-width:901px){.welcome-rsvp-content{margin-top:70px}.figma-rsvp-grid{gap:14px 28px}.figma-rsvp-deadline{margin-bottom:22px}.figma-rsvp-form{gap:12px}.figma-rsvp-couple{max-height:34%}}
