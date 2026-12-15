@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Temporary wedding logo placeholder</title>
+  <rect x="3" y="3" width="114" height="114" rx="57" fill="#fff8ec" stroke="#b98b52" stroke-width="3"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#d8b77d" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <path d="M60 29c-8-10-25-5-25 8 0 16 25 29 25 29s25-13 25-29c0-13-17-18-25-8Z" fill="#6d2535"/>
+  <path d="M60 68v24M48 80h24" stroke="#b98b52" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 60h12M82 60h12M60 14v9M60 97v9" stroke="#b98b52" stroke-width="2" stroke-linecap="round"/>
+</svg>
