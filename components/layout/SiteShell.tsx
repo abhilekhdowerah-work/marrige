@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { LanguageSwitcher } from "@/components/navigation/LanguageSwitcher";
-import { GuestGreeting, WelcomeRsvpGate } from "@/components/wedding/WelcomeRsvpGate";
+import { WelcomeRsvpGate } from "@/components/wedding/WelcomeRsvpGate";
 export function SiteShell({children}:Readonly<{children:React.ReactNode}>){
  const pathname=usePathname(),t=useTranslations("Navigation"),footer=useTranslations("Footer"),isHome=pathname==="/";
  const links=isHome?<><Link href="/story">{t("story")}</Link><Link href="/events">{t("events")}</Link><Link href="/gallery">{t("gallery")}</Link><Link href="/games">{t("games")}</Link></>:<>
@@ -15,6 +15,6 @@ export function SiteShell({children}:Readonly<{children:React.ReactNode}>){
  <nav className="site-nav" aria-label={t("main")}>{links}{isHome&&<Link className="site-nav-invitation" href="/invitation">{t("invitation")}</Link>}</nav>
  <div className="site-preferences"><LanguageSwitcher/>{!isHome&&<ThemeSwitcher/>}</div>
  <details className="mobile-nav"><summary aria-label={t("main")}>{t("menu")}</summary><nav aria-label={t("main")}>{links}<Link href="/invitation">{t("invitation")}</Link><Link href="/family">{t("family")}</Link><Link href="/guestbook">{t("guestbook")}</Link></nav></details></header>
- {pathname==="/"&&<GuestGreeting/>}<AnimatePresence mode="wait" initial={false}><motion.div key={pathname} className="route-stage" initial={{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-7}} transition={{duration:.22}}>{children}</motion.div></AnimatePresence>
+ <AnimatePresence mode="wait" initial={false}><motion.div key={pathname} className="route-stage" initial={{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-7}} transition={{duration:.22}}>{children}</motion.div></AnimatePresence>
  {!isHome&&<footer className="site-footer"><span>{footer("madeWithLove")}</span><span aria-hidden="true">✦</span><span>{footer("forGuests")}</span></footer>}<WelcomeRsvpGate/></div>;
 }
