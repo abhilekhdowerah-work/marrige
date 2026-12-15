@@ -911,13 +911,14 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 }
 
 
-/* On compact screens, keep the entire hero artwork visible above the theme chooser. */
+/* Keep the theme chooser floating over the full-height hero on compact screens.
+   Scale the panel and its cards down with the viewport instead of moving it below the image. */
 @media (max-width: 760px) {
   .landing-hero {
     height: auto;
     min-height: 0;
     padding: 0;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .landing-hero-image {
@@ -930,25 +931,80 @@ button:disabled { cursor:not-allowed; opacity:.65; }
   }
 
   .landing-hero-wash {
-    bottom: auto;
+    bottom: 0;
     height: 100%;
   }
 
   .landing-theme-panel {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: clamp(12px, 3.2vw, 24px);
+    transform: translateX(-50%);
     width: min(560px, calc(100% - 24px));
     max-width: none;
-    margin: -8px auto 28px;
+    margin: 0;
+    padding: clamp(8px, 2vw, 14px) clamp(8px, 2.4vw, 14px);
+    border-radius: clamp(12px, 2.6vw, 20px);
+  }
+
+  .landing-panel-title {
+    font-size: clamp(14px, 3.8vw, 23px);
+    line-height: 1.12;
+  }
+
+  .landing-panel-subtitle {
+    margin: 3px 0 clamp(6px, 1.5vw, 12px);
+    font-size: clamp(8px, 1.7vw, 11px);
+  }
+
+  .landing-theme-options {
+    gap: clamp(4px, 1vw, 6px);
+  }
+
+  .landing-theme-option {
+    min-width: 0;
+    gap: 3px;
+    padding: clamp(3px, .8vw, 5px);
+    border-radius: clamp(7px, 1.5vw, 11px);
+  }
+
+  .landing-theme-art {
+    height: clamp(34px, 9vw, 62px);
+    border-radius: 6px;
+  }
+
+  .landing-theme-name {
+    font-size: clamp(7px, 1.65vw, 10px);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .landing-theme-check {
+    top: -5px;
+    right: -5px;
+    width: clamp(16px, 4vw, 22px);
+    height: clamp(16px, 4vw, 22px);
   }
 }
 
 @media (max-width: 420px) {
   .landing-theme-panel {
-    width: calc(100% - 20px);
-    margin-top: 0;
-    margin-bottom: 22px;
+    width: calc(100% - 16px);
+    bottom: 10px;
+    padding: 7px 7px 8px;
+  }
+
+  .landing-panel-subtitle {
+    margin-bottom: 5px;
+  }
+
+  .landing-theme-art {
+    height: clamp(30px, 8.5vw, 36px);
+  }
+
+  .landing-theme-name {
+    font-size: 7px;
+    min-height: 2.2em;
   }
 }
