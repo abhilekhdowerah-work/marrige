@@ -11,7 +11,7 @@ export function ThemeSwitcher() {
   return (
     <label className="theme-switcher">
       <Palette aria-hidden="true" size={16} />
-      <span className="sr-only">{t("choose")}</span>
+      <span className="sr-only">{t("choose") + "asasas"}</span>
       <select aria-label={t("choose")} value={themeId} onChange={(event) => setTheme(event.target.value as typeof themeId)}>
         {themeList.map((theme) => <option key={theme.id} value={theme.id}>{t(`${theme.id}.name`)}</option>)}
       </select>
