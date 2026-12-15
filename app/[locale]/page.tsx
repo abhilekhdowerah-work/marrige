@@ -1,37 +1,33 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Countdown } from "@/components/wedding/Countdown";
-import { InvitationCard } from "@/components/wedding/InvitationCard";
+import { LandingThemePicker } from "@/components/theme/LandingThemePicker";
 import { weddingContent } from "@/config/wedding";
 import { getPublishedWeddingSettings } from "@/lib/cms/public";
-
-export default async function HomePage() {
-  const t = await getTranslations("HomePage");
-  const published = await getPublishedWeddingSettings();
-  const couple = typeof published.couple === "object" && published.couple !== null ? published.couple as Record<string, unknown> : {};
-  const wedding = typeof published.wedding === "object" && published.wedding !== null ? published.wedding as Record<string, unknown> : {};
-  const brideName = typeof couple.brideName === "string" ? couple.brideName : weddingContent.couple.brideName;
-  const groomName = typeof couple.groomName === "string" ? couple.groomName : weddingContent.couple.groomName;
-  const weddingDate = typeof wedding.date === "string" ? wedding.date : weddingContent.wedding.date;
-  const dateLabel = typeof wedding.dateLabel === "string" ? wedding.dateLabel : weddingContent.wedding.dateLabel;
-  const venue = typeof wedding.venue === "string" ? wedding.venue : weddingContent.wedding.venue;
-  const names = brideName + " & " + groomName;
-  return (
-    <main id="main-content" className="home-page">
-      <section className="home-hero immersive-hero">
-        <div className="home-ornament" aria-hidden="true"><span>✦</span><span>❧</span><span>✦</span></div>
-        <p className="eyebrow">{t("eyebrow")}</p>
-        <h1>{names}</h1>
-        <p className="home-description">{t("description")}</p>
-        <Countdown target={weddingDate} />
-        <InvitationCard names={names} date={dateLabel} venue={venue} />
-        <div className="home-actions">
-          <Link className="button-primary" href="/invitation">{t("invitation")}</Link>
-          <Link className="home-secondary-link" href="/themes">{t("exploreThemes")}</Link>
-          <span className="home-date">{t("dateLine")}</span>
-        </div>
-        <div className="home-seal" aria-hidden="true"><span className="home-heart">♡</span></div>
-      </section>
-    </main>
-  );
+export default async function HomePage({params}:{params:Promise<{locale:string}>}){
+ const {locale}=await params;
+ const [home,story,family,events,gallery,guestbook,themes,published]=await Promise.all([getTranslations("HomePage"),getTranslations("Story"),getTranslations("Family"),getTranslations("Events"),getTranslations("Gallery"),getTranslations("Guestbook"),getTranslations("Themes"),getPublishedWeddingSettings()]);
+ const couple=typeof published.couple==="object"&&published.couple!==null?published.couple as Record<string,unknown>:{};
+ const wedding=typeof published.wedding==="object"&&published.wedding!==null?published.wedding as Record<string,unknown>:{};
+ const brideName=typeof couple.brideName==="string"?couple.brideName:weddingContent.couple.brideName;
+ const groomName=typeof couple.groomName==="string"?couple.groomName:weddingContent.couple.groomName;
+ const weddingDate=typeof wedding.date==="string"?wedding.date:weddingContent.wedding.date;
+ const dateLabel=typeof wedding.dateLabel==="string"?wedding.dateLabel:weddingContent.wedding.dateLabel;
+ const venue=typeof wedding.venue==="string"?wedding.venue:weddingContent.wedding.venue;
+ const address=typeof wedding.address==="string"?wedding.address:weddingContent.wedding.address;
+ const eventItems=weddingContent.events.slice(0,3),storyItems=weddingContent.story.slice(0,2),galleryItems=["/images/dummy/gallery-1.svg","/images/dummy/gallery-2.svg","/images/dummy/gallery-3.svg"];
+ const formatDate=(value:string)=>new Intl.DateTimeFormat(locale,{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(value+"T12:00:00+05:30"));
+ return <main id="main-content" className="landing-page">
+ <section className="landing-hero" aria-label={home("eyebrow")}><Image className="landing-hero-image" src="/images/dummy/hero.svg" alt="" fill priority sizes="100vw"/><div className="landing-hero-wash"/>
+ <div className="landing-hero-copy"><p className="landing-kicker">{home("eyebrow")}</p><h1>{brideName}<span>&amp;</span>{groomName}</h1><p>{home("description")}</p><Link className="landing-outline-link" href="/invitation">{home("invitation")} <span aria-hidden="true">→</span></Link></div>
+ <div className="landing-theme-panel"><p className="landing-panel-title">{themes("choose")}</p><p className="landing-panel-subtitle">{home("exploreThemes")}</p><LandingThemePicker/></div><span className="landing-corner landing-corner-left" aria-hidden="true">❧</span><span className="landing-corner landing-corner-right" aria-hidden="true">❧</span></section>
+ <section className="landing-invitation landing-section"><div className="landing-invitation-art"><Image src="/images/dummy/story-meeting.svg" alt="" width={760} height={900} sizes="(max-width:760px) 90vw,44vw"/><span className="landing-leaf" aria-hidden="true">❧</span></div><div className="landing-invitation-copy"><span className="landing-emblem" aria-hidden="true">ॐ</span><p className="landing-overline">{home("eyebrow")}</p><h2>{brideName}<br/><span>&amp;</span><br/>{groomName}</h2><p className="landing-date-line">{dateLabel} <span>·</span> {venue}, {address}</p><Link className="landing-outline-link" href="/story">{story("journey")} <span aria-hidden="true">↓</span></Link></div></section>
+ <section className="landing-countdown-band"><div><p>{home("countdown")}</p><em>{dateLabel}</em></div><Countdown target={weddingDate}/></section>
+ <section className="landing-section landing-story"><div className="landing-section-heading"><p className="landing-overline">{story("title")}</p><h2>{story("beginning")}</h2><p>{story("intro")}</p></div><div className="landing-polaroids">{storyItems.map((item,index)=><article className="landing-polaroid" key={item.id}><Image src={item.image} alt={story(item.id)} width={760} height={900} sizes="(max-width:760px) 90vw,38vw"/><span>{story(index===0?"meeting":"conversation")}</span></article>)}</div><Link className="landing-outline-link" href="/story">{story("title")} <span aria-hidden="true">→</span></Link></section>
+ <section className="landing-section landing-families"><div className="landing-section-heading"><p className="landing-overline">{family("title")}</p><h2>{family("brideFamily")} &amp; {family("groomFamily")}</h2><p>{family("intro")}</p></div><div className="landing-family-grid"><article><Image src="/images/dummy/family-bride-1.svg" alt="" width={650} height={480} sizes="(max-width:760px) 90vw,35vw"/><h3>{family("brideFamily")}</h3></article><article><Image src="/images/dummy/family-groom-1.svg" alt="" width={650} height={480} sizes="(max-width:760px) 90vw,35vw"/><h3>{family("groomFamily")}</h3></article></div><Link className="landing-pill-link" href="/family">{family("title")} <span aria-hidden="true">→</span></Link></section>
+ <section className="landing-section landing-events"><div className="landing-section-heading"><p className="landing-overline">{events("title")}</p><h2>{events("title")}</h2><p>{events("intro")}</p></div><div className="landing-event-grid">{eventItems.map((event,index)=><article className={index===1?"is-featured":""} key={event.id}><span className="landing-event-icon" aria-hidden="true">{["♧","❀","✿"][index]}</span><h3>{events(event.id)}</h3><p>{formatDate(event.date)} · {event.time}</p><small>{event.venue}</small></article>)}</div><Link className="landing-text-link" href="/events">{events("timeline")} <span aria-hidden="true">→</span></Link></section>
+ <section className="landing-memories landing-section"><div className="landing-memories-copy"><p className="landing-overline">{gallery("title")}</p><h2>{gallery("title")}</h2><p>{gallery("intro")}</p><Link className="landing-outline-link" href="/gallery">{gallery("title")} <span aria-hidden="true">→</span></Link></div><div className="landing-memory-stack">{galleryItems.map((src,index)=><Image key={src} src={src} alt={gallery("imageAlt",{number:index+1})} width={420} height={500} sizes="(max-width:760px) 30vw,18vw"/>)}</div></section>
+ <section className="landing-fun-band"><div><p className="landing-overline">{home("exploreThemes")}</p><h2>{home("description")}</h2><p>{home("dateLine")}</p></div><Link className="landing-light-link" href="/games">{home("exploreThemes")} <span aria-hidden="true">→</span></Link></section>
+ <section className="landing-guestbook landing-section"><div><p className="landing-overline">{guestbook("title")}</p><h2>{guestbook("title")}</h2><p>{guestbook("intro")}</p></div><Link className="landing-outline-link" href="/guestbook">{guestbook("submit")} <span aria-hidden="true">→</span></Link></section><footer className="landing-thanks"><span aria-hidden="true">❧　♡　❧</span><p>{guestbook("intro")}</p><small>{home("dateLine")}</small></footer></main>;
 }
