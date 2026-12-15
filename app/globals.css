@@ -207,7 +207,7 @@ html[lang="hi"] .site-frame,html[lang="sa"] .site-frame { --font-display:"Noto S
 
 /* Complete wedding experience */
 .immersive-hero { isolation:isolate; overflow:hidden; }
-.immersive-hero::before { content:""; position:absolute; inset:0; z-index:-2; opacity:.17; background-image:url("/images/dummy/hero.svg"); background-size:cover; background-position:center; }
+.immersive-hero::before { content:""; position:absolute; inset:0; z-index:-2; background-image:url("/images/dummy/hero.png"); background-size:cover; background-position:center; }
 :root[data-theme="assamese"] .immersive-hero { border:5px double var(--accent); outline:1px solid var(--primary); outline-offset:-13px; }
 :root[data-theme="ghibli"] .immersive-hero { border-radius:28px 28px 8px 8px; box-shadow:0 25px 80px #528b7822; }
 :root[data-theme="bts"] .immersive-hero { border-radius:28px; border-color:#9b78d6; backdrop-filter:blur(14px); }
@@ -544,7 +544,7 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 .site-frame-home .site-footer{display:none}
 .landing-page{background:#fbf7ed;color:#49352f;font-family:"Cormorant Garamond",Georgia,serif}
 .landing-hero{position:relative;isolation:isolate;min-height:clamp(560px,67vw,780px);padding:100px 24px 80px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f4e7d3}
-.landing-hero-image{z-index:-3;object-fit:cover;object-position:center 42%;opacity:.88}
+.landing-hero-image{z-index:-3;object-fit:cover;object-position:center 42%}
 .landing-hero-wash{position:absolute;z-index:-2;inset:0;background:linear-gradient(180deg,rgba(255,249,238,.16),rgba(255,249,238,.28) 60%,#fbf7ed 100%)}
 .landing-hero-copy{position:relative;z-index:1;width:min(760px,90vw);margin:0 auto 115px;text-align:center;color:#521b25;text-shadow:0 1px 18px #fff8}
 .landing-kicker,.landing-overline{margin:0 0 12px;color:#8d5e48;font-family:"DM Sans",Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
