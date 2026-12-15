@@ -6,10 +6,10 @@ import { themeList } from "@/themes/registry";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 const themeArtwork: Record<string, string> = {
-  assamese: "/images/dummy/theme-assamese.svg",
-  ghibli: "/images/dummy/theme-ghibli.svg",
-  bts: "/images/dummy/theme-bts.svg",
-  shawshank: "/images/dummy/theme-shawshank.svg",
+  assamese: "/images/dummy/theme-assamese.png",
+  ghibli: "/images/dummy/theme-ghibli.png",
+  bts: "/images/dummy/theme-bts.png",
+  shawshank: "/images/dummy/theme-shawshank.png",
 };
 
 export function LandingThemePicker() {
