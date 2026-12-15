@@ -746,3 +746,16 @@ button:disabled { cursor:not-allowed; opacity:.65; }
   .landing-theme-art { height: 42px; }
   .landing-theme-option { padding: 4px; }
 }
+
+
+/* Keep the full upper part of the couple illustration visible in the compact hero.
+   The theme chooser remains layered over the lower-middle of the artwork. */
+.landing-hero-image {
+  object-position: center top;
+}
+
+@media (max-width: 760px) {
+  .landing-hero-image {
+    object-position: center 6%;
+  }
+}
