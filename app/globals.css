@@ -786,7 +786,7 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 }
 
 .landing-theme-panel {
-  bottom: clamp(150px, 16.2vw, 222px);
+  bottom: clamp(64px, 5.2vw, 84px);
   width: min(820px, calc(100% - 36px));
   padding: 20px 24px 18px;
   border: 2px solid #b77c69;
