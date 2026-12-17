@@ -24,10 +24,10 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
  <div className="landing-theme-panel"><p className="landing-panel-title">{themes("choose")}</p><p className="landing-panel-subtitle">{home("exploreThemes")}</p><LandingThemePicker/></div><span className="landing-corner landing-corner-left" aria-hidden="true">❧</span><span className="landing-corner landing-corner-right" aria-hidden="true">❧</span></section>
  <section className="landing-invitation" aria-label={home("invitation")}>
   <div className="landing-invitation-main">
-   <div className="landing-invitation-art"><Image src="/images/wedding/couple-placeholder.svg" alt="" width={760} height={900} priority={false} sizes="(max-width:760px) 90vw,44vw"/></div>
+   <div className="landing-invitation-art"><Image src="/images/wedding/couple-placeholder.png" alt="" width={760} height={900} priority={false} sizes="(max-width:760px) 90vw,44vw"/></div>
    <div className="landing-invitation-copy">
-    <Image className="landing-emblem-image" src="/images/wedding/ganesha-placeholder.svg" alt="" width={88} height={88}/>
-    <Image className="landing-invitation-ornament-image" src="/images/wedding/ornament-placeholder.svg" alt="" width={300} height={50}/>
+    <Image className="landing-emblem-image" src="/images/wedding/ganesha-placeholder.png" alt="" width={88} height={88}/>
+    <Image className="landing-invitation-ornament-image" src="/images/wedding/ornament-placeholder.png" alt="" width={300} height={50}/>
     <LandingGuestGreeting/>
     <p className="landing-invitation-message">{home("invitationMessage")}</p>
     <h2>{groomName}<br/><span>&amp;</span><br/>{brideName}</h2>
@@ -39,7 +39,7 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
   <div className="landing-countdown-band">
    <div className="landing-countdown-intro"><p>{home("countdown")}</p><em>{home("dateLine")}</em></div>
    <Countdown target={weddingDate}/>
-   <Image className="landing-countdown-ornament" src="/images/wedding/countdown-decoration-placeholder.svg" alt="" width={220} height={220}/>
+   <Image className="landing-countdown-ornament" src="/images/wedding/countdown-decoration-placeholder.png" alt="" width={220} height={220}/>
   </div>
  </section>
  <section className="landing-section landing-story"><div className="landing-section-heading"><p className="landing-overline">{story("title")}</p><h2>{story("beginning")}</h2><p>{story("intro")}</p></div><div className="landing-polaroids">{storyItems.map((item,index)=><article className="landing-polaroid" key={item.id}><Image src={item.image} alt={story(item.id)} width={760} height={900} sizes="(max-width:760px) 90vw,38vw"/><span>{story(index===0?"meeting":"conversation")}</span></article>)}</div><Link className="landing-outline-link" href="/story">{story("title")} <span aria-hidden="true">→</span></Link></section>
