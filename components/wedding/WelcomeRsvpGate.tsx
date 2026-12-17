@@ -42,6 +42,7 @@ export function WelcomeRsvpGate() {
   function saveProfile(value:Omit<GuestProfile,"submittedAt">) {
     const next={...value,submittedAt:new Date().toISOString()};
     try { window.localStorage.setItem(GUEST_PROFILE_KEY,JSON.stringify(next)); } catch {}
+    window.dispatchEvent(new Event("marrige:guest-profile-updated"));
     setProfile(next);
   }
   if (!ready || profile) return null;
