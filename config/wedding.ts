@@ -15,11 +15,11 @@ export const weddingContent = {
     mapQuery: "The Garden Pavilion, Beltola, Guwahati, Assam"
   },
   events: [
-    { id: "engagement", date: "2027-04-16", time: "5:00 PM", venue: "The Garden Pavilion", descriptionKey: "engagementDescription" },
-    { id: "haldi", date: "2027-04-17", time: "9:00 AM", venue: "Deka Residence, Guwahati", descriptionKey: "haldiDescription" },
-    { id: "mehendi", date: "2027-04-17", time: "3:30 PM", venue: "Deka Residence, Guwahati", descriptionKey: "mehendiDescription" },
-    { id: "wedding", date: "2027-04-18", time: "10:30 AM", venue: "The Garden Pavilion", descriptionKey: "weddingDescription" },
-    { id: "reception", date: "2027-04-18", time: "7:00 PM", venue: "The Garden Pavilion", descriptionKey: "receptionDescription" }
+    { id: "engagement", image: "/images/dummy/event-engagement.svg", date: "2027-04-16", time: "5:00 PM", venue: "The Garden Pavilion", descriptionKey: "engagementDescription" },
+    { id: "haldi", image: "/images/dummy/event-haldi.svg", date: "2027-04-17", time: "9:00 AM", venue: "Deka Residence, Guwahati", descriptionKey: "haldiDescription" },
+    { id: "mehendi", image: "/images/dummy/event-mehendi.svg", date: "2027-04-17", time: "3:30 PM", venue: "Deka Residence, Guwahati", descriptionKey: "mehendiDescription" },
+    { id: "wedding", image: "/images/dummy/event-wedding.svg", date: "2027-04-18", time: "10:30 AM", venue: "The Garden Pavilion", descriptionKey: "weddingDescription" },
+    { id: "reception", image: "/images/dummy/event-reception.svg", date: "2027-04-18", time: "7:00 PM", venue: "The Garden Pavilion", descriptionKey: "receptionDescription" }
   ],
   story: [
     { id: "meeting", date: "A spring afternoon", image: "/images/dummy/story-meeting.png" },
