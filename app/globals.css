@@ -3943,6 +3943,14 @@ button:disabled {
   text-transform: uppercase
 }
 
+.landing-story-divider {
+  display: block;
+  width: 120px;
+  height: 18px;
+  margin: -2px auto 8px;
+  object-fit: contain
+}
+
 .landing-section-heading h2,
 .landing-memories h2,
 .landing-guestbook h2 {
