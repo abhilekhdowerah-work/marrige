@@ -13,7 +13,9 @@
     "seconds": "ছেকেণ্ড",
     "invitationGreeting": "প্ৰিয় {name},",
     "invitationGreetingFallback": "প্ৰিয় অতিথি,",
-    "invitationMessage": "আমাৰ নতুন যাত্ৰাৰ আৰম্ভণি উদযাপন কৰিবলৈ আপোনাক সাদৰে আমন্ত্ৰণ জনাইছোঁ।"
+    "invitationMessage": "আমাৰ নতুন যাত্ৰাৰ আৰম্ভণি উদযাপন কৰিবলৈ আপোনাক সাদৰে আমন্ত্ৰণ জনাইছোঁ।",
+    "countdownHeadline": "ডাঙৰ দিনটো",
+    "countdownSubline": "আহি পাবলৈ আৰু বেছি দেৰি নাই"
   },
   "Navigation": {
     "home": "মুখ্য পৃষ্ঠা",

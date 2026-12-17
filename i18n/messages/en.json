@@ -13,7 +13,9 @@
     "seconds": "Seconds",
     "invitationGreeting": "Dear {name},",
     "invitationGreetingFallback": "Dear Guest,",
-    "invitationMessage": "We are delighted to invite you to celebrate the beginning of our new journey together."
+    "invitationMessage": "We are delighted to invite you to celebrate the beginning of our new journey together.",
+    "countdownHeadline": "The big day",
+    "countdownSubline": "is almost here"
   },
   "Navigation": {
     "home": "Home",

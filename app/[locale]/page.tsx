@@ -37,7 +37,7 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
    </div>
   </div>
   <div className="landing-countdown-band">
-   <div className="landing-countdown-intro"><p>{home("countdown")}</p><em>{home("dateLine")}</em></div>
+   <div className="landing-countdown-intro"><p>{home("countdownHeadline")}</p><em>{home("countdownSubline")}</em></div>
    <Countdown target={weddingDate}/>
    <Image className="landing-countdown-ornament" src="/images/wedding/countdown-decoration-placeholder.png" alt="" width={220} height={220}/>
   </div>
