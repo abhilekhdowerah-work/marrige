@@ -1321,18 +1321,18 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 /* Replaceable illustration assets used by the landing invitation. */
 .landing-emblem-image {
   display: block;
-  width: clamp(58px, 6vw, 88px);
+  width: clamp(76px, 8vw, 116px);
   height: auto;
-  max-height: 88px;
+  max-height: 116px;
   object-fit: contain;
   margin: 0 auto 4px;
 }
 
 .landing-invitation-ornament-image {
   display: block;
-  width: min(300px, 72%);
+  width: min(400px, 85%);
   height: auto;
-  max-height: 50px;
+  max-height: 70px;
   object-fit: contain;
   margin: 8px auto;
 }
@@ -1349,7 +1349,7 @@ button:disabled { cursor:not-allowed; opacity:.65; }
 }
 
 @media (max-width: 760px) {
-  .landing-emblem-image { width: 48px; max-height: 48px; }
-  .landing-invitation-ornament-image { width: min(180px, 65%); max-height: 32px; }
+  .landing-emblem-image { width: 62px; max-height: 62px; }
+  .landing-invitation-ornament-image { width: min(250px, 78%); max-height: 42px; }
   .landing-countdown-ornament { width: 92px; bottom: -18px; }
 }
