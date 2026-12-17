@@ -21,8 +21,26 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
  return <main id="main-content" className="landing-page">
  <section className="landing-hero" aria-label={home("eyebrow")}><Image className="landing-hero-image" src="/images/dummy/hero.png" alt="" width={1600} height={900} priority sizes="100vw"/><div className="landing-hero-wash"/>
  <div className="landing-theme-panel"><p className="landing-panel-title">{themes("choose")}</p><p className="landing-panel-subtitle">{home("exploreThemes")}</p><LandingThemePicker/></div><span className="landing-corner landing-corner-left" aria-hidden="true">❧</span><span className="landing-corner landing-corner-right" aria-hidden="true">❧</span></section>
- <section className="landing-invitation landing-section"><div className="landing-invitation-art"><Image src="/images/dummy/story-meeting.svg" alt="" width={760} height={900} sizes="(max-width:760px) 90vw,44vw"/><span className="landing-leaf" aria-hidden="true">❧</span></div><div className="landing-invitation-copy"><span className="landing-emblem" aria-hidden="true">ॐ</span><p className="landing-overline">{home("eyebrow")}</p><h2>{brideName}<br/><span>&amp;</span><br/>{groomName}</h2><p className="landing-date-line">{dateLabel} <span>·</span> {venue}, {address}</p><Link className="landing-outline-link" href="/story">{story("journey")} <span aria-hidden="true">↓</span></Link></div></section>
- <section className="landing-countdown-band"><div><p>{home("countdown")}</p><em>{dateLabel}</em></div><Countdown target={weddingDate}/></section>
+ <section className="landing-invitation" aria-label={home("invitation")}>
+  <div className="landing-invitation-main">
+   <div className="landing-invitation-art"><Image src="/images/dummy/invitation-couple.svg" alt="" width={760} height={900} priority={false} sizes="(max-width:760px) 90vw,44vw"/></div>
+   <div className="landing-invitation-copy">
+    <span className="landing-emblem" aria-hidden="true">ॐ</span>
+    <span className="landing-invitation-ornament" aria-hidden="true">✦ ─── ❀ ─── ✦</span>
+    <p className="landing-invitation-greeting">{home("eyebrow")}</p>
+    <p className="landing-invitation-message">{home("description")}</p>
+    <h2>{groomName}<br/><span>&amp;</span><br/>{brideName}</h2>
+    <span className="landing-invitation-ornament" aria-hidden="true">✦ ─── ❀ ─── ✦</span>
+    <p className="landing-date-line"><span aria-hidden="true">▣</span> {dateLabel} <span aria-hidden="true">◆</span> {venue}, {address}</p>
+    <Link className="landing-outline-link" href="/invitation">{home("invitation")} <span aria-hidden="true">→</span></Link>
+   </div>
+  </div>
+  <div className="landing-countdown-band">
+   <div className="landing-countdown-intro"><p>{home("countdown")}</p><em>{home("dateLine")}</em></div>
+   <Countdown target={weddingDate}/>
+   <span className="landing-countdown-ornament" aria-hidden="true">✿</span>
+  </div>
+ </section>
  <section className="landing-section landing-story"><div className="landing-section-heading"><p className="landing-overline">{story("title")}</p><h2>{story("beginning")}</h2><p>{story("intro")}</p></div><div className="landing-polaroids">{storyItems.map((item,index)=><article className="landing-polaroid" key={item.id}><Image src={item.image} alt={story(item.id)} width={760} height={900} sizes="(max-width:760px) 90vw,38vw"/><span>{story(index===0?"meeting":"conversation")}</span></article>)}</div><Link className="landing-outline-link" href="/story">{story("title")} <span aria-hidden="true">→</span></Link></section>
  <section className="landing-section landing-families"><div className="landing-section-heading"><p className="landing-overline">{family("title")}</p><h2>{family("brideFamily")} &amp; {family("groomFamily")}</h2><p>{family("intro")}</p></div><div className="landing-family-grid"><article><Image src="/images/dummy/family-bride-1.svg" alt="" width={650} height={480} sizes="(max-width:760px) 90vw,35vw"/><h3>{family("brideFamily")}</h3></article><article><Image src="/images/dummy/family-groom-1.svg" alt="" width={650} height={480} sizes="(max-width:760px) 90vw,35vw"/><h3>{family("groomFamily")}</h3></article></div><Link className="landing-pill-link" href="/family">{family("title")} <span aria-hidden="true">→</span></Link></section>
  <section className="landing-section landing-events"><div className="landing-section-heading"><p className="landing-overline">{events("title")}</p><h2>{events("title")}</h2><p>{events("intro")}</p></div><div className="landing-event-grid">{eventItems.map((event,index)=><article className={index===1?"is-featured":""} key={event.id}><span className="landing-event-icon" aria-hidden="true">{["♧","❀","✿"][index]}</span><h3>{events(event.id)}</h3><p>{formatDate(event.date)} · {event.time}</p><small>{event.venue}</small></article>)}</div><Link className="landing-text-link" href="/events">{events("timeline")} <span aria-hidden="true">→</span></Link></section>
