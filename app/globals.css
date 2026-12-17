@@ -1524,3 +1524,64 @@ button:disabled { cursor:not-allowed; opacity:.65; }
     object-fit: contain;
   }
 }
+
+
+/* Figma footer proportions: deeper wave, contained corner motif, and
+   couple artwork anchored to the lower-left with a deliberate overlap. */
+@media (min-width: 761px) {
+  .landing-invitation-main {
+    min-height: clamp(500px, 43vw, 590px);
+    overflow: visible;
+  }
+
+  .landing-invitation-art {
+    left: 0;
+    right: auto;
+    bottom: -112px;
+    width: 44%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    z-index: 3;
+  }
+
+  .landing-invitation-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+    object-position: left bottom;
+  }
+
+  .landing-countdown-band {
+    min-height: clamp(205px, 16.5vw, 235px);
+    padding-top: 70px;
+    padding-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .landing-countdown-band .countdown {
+    transform: translateY(58px);
+    z-index: 3;
+  }
+
+  .landing-countdown-intro {
+    transform: translateY(24px);
+    z-index: 3;
+  }
+
+  .landing-countdown-ornament {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    width: clamp(150px, 13vw, 180px);
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    transform: none;
+    transform-origin: center;
+    opacity: 1;
+  }
+}
