@@ -22,8 +22,8 @@ export const weddingContent = {
     { id: "reception", date: "2027-04-18", time: "7:00 PM", venue: "The Garden Pavilion", descriptionKey: "receptionDescription" }
   ],
   story: [
-    { id: "meeting", date: "A spring afternoon", image: "/images/dummy/story-meeting.svg" },
-    { id: "conversation", date: "A little later", image: "/images/dummy/story-conversation.svg" },
+    { id: "meeting", date: "A spring afternoon", image: "/images/dummy/story-meeting.png" },
+    { id: "conversation", date: "A little later", image: "/images/dummy/story-conversation.png" },
     { id: "first-date", date: "A day to remember", image: "/images/dummy/story-first-date.svg" },
     { id: "memories", date: "Countless little moments", image: "/images/dummy/story-memories.svg" },
     { id: "engagement", date: "A promise made", image: "/images/dummy/story-engagement.svg" },
