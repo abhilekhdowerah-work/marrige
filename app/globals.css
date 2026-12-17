@@ -5491,7 +5491,7 @@ button:disabled {
   .landing-countdown-band {
     min-height: clamp(235px, 16.5vw, 265px);
     padding-top: 70px;
-    padding-bottom: 30px;
+    padding-bottom: 50px;
     overflow: hidden;
   }
 
