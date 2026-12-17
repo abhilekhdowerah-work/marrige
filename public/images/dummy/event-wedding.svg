@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180">
+  <rect width="640" height="180" fill="#ead9c3"/>
+  <path d="M0 145 Q160 105 320 145 T640 145 V180 H0Z" fill="#d9bfa3" opacity=".55"/>
+  <g fill="none" stroke="#9b6d54" stroke-width="2" opacity=".75">
+   <circle cx="320" cy="72" r="28"/><path d="M320 35v74M283 72h74M294 46l52 52M346 46l-52 52"/>
+   <path d="M320 20c-16 12-16 24 0 34 16-10 16-22 0-34Z"/>
+  </g>
+  <text x="320" y="137" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#54202a">WEDDING</text>
+  <text x="320" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#765d4e">Wedding ceremony · Replace this image</text>
+ </svg>
