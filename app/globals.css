@@ -4074,36 +4074,56 @@ button:disabled {
 }
 
 .landing-families {
-  padding-top: 45px;
+  padding-top: 48px;
   text-align: center
+}
+
+.landing-families .landing-section-heading {
+  max-width: 560px;
+  margin-bottom: 24px
+}
+
+.landing-families .landing-section-heading h2 {
+  font-size: clamp(25px, 2.6vw, 36px);
+  line-height: 1.12
+}
+
+.landing-families .landing-story-divider {
+  margin-bottom: 8px
 }
 
 .landing-family-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 34px;
-  width: min(820px, 100%);
-  margin: 0 auto 25px
+  gap: clamp(24px, 6vw, 50px);
+  width: min(860px, 100%);
+  margin: 0 auto 24px
 }
 
 .landing-family-grid article {
-  padding: 8px 8px 15px;
-  border: 1px solid #eee2d0;
-  border-radius: 7px;
-  background: #fff;
-  box-shadow: 0 8px 24px #51372a0d
+  min-width: 0;
+  margin: 0
 }
 
-.landing-family-grid img {
+.landing-family-photo {
+  padding: 38px 7px 46px;
+  border: 1px solid #eee8dd;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 7px 22px #51372a0b
+}
+
+.landing-family-photo img {
   display: block;
   width: 100%;
-  height: 180px;
+  height: clamp(145px, 18vw, 153px);
   object-fit: cover;
   background: #ead9c3
 }
 
 .landing-family-grid h3 {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
+  color: #52212b;
   font-size: 16px;
   font-weight: 500
 }
@@ -4385,11 +4405,22 @@ button:disabled {
   }
 
   .landing-family-grid {
-    gap: 12px
+    gap: 14px;
+    width: 100%
   }
 
-  .landing-family-grid img {
-    height: 125px
+  .landing-family-photo {
+    padding: 18px 5px 22px;
+    border-radius: 7px
+  }
+
+  .landing-family-photo img {
+    height: clamp(105px, 30vw, 135px)
+  }
+
+  .landing-family-grid h3 {
+    margin-top: 10px;
+    font-size: 13px
   }
 
   .landing-event-grid {
