@@ -1502,3 +1502,25 @@ button:disabled { cursor:not-allowed; opacity:.65; }
     opacity: 1;
   }
 }
+
+
+/* Final desktop correction: keep the countdown figures inside the maroon
+   portion of the wave and keep the corner textile clear of the numbers. */
+@media (min-width: 761px) {
+  .landing-countdown-band .countdown {
+    position: relative;
+    z-index: 3;
+    transform: translateY(26px);
+  }
+
+  .landing-countdown-ornament {
+    z-index: 2;
+    right: -28px;
+    bottom: -18px;
+    width: clamp(132px, 12vw, 166px);
+    height: auto;
+    transform: rotate(-12deg);
+    transform-origin: center;
+    object-fit: contain;
+  }
+}
