@@ -121,8 +121,9 @@
     "announcementText": "Now we cannot wait to begin married life, with our favourite people beside us."
   },
   "Events": {
-    "title": "Celebration Schedule",
-    "intro": "Five gatherings, countless memories. We hope you can join us for every moment.",
+    "title": "Celebrations",
+    "intro": "Wedding Festivities",
+    "beginning": "A series of cherished rituals, joyful moments and beautiful celebrations with our loved ones.",
     "date": "Date",
     "time": "Time",
     "venue": "Venue",
@@ -139,7 +140,7 @@
     "mehendiDescription": "An afternoon of intricate henna, music and togetherness.",
     "weddingDescription": "Join us as we exchange vows and celebrate our union.",
     "receptionDescription": "Dinner, music and a joyful evening with everyone we love.",
-    "timeline": "Event timeline"
+    "timeline": "View Full Schedule & Location"
   },
   "RSVP": {
     "title": "Kindly RSVP",
@@ -188,7 +189,7 @@
   },
   "Family": {
     "title": "Our Families",
-    "intro": "Two families, joined by love. We are grateful for the care and blessings that brought us here.",
+    "intro": "Meet the people who have loved, supported and shaped our journey. Join us as our two families come together to celebrate a beautiful new beginning.",
     "brideFamily": "Bride’s family",
     "groomFamily": "Groom’s family",
     "comingSoon": "Family details will be shared soon.",
