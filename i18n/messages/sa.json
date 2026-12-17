@@ -10,7 +10,10 @@
     "days": "दिनानि",
     "hours": "होराः",
     "minutes": "निमेषाः",
-    "seconds": "क्षणाः"
+    "seconds": "क्षणाः",
+    "invitationGreeting": "प्रिय {name},",
+    "invitationGreetingFallback": "प्रिय अतिथे,",
+    "invitationMessage": "नूतनयात्रायाः आरम्भोत्सवे भवतः सादरं निमन्त्रणम्।"
   },
   "Navigation": {
     "home": "मुखपृष्ठम्",

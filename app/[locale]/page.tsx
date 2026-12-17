@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Countdown } from "@/components/wedding/Countdown";
+import { LandingGuestGreeting } from "@/components/wedding/LandingGuestGreeting";
 import { LandingThemePicker } from "@/components/theme/LandingThemePicker";
 import { weddingContent } from "@/config/wedding";
 import { getPublishedWeddingSettings } from "@/lib/cms/public";
@@ -27,8 +28,8 @@ export default async function HomePage({params}:{params:Promise<{locale:string}>
    <div className="landing-invitation-copy">
     <span className="landing-emblem" aria-hidden="true">ॐ</span>
     <span className="landing-invitation-ornament" aria-hidden="true">✦ ─── ❀ ─── ✦</span>
-    <p className="landing-invitation-greeting">{home("eyebrow")}</p>
-    <p className="landing-invitation-message">{home("description")}</p>
+    <LandingGuestGreeting/>
+    <p className="landing-invitation-message">{home("invitationMessage")}</p>
     <h2>{groomName}<br/><span>&amp;</span><br/>{brideName}</h2>
     <span className="landing-invitation-ornament" aria-hidden="true">✦ ─── ❀ ─── ✦</span>
     <p className="landing-date-line"><span aria-hidden="true">▣</span> {dateLabel} <span aria-hidden="true">◆</span> {venue}, {address}</p>

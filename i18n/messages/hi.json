@@ -10,7 +10,10 @@
     "days": "दिन",
     "hours": "घंटे",
     "minutes": "मिनट",
-    "seconds": "सेकंड"
+    "seconds": "सेकंड",
+    "invitationGreeting": "प्रिय {name},",
+    "invitationGreetingFallback": "प्रिय अतिथि,",
+    "invitationMessage": "हमारी नई यात्रा की शुरुआत का उत्सव मनाने के लिए आपको सादर आमंत्रित करते हैं।"
   },
   "Navigation": {
     "home": "मुखपृष्ठ",

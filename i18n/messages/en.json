@@ -10,7 +10,10 @@
     "days": "Days",
     "hours": "Hours",
     "minutes": "Minutes",
-    "seconds": "Seconds"
+    "seconds": "Seconds",
+    "invitationGreeting": "Dear {name},",
+    "invitationGreetingFallback": "Dear Guest,",
+    "invitationMessage": "We are delighted to invite you to celebrate the beginning of our new journey together."
   },
   "Navigation": {
     "home": "Home",
