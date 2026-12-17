@@ -1008,3 +1008,224 @@ button:disabled { cursor:not-allowed; opacity:.65; }
     min-height: 2.2em;
   }
 }
+
+
+/* Invitation and countdown composition directly below the landing hero. */
+.landing-invitation {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+}
+.landing-invitation-main {
+  width: min(1240px, calc(100% - 64px));
+  min-height: clamp(480px, 43vw, 620px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  padding: 30px 0 0;
+}
+.landing-invitation-art {
+  min-width: 0;
+  height: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.landing-invitation-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 590px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 16px 20px rgba(68, 42, 29, .12));
+}
+.landing-invitation-copy {
+  max-width: 650px;
+  justify-self: center;
+  width: 100%;
+  padding: 28px 10px 44px;
+  text-align: center;
+}
+.landing-emblem {
+  display: block;
+  margin: 0 auto 5px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1;
+}
+.landing-invitation-ornament {
+  display: block;
+  margin: 12px auto;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.8vw, 22px);
+  letter-spacing: .1em;
+}
+.landing-invitation-greeting {
+  margin: 10px 0 4px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 39px);
+}
+.landing-invitation-message {
+  max-width: 500px;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.45;
+}
+.landing-invitation-copy h2 {
+  margin: 12px 0 14px;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 500;
+  line-height: .94;
+}
+.landing-invitation-copy h2 span { font-size: .72em; }
+.landing-date-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 12px auto 22px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.8;
+}
+.landing-date-line span { color: var(--primary); }
+.landing-invitation-copy .landing-outline-link {
+  min-width: 190px;
+  justify-content: center;
+}
+.landing-countdown-band {
+  position: relative;
+  z-index: 1;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: 42px max(32px, calc((100vw - 1160px) / 2)) 26px;
+  background: #511522;
+  color: #fff8ee;
+  border-radius: 50% 50% 0 0 / 19% 19% 0 0;
+}
+.landing-countdown-intro { flex: 0 0 auto; position: relative; z-index: 1; }
+.landing-countdown-intro p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.landing-countdown-intro em {
+  display: block;
+  margin-top: 8px;
+  color: #f1d9ce;
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.6vw, 22px);
+}
+.landing-countdown-band .countdown { position: relative; z-index: 1; margin: 0; }
+.landing-countdown-band .countdown > p { display: none; }
+.landing-countdown-band .countdown-grid { display: flex; gap: clamp(14px, 3vw, 42px); }
+.landing-countdown-band .countdown-unit {
+  display: flex;
+  min-width: clamp(48px, 7vw, 82px);
+  flex-direction: column;
+  align-items: center;
+  border-left: 1px solid rgba(255,255,255,.65);
+  padding-left: clamp(9px, 1.4vw, 18px);
+}
+.landing-countdown-band .countdown-unit strong {
+  color: #fff8ee;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.landing-countdown-band .countdown-unit span {
+  margin-top: 4px;
+  color: #f1d9ce;
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+.landing-countdown-ornament {
+  position: absolute;
+  right: 2%;
+  bottom: -26px;
+  color: #d4a36c;
+  font-size: clamp(100px, 14vw, 190px);
+  line-height: 1;
+  opacity: .75;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .landing-invitation-main {
+    width: calc(100% - 32px);
+    min-height: 0;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .landing-invitation-art { min-height: 300px; }
+  .landing-invitation-art img { max-height: 420px; }
+  .landing-invitation-copy { padding: 18px 0 26px; }
+  .landing-emblem { font-size: 32px; }
+  .landing-invitation-ornament { margin: 6px auto; font-size: 13px; }
+  .landing-invitation-greeting { font-size: clamp(18px, 3.8vw, 28px); }
+  .landing-invitation-message { font-size: clamp(11px, 2vw, 15px); line-height: 1.3; }
+  .landing-invitation-copy h2 { font-size: clamp(25px, 5vw, 42px); }
+  .landing-date-line { gap: 4px 8px; margin: 8px auto 12px; font-size: 9px; }
+  .landing-invitation-copy .landing-outline-link { min-width: 150px; padding: 8px 14px; font-size: 10px; }
+  .landing-countdown-band {
+    min-height: 125px;
+    gap: 12px;
+    padding: 34px 18px 18px;
+    border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  }
+  .landing-countdown-intro p { font-size: clamp(15px, 2.8vw, 22px); }
+  .landing-countdown-intro em { font-size: 11px; }
+  .landing-countdown-band .countdown-grid { gap: 7px; }
+  .landing-countdown-band .countdown-unit { min-width: 37px; padding-left: 6px; }
+  .landing-countdown-band .countdown-unit strong { font-size: clamp(18px, 3vw, 24px); }
+  .landing-countdown-band .countdown-unit span { font-size: 8px; }
+}
+@media (max-width: 480px) {
+  .landing-invitation-main {
+    width: calc(100% - 20px);
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+    gap: 5px;
+    padding-top: 10px;
+  }
+  .landing-invitation-art { min-height: 250px; }
+  .landing-invitation-art img { max-height: 340px; }
+  .landing-invitation-copy { padding: 12px 0 20px; }
+  .landing-emblem { font-size: 26px; }
+  .landing-invitation-ornament { font-size: 10px; margin: 4px auto; }
+  .landing-invitation-greeting { font-size: 18px; }
+  .landing-invitation-message { font-size: 10px; }
+  .landing-invitation-copy h2 { font-size: clamp(21px, 5.3vw, 28px); }
+  .landing-date-line { font-size: 8px; gap: 3px 5px; }
+  .landing-invitation-copy .landing-outline-link { min-width: 0; padding: 7px 10px; font-size: 9px; }
+  .landing-countdown-band { min-height: 112px; padding: 30px 10px 14px; gap: 5px; }
+  .landing-countdown-intro p { font-size: 13px; }
+  .landing-countdown-intro em { max-width: 110px; font-size: 9px; }
+  .landing-countdown-band .countdown-grid { gap: 4px; }
+  .landing-countdown-band .countdown-unit { min-width: 31px; padding-left: 4px; }
+  .landing-countdown-band .countdown-unit strong { font-size: 17px; }
+  .landing-countdown-band .countdown-unit span { font-size: 7px; }
+  .landing-countdown-ornament { font-size: 76px; right: -10px; bottom: -16px; }
+}
